@@ -1,6 +1,5 @@
 import { getTranslations, getFormatter } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { org } from "@/content/org";
 import { gambarDashboard, bannerSeragam, type EdisiDashboard } from "@/lib/dashboard-event";
 
 /**
@@ -82,8 +81,13 @@ export async function EdisiDashboardKartu({ edisi }: { edisi: EdisiDashboard }) 
 
   const seragam = bannerSeragam(edisi.banner);
   const adaBanner = Boolean(edisi.banner) && !seragam;
-  const hrefDaftar = edisi.pendaftaranUrl ?? edisi.situs ?? org.dashboardUrl;
   const hrefSeri = `/event/seri/${edisi.akronim.toLowerCase()}`;
+  // Tombol daftar SELALU ke situs resmi ajangnya (formulir dasbor dipasang di
+  // sana lewat daftar.js), tidak pernah ke dasbor. Tautan pendaftaran yang
+  // menunjuk dasbor diabaikan; tanpa situs sama sekali → halaman seri di sini.
+  const keDasbor = (u: string | null) => !!u && /(^|\/\/)([a-z0-9-]+\.)*dashboard\./i.test(u);
+  const hrefDaftar =
+    [edisi.pendaftaranUrl, edisi.situs].find((u) => u && !keDasbor(u)) ?? null;
 
   return (
     <article className="group/kartu relative flex h-full w-full flex-col overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--bg)] shadow-[0_1px_2px_rgb(0_0_0/0.04)] transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1 hover:border-[var(--teal)]/50 hover:shadow-[0_18px_40px_-18px_rgb(11_41_72/0.45)]">
@@ -189,7 +193,7 @@ export async function EdisiDashboardKartu({ edisi }: { edisi: EdisiDashboard }) 
                   hanya untuk ajang yang formulirnya memang dilayani di sana.
                   `relative z-10` supaya tombol ini menang atas tautan kartu. */}
               <a
-                href={hrefDaftar}
+                href={hrefDaftar ?? hrefSeri}
                 className="relative z-10 inline-flex items-center gap-1.5 rounded-full bg-[var(--teal)] px-4 py-2 text-[13.5px] font-bold text-[var(--bg)] transition-[filter,transform] duration-200 hover:brightness-110 active:scale-[0.98]"
               >
                 {t("register")}
