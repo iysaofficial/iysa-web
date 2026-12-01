@@ -14,7 +14,7 @@ import { PartnerWall } from "@/components/partner-wall";
 import { MitraMasterWall } from "@/components/mitra-master-wall";
 import { ambilMitraMaster, situsMitra } from "@/lib/mitra-dashboard";
 import { EdisiDashboardKartu, KisiKartuEdisi } from "@/components/edisi-dashboard-kartu";
-import { ambilSemuaSeriDashboard, milikSitus, pendaftaranLewat } from "@/lib/dashboard-event";
+import { ambilSemuaSeriDashboard, milikSitus, pendaftaranLewat, gambarDashboard } from "@/lib/dashboard-event";
 import { KurasiPanel } from "@/components/kurasi-panel";
 import { PitaDaftar } from "@/components/pita-daftar";
 import { pageMetadata } from "@/lib/seo";
@@ -97,11 +97,22 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
   const agendaDekat = ratakan(kal)
     .filter((e) => e.tanggal >= hariIni && !sudah.has(e.edisi.akronim) && (sudah.add(e.edisi.akronim), true))
     .slice(0, 5)
-    .map((e) => ({
-      tanggalPendek: new Date(`${e.tanggal}T00:00:00Z`).toLocaleDateString(locale === "en" ? "en-GB" : "id-ID", { day: "2-digit", month: "short", timeZone: "UTC" }),
-      judul: e.judul,
-      edisi: `${e.edisi.akronim} ${e.edisi.tahun}`,
-    }));
+    .map((e) => {
+      const tgl = new Date(`${e.tanggal}T00:00:00Z`);
+      const bhs = locale === "en" ? "en-GB" : "id-ID";
+      const sisa = Math.round((Date.parse(`${e.tanggal}T00:00:00Z`) - Date.parse(`${hariIni}T00:00:00Z`)) / 86_400_000);
+      return {
+        hari: tgl.toLocaleDateString(bhs, { day: "numeric", timeZone: "UTC" }),
+        bulan: tgl.toLocaleDateString(bhs, { month: "short", timeZone: "UTC" }).replace(".", ""),
+        namaHari: tgl.toLocaleDateString(bhs, { weekday: "long", timeZone: "UTC" }),
+        sisa,
+        bulanKey: e.tanggal.slice(0, 7),
+        judul: e.judul,
+        penting: e.jenis === "penting",
+        edisi: `${e.edisi.akronim} ${e.edisi.tahun}`,
+        logo: e.edisi.logo,
+      };
+    });
   const latestIssue = terbitan.find((i) => i.hasPdf);
 
   /* Edisi yang pendaftarannya benar-benar dibuka menurut dashboard. Ini satu-
@@ -177,14 +188,39 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
               <h2 className="font-serif text-title text-[var(--ink)]">{t("timelineTitle")}</h2>
               <MoreLink href="/kalender">{t("timelineAll")}</MoreLink>
             </div>
-            {/* Ponsel: daftar rapat bertanggal di kiri (dulu tiap agenda
-                memakan ±130 px). Layar lebar: linimasa mendatar seperti semula. */}
-            <ol className="relative mt-8 divide-y divide-[var(--line)] border-y border-[var(--line)] sm:mt-12 sm:grid sm:grid-cols-2 sm:gap-8 sm:divide-y-0 sm:border-b-0 sm:border-t-2 sm:border-[var(--navy)] lg:grid-cols-5 lg:gap-0">
+            {/* Kartu tanggal (2026-12-01, Pras: "terlihat kaku"). Ponsel: geser
+                mendatar; layar lebar: lima kartu sebaris. Tiap kartu = blok
+                tanggal, judul kegiatan, edisi + logo, dan sisa hari. */}
+            <ol className="-mx-4 mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:mx-0 sm:mt-10 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-5">
               {agendaDekat.map((a, k) => (
-                <li key={k} className="relative grid grid-cols-[76px_1fr] gap-x-3 py-3.5 sm:block sm:py-0 sm:pt-8 lg:border-l lg:border-[var(--line)] lg:px-5 lg:first:border-l-0 lg:first:pl-0">
-                  <p className="tnum row-span-2 font-serif text-[19px] leading-tight text-[var(--teal)] uppercase sm:text-[24px] sm:leading-normal">{a.tanggalPendek}</p>
-                  <p className="font-serif text-[16px] leading-snug text-[var(--ink)] sm:mt-3">{a.judul}</p>
-                  <p className="mt-1 text-[12.5px] text-[var(--ink-faint)] sm:mt-2">{a.edisi}</p>
+                <li key={k} className="w-[72%] shrink-0 snap-start sm:w-auto">
+                  <Link
+                    href={`/kalender?bulan=${a.bulanKey}`}
+                    className="kartu-tanggal group flex h-full flex-col rounded-[calc(var(--radius)*2)] border border-[var(--line)] bg-[var(--bg-sunk)] p-5 transition-[border-color,transform,background-color] duration-[var(--gerak-sedang)] hover:-translate-y-0.5 hover:border-[var(--teal)] hover:bg-[var(--bg)]"
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="flex flex-col items-center rounded-[var(--radius)] bg-[var(--bg)] px-3 py-2 leading-none shadow-[inset_0_0_0_1px_var(--line)]">
+                        <span className="text-[11px] font-bold tracking-[0.12em] text-[var(--teal)] uppercase">{a.bulan}</span>
+                        <span className="tnum mt-1 font-serif text-[30px] text-[var(--ink)]">{a.hari}</span>
+                      </div>
+                      <span
+                        className={`rounded-full px-2.5 py-1 text-[11.5px] font-semibold ${
+                          a.sisa <= 7 ? "bg-[var(--teal)] text-[var(--on-teal)]" : "bg-[var(--bg)] text-[var(--ink-muted)] shadow-[inset_0_0_0_1px_var(--line)]"
+                        }`}
+                      >
+                        {a.sisa <= 0 ? t("timelineToday") : a.sisa === 1 ? t("timelineTomorrow") : t("timelineDays", { count: a.sisa })}
+                      </span>
+                    </div>
+                    <p className="mt-2 text-[12px] text-[var(--ink-faint)] capitalize">{a.namaHari}</p>
+                    <p className="mt-3 font-serif text-[17px] leading-snug text-[var(--ink)] group-hover:text-[var(--teal)]">{a.judul}</p>
+                    <div className="mt-auto flex items-center gap-2 pt-5 text-[12.5px] font-semibold text-[var(--ink-muted)]">
+                      {a.logo ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={gambarDashboard(a.logo, 128)} alt="" width={24} height={24} loading="lazy" className="h-6 w-6 rounded-[4px] bg-white object-contain p-0.5" />
+                      ) : null}
+                      {a.edisi}
+                    </div>
+                  </Link>
                 </li>
               ))}
             </ol>
