@@ -622,21 +622,21 @@ summary {
   }
 }
 
-/* Latar foto hero beranda (HeroFoto): silang-pudar + zoom sangat lambat. */
+/* Latar foto hero beranda (HeroFoto): silang-pudar; zoom halus bolak-balik
+   yang terus berjalan untuk semua foto, jadi tidak ada lompatan saat ganti. */
 .hero-foto {
   opacity: 0;
-  transform: scale(1.04);
-  transition: opacity 1.6s ease;
+  transition: opacity 2.4s ease-in-out;
+  animation: hero-foto-gerak 40s ease-in-out infinite alternate;
+  will-change: transform, opacity;
 }
 .hero-foto-aktif {
   opacity: 1;
-  animation: hero-foto-zoom 9s linear both;
 }
-@keyframes hero-foto-zoom {
-  from { transform: scale(1.04); }
-  to { transform: scale(1.12); }
+@keyframes hero-foto-gerak {
+  from { transform: scale(1.02); }
+  to { transform: scale(1.1); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-foto { transition: none; }
-  .hero-foto-aktif { animation: none; }
+  .hero-foto { transition: none; animation: none; }
 }
