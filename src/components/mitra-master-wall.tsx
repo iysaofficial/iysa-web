@@ -24,7 +24,7 @@ export function MitraMasterWall({ mitra }: { mitra: MitraMaster[] }) {
               height={96}
               loading="lazy"
               decoding="async"
-              className="logo-mitra max-h-full w-auto max-w-full object-contain"
+              className="logo-mitra h-full w-full object-contain"
             />
           </div>
           <p className="border-t border-[var(--line)] px-3 py-2.5 text-center text-[12.5px] leading-snug text-[var(--ink-muted)]">
