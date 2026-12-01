@@ -90,7 +90,7 @@ export async function EdisiDashboardKartu({ edisi }: { edisi: EdisiDashboard }) 
     [edisi.pendaftaranUrl, edisi.situs].find((u) => u && !keDasbor(u)) ?? null;
 
   return (
-    <article className="group/kartu relative flex h-full w-full flex-col overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--bg)] shadow-[0_1px_2px_rgb(0_0_0/0.04)] transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1 hover:border-[var(--teal)]/50 hover:shadow-[0_18px_40px_-18px_rgb(11_41_72/0.45)]">
+    <article className="group/kartu relative flex h-full w-full flex-col overflow-hidden rounded-[var(--radius)] border border-[var(--line)] bg-[var(--bg)] transition-colors duration-[var(--gerak-cepat)] hover:border-[var(--teal)]">
       {/* ── Media ── */}
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0b2948]">
         {adaBanner ? (
@@ -100,16 +100,13 @@ export async function EdisiDashboardKartu({ edisi }: { edisi: EdisiDashboard }) 
               src={gambarDashboard(edisi.banner ?? "", 640)}
               alt=""
               loading="lazy"
-              className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover/kartu:scale-[1.05]"
+              className="h-full w-full object-cover"
             />
-            <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#06182c]/80 via-[#06182c]/10 to-transparent" />
           </>
         ) : (
-          <div className="absolute inset-0 grid place-items-center bg-[linear-gradient(135deg,#0a2443_0%,#123d6f_55%,#1f5fae_100%)]">
-            <span aria-hidden className="absolute -top-10 -right-10 h-40 w-40 rounded-full bg-white/10 blur-2xl" />
-            <span aria-hidden className="absolute -bottom-12 -left-8 h-44 w-44 rounded-full bg-[#8ec5ff]/15 blur-2xl" />
+          <div className="absolute inset-0 grid place-items-center bg-[#0b2948]">
             {edisi.logo ? (
-              <span className="relative flex h-20 items-center rounded-xl bg-white px-5 py-3 shadow-lg">
+              <span className="relative flex h-20 items-center rounded-[var(--radius)] bg-white px-5 py-3">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={gambarDashboard(edisi.logo, 256)} alt="" loading="lazy" className="h-full w-auto max-w-[160px] object-contain" />
               </span>
@@ -119,17 +116,9 @@ export async function EdisiDashboardKartu({ edisi }: { edisi: EdisiDashboard }) 
           </div>
         )}
 
-        <span className={`absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11.5px] font-bold tracking-[0.02em] shadow-sm ${status.kelas}`}>
-          {status.titik && (
-            <span aria-hidden className="relative flex h-1.5 w-1.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-current opacity-60" />
-              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-current" />
-            </span>
-          )}
+        <span className={`absolute top-0 left-0 inline-flex items-center gap-1.5 px-3 py-1.5 text-[11.5px] font-bold tracking-[0.02em] ${status.kelas}`}>
+          {status.titik && <span aria-hidden className="inline-flex h-1.5 w-1.5 rounded-full bg-current" />}
           {status.teks}
-        </span>
-        <span className="tnum absolute top-3 right-3 rounded-full bg-black/35 px-2.5 py-1 text-[12px] font-bold text-white backdrop-blur-sm">
-          {edisi.tahun}
         </span>
       </div>
 
@@ -138,15 +127,15 @@ export async function EdisiDashboardKartu({ edisi }: { edisi: EdisiDashboard }) 
         {/* Logo menumpang di tepi banner — hanya bila banner berupa foto; bila
             bidang gradasi, logonya sudah di tengah media. */}
         {adaBanner && edisi.logo && (
-          <span className="absolute -top-8 left-5 flex h-14 items-center rounded-xl border border-[var(--line)] bg-white px-3 shadow-md">
+          <span className="absolute -top-8 left-5 flex h-14 items-center rounded-[var(--radius)] border border-[var(--line)] bg-white px-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={gambarDashboard(edisi.logo, 256)} alt="" loading="lazy" className="h-9 w-auto max-w-[120px] object-contain" />
           </span>
         )}
 
         <div className={adaBanner && edisi.logo ? "pt-6" : ""}>
-          <p className="font-sans text-[12px] leading-none font-bold tracking-[0.08em] text-[var(--teal)] uppercase">
-            {edisi.akronim}
+          <p className="tnum font-sans text-[12px] leading-none font-bold tracking-[0.06em] text-[var(--teal)] uppercase">
+            {edisi.akronim} <span className="font-normal text-[var(--ink-faint)]">{edisi.tahun}</span>
           </p>
           <h3 className="mt-2 font-serif text-[18px] leading-snug text-[var(--ink)]">
             <Link href={hrefSeri} className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none">
@@ -194,20 +183,16 @@ export async function EdisiDashboardKartu({ edisi }: { edisi: EdisiDashboard }) 
                   `relative z-10` supaya tombol ini menang atas tautan kartu. */}
               <a
                 href={hrefDaftar ?? hrefSeri}
-                className="relative z-10 inline-flex items-center gap-1.5 rounded-full bg-[var(--teal)] px-4 py-2 text-[13.5px] font-bold text-[var(--bg)] transition-[filter,transform] duration-200 hover:brightness-110 active:scale-[0.98]"
+                className="relative z-10 inline-flex items-center gap-1.5 bg-[var(--navy)] px-4 py-2 text-[13.5px] font-bold text-[var(--on-navy)] transition-opacity duration-[var(--gerak-cepat)] hover:opacity-90"
               >
                 {t("register")}
-                <span aria-hidden className="transition-transform duration-200 group-hover/kartu:translate-x-0.5">
-                  →
-                </span>
+                <span aria-hidden>→</span>
               </a>
             </>
           ) : (
-            <span className="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-[var(--ink-muted)] transition-colors duration-200 group-hover/kartu:text-[var(--teal)]">
+            <span className="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-[var(--ink-muted)] transition-colors duration-[var(--gerak-cepat)] group-hover/kartu:text-[var(--teal)]">
               {t("allEditions")}
-              <span aria-hidden className="transition-transform duration-200 group-hover/kartu:translate-x-0.5">
-                →
-              </span>
+              <span aria-hidden>→</span>
             </span>
           )}
         </div>

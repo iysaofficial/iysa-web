@@ -38,7 +38,7 @@ export function NewsletterDaftar({
       {/* ── Terbitan terbaru ── */}
       {utama && pilih === null && (
         <Link href={`/newsletter/${utama.slug}`}
-          className="group mb-14 grid overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--bg-sunk)] transition-colors hover:border-[var(--teal)] sm:grid-cols-[minmax(0,260px)_1fr]">
+          className="group mb-14 grid overflow-hidden rounded-[var(--radius)] border border-[var(--line)] bg-[var(--bg-sunk)] transition-colors hover:border-[var(--teal)] sm:grid-cols-[minmax(0,260px)_1fr]">
           <div className="relative aspect-[4/3] bg-[var(--bg)] sm:aspect-[3/4]">
             {utama.sampul && (
               // eslint-disable-next-line @next/next/no-img-element

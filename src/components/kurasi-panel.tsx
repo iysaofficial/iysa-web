@@ -190,7 +190,7 @@ export async function KurasiPanel({ locale }: { locale: string }) {
                 const isi = (
                   <>
                     <div className="flex items-start justify-between gap-2">
-                      <span className="flex h-11 min-w-11 items-center justify-center rounded-lg bg-white px-2 shadow-sm">
+                      <span className="flex h-11 min-w-11 items-center justify-center rounded-[var(--radius)] bg-white px-2">
                         {e.logo ? (
                           /* eslint-disable-next-line @next/next/no-img-element */
                           <img src={gambarDashboard(e.logo, 128)} alt="" loading="lazy" className="h-7 w-auto max-w-[84px] object-contain" />
@@ -220,13 +220,13 @@ export async function KurasiPanel({ locale }: { locale: string }) {
                   </>
                 );
                 const kelas =
-                  "flex h-full flex-col rounded-xl border border-[var(--on-navy)]/15 bg-[var(--on-navy)]/[0.06] p-4 transition-[transform,background-color,border-color] duration-300 ease-out";
+                  "flex h-full flex-col rounded-[var(--radius)] border border-[var(--on-navy)]/15 bg-[var(--on-navy)]/[0.06] p-4 transition-[transform,background-color,border-color] duration-300 ease-out";
                 return (
                   <li key={`${e.akronim}-${e.tahun}`}>
                     {seriDipin.has(e.akronim.toUpperCase()) ? (
                       <Link
                         href={`/kurasi/${slug}/${e.tahun}`}
-                        className={`${kelas} hover:-translate-y-0.5 hover:border-[var(--on-navy)]/35 hover:bg-[var(--on-navy)]/[0.1]`}
+                        className={`${kelas} hover:border-[var(--on-navy)]/35 hover:bg-[var(--on-navy)]/[0.1]`}
                       >
                         {isi}
                       </Link>

@@ -115,8 +115,10 @@ export function Section({
         {(eyebrow || title) && (
           <div className={`flex flex-wrap items-end justify-between gap-4 ${padat ? "mb-6" : "mb-10"}`}>
             <div>
-              {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-              {title && <h2 className="mt-2 font-serif text-title text-[var(--ink)]">{title}</h2>}
+              {/* Label kecil di atas judul dibuang (2026-12-01, "unslop"): judul
+                  seksi sudah cukup; label hanya tampil bila seksi tak berjudul. */}
+              {eyebrow && !title && <p className="eyebrow">{eyebrow}</p>}
+              {title && <h2 className="font-serif text-title text-[var(--ink)]">{title}</h2>}
               {lead && <p className="mt-3 max-w-[56ch] font-sans text-[var(--ink-muted)]">{lead}</p>}
             </div>
             {action}
@@ -222,7 +224,7 @@ export function Pill({
   };
   return (
     <span
-      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 font-sans text-[10.5px] font-bold tracking-[0.07em] uppercase ${map[tone]}`}
+      className={`inline-flex items-center rounded-[3px] border px-2 py-0.5 font-sans text-[11px] font-bold tracking-[0.04em] uppercase ${map[tone]}`}
     >
       {children}
     </span>

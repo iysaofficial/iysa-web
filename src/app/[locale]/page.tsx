@@ -20,7 +20,6 @@ import { stats, allEvents, allAffiliates } from "@/lib/data";
 import { semuaTerbitan } from "@/lib/newsletter";
 import { ambilKalender, ratakan } from "@/lib/kalender";
 import { judulNewsletter } from "@/lib/teks-event";
-import { intro, vision, mission, goals } from "@/content/profile";
 import { affiliateNames } from "@/content/affiliates";
 import { mediaPartners } from "@/content/external";
 
@@ -133,8 +132,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(110deg,#0a2443_0%,#0b2948_45%,#123d6f_78%,#1a4f8c_100%)]" />
         <div className="shell grid items-center gap-10 py-20 md:grid-cols-12 md:py-28">
           <div className="md:col-span-7">
-            <p className="rise font-sans text-[11.5px] font-bold tracking-[0.16em] text-white/75 uppercase">{t("eyebrow")}</p>
-            <h1 className="rise mt-5 max-w-[16ch] font-serif text-[clamp(2.6rem,1.4rem+5vw,5.5rem)] leading-[1.03] tracking-[-0.02em] text-white">
+            <h1 className="rise max-w-[16ch] font-serif text-[clamp(2.6rem,1.4rem+5vw,5.5rem)] leading-[1.03] tracking-[-0.02em] text-white">
               {t("heroTitle")}
             </h1>
             <p className="rise mt-6 max-w-[54ch] font-sans text-lead text-white/85">{t("heroBody")}</p>
@@ -153,7 +151,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
           <div className="md:col-span-5">
             <HeroAtom className="mx-auto md:mr-0 md:ml-auto"
               warnaHero={{ navy: "#ffffff", teal: "#2ec4b6", coral: "#ff6b4a", "bola-benua": "#1f5fae", "bola-badan": "#ffffff" }} />
-            <p className="mt-6 max-w-[40ch] text-[15px] leading-relaxed text-white/75 md:ml-auto">{intro[locale]}</p>
           </div>
         </div>
       </section>
@@ -161,7 +158,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
       {/* ── Pita info navy ── */}
       <section className="tema-navy">
         <div className="shell flex flex-col gap-2 py-4 text-[13.5px] md:flex-row md:items-center md:justify-between md:gap-8">
-          <p className="font-sans text-[11px] font-bold tracking-[0.16em] text-[var(--ink-faint)] uppercase">{t("stripEyebrow")}</p>
           <p className="text-[var(--ink)]">
             {dibuka.length > 0
               ? tutupTerdekat ? t("stripOpen", { count: semuaDibuka.length, date: tutupTerdekat }) : t("stripOpenNoDate", { count: semuaDibuka.length })
@@ -176,10 +172,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         <section className="border-b border-[var(--line)]">
           <div className="shell py-16 md:py-20">
             <div className="flex flex-wrap items-end justify-between gap-4">
-              <div>
-                <p className="eyebrow">{t("timelineEyebrow")}</p>
-                <h2 className="mt-3 font-serif text-display font-normal text-[var(--navy)]">{t("timelineTitle")}</h2>
-              </div>
+              <h2 className="font-serif text-title text-[var(--ink)]">{t("timelineTitle")}</h2>
               <MoreLink href="/kalender">{t("timelineAll")}</MoreLink>
             </div>
             {/* Ponsel: daftar rapat bertanggal di kiri (dulu tiap agenda
@@ -187,7 +180,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
             <ol className="relative mt-8 divide-y divide-[var(--line)] border-y border-[var(--line)] sm:mt-12 sm:grid sm:grid-cols-2 sm:gap-8 sm:divide-y-0 sm:border-b-0 sm:border-t-2 sm:border-[var(--navy)] lg:grid-cols-5 lg:gap-0">
               {agendaDekat.map((a, k) => (
                 <li key={k} className="relative grid grid-cols-[76px_1fr] gap-x-3 py-3.5 sm:block sm:py-0 sm:pt-8 lg:border-l lg:border-[var(--line)] lg:px-5 lg:first:border-l-0 lg:first:pl-0">
-                  <span aria-hidden className="absolute -top-[7px] left-0 hidden h-3 w-3 rounded-full border-2 border-[var(--navy)] bg-[var(--bg)] sm:block lg:left-5 lg:first:left-0" />
                   <p className="tnum row-span-2 font-serif text-[19px] leading-tight text-[var(--teal)] uppercase sm:text-[24px] sm:leading-normal">{a.tanggalPendek}</p>
                   <p className="font-serif text-[16px] leading-snug text-[var(--ink)] sm:mt-3">{a.judul}</p>
                   <p className="mt-1 text-[12.5px] text-[var(--ink-faint)] sm:mt-2">{a.edisi}</p>
@@ -275,45 +267,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
           komponennya. */}
       <KurasiPanel locale={locale} />
 
-      {/* ── Visi, misi, tujuan ────────────────────────────────────── */}
-      <Section eyebrow={t("visionEyebrow")} title={t("visionTitle")} sunk>
-        <div className="grid gap-10 md:grid-cols-12 md:gap-12">
-          <div className="md:col-span-5">
-            <h3 className="eyebrow">{t("vision")}</h3>
-            <p className="mt-3 font-serif text-lead leading-snug text-[var(--ink)]">{vision[locale]}</p>
-          </div>
-
-          <div className="md:col-span-7 md:grid md:grid-cols-2 md:gap-10">
-            <div>
-              <h3 className="eyebrow">{t("mission")}</h3>
-              <ol className="mt-3 flex flex-col gap-3">
-                {mission.map((m, i) => (
-                  <li key={i} className="flex gap-3 text-[15px] text-[var(--ink-muted)]">
-                    <span className="tnum shrink-0 font-sans text-[12px] font-bold text-[var(--teal)]">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    {m[locale]}
-                  </li>
-                ))}
-              </ol>
-            </div>
-            <div className="mt-8 md:mt-0">
-              <h3 className="eyebrow">{t("goals")}</h3>
-              <ol className="mt-3 flex flex-col gap-3">
-                {goals.map((g, i) => (
-                  <li key={i} className="flex gap-3 text-[15px] text-[var(--ink-muted)]">
-                    <span className="tnum shrink-0 font-sans text-[12px] font-bold text-[var(--teal)]">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    {g[locale]}
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </div>
-        </div>
-      </Section>
-
       {/* ── Mitra ─────────────────────────────────────────────────── */}
       <Section
         eyebrow={t("partnersEyebrow")}
@@ -338,7 +291,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                   .map((m) => {
                     const href = situsMitra(m);
                     const kelas =
-                      "inline-flex rounded-full border border-[var(--line)] px-3.5 py-1.5 text-[13.5px] text-[var(--ink-muted)]";
+                      "inline-flex rounded-[var(--radius)] border border-[var(--line)] px-3.5 py-1.5 text-[13.5px] text-[var(--ink-muted)]";
                     return (
                       <li key={m.id}>
                         {href ? (
@@ -367,7 +320,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                 <li key={a.slug}>
                   <Link
                     href={`/mitra/${a.slug}`}
-                    className="inline-flex rounded-full border border-[var(--line)] px-3.5 py-1.5 text-[13.5px] text-[var(--ink-muted)] transition-colors duration-[var(--gerak-cepat)] hover:border-[var(--teal)] hover:text-[var(--teal)]"
+                    className="inline-flex rounded-[var(--radius)] border border-[var(--line)] px-3.5 py-1.5 text-[13.5px] text-[var(--ink-muted)] transition-colors duration-[var(--gerak-cepat)] hover:border-[var(--teal)] hover:text-[var(--teal)]"
                   >
                     {affiliateNames[a.slug] ?? a.name}
                   </Link>
@@ -421,26 +374,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         <PitaDaftar teks={t("openBar", { count: semuaDibuka.length })} aksi={t("openBarCta")} />
       )}
 
-      {/* ── Pita ajakan biru (konsep GYSO) ── */}
-      <section className="tema-biru">
-        <div className="shell flex flex-col gap-6 py-14 md:flex-row md:items-center md:justify-between md:py-16">
-          <div>
-            <p className="font-sans text-[11.5px] font-bold tracking-[0.16em] text-[var(--ink-muted)] uppercase">{t("ctaBandEyebrow")}</p>
-            <h2 className="mt-3 font-serif text-display font-normal text-white">{t("ctaBandTitle")}</h2>
-            <p className="mt-3 max-w-[52ch] text-[15px] text-[var(--ink-muted)]">{t("ctaBandBody")}</p>
-          </div>
-          <Link href="/event" className="group inline-flex shrink-0 items-center gap-3 bg-white px-7 py-3.5 text-[14.5px] font-bold text-[#0b2948] transition-opacity hover:opacity-90">
-            {t("ctaBandButton")} <span aria-hidden className="transition-transform group-hover:translate-x-0.5">→</span>
-          </Link>
-        </div>
-      </section>
-
       {/* ── Newsletter ────────────────────────────────────────────── */}
       <Section sunk>
         <div className="grid gap-10 md:grid-cols-12 md:gap-12">
           <div className="md:col-span-7">
-            <p className="eyebrow">{t("newsletterEyebrow")}</p>
-            <h2 className="mt-2 font-serif text-title text-[var(--ink)]">{t("newsletterTitle")}</h2>
+            <h2 className="font-serif text-title text-[var(--ink)]">{t("newsletterTitle")}</h2>
             <p className="mt-3 max-w-[52ch] font-sans text-[var(--ink-muted)]">{t("newsletterBody")}</p>
             {latestIssue && (
               <div className="mt-6 flex flex-wrap items-center gap-3">
