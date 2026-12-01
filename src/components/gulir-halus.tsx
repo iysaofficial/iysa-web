@@ -61,6 +61,11 @@ export function GulirHalus() {
         syncTouch: false,
       });
 
+      /* Dipakai menu ponsel untuk menghentikan gulir halaman selama terbuka:
+         Lenis menggulir jendela lewat skrip, jadi `overflow: hidden` saja
+         tidak menghentikannya. */
+      (window as unknown as { __lenis?: typeof lenis }).__lenis = lenis;
+
       let bingkai = 0;
       const jalan = (waktu: number) => {
         lenis.raf(waktu);
@@ -70,6 +75,7 @@ export function GulirHalus() {
 
       hentikan = () => {
         cancelAnimationFrame(bingkai);
+        delete (window as unknown as { __lenis?: typeof lenis }).__lenis;
         lenis.destroy();
       };
     })();

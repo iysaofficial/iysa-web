@@ -27,6 +27,8 @@ export function SiteHeader() {
     const html = document.documentElement;
     const semula = html.style.overflow;
     html.style.overflow = "hidden";
+    const lenis = (window as unknown as { __lenis?: { stop(): void; start(): void } }).__lenis;
+    lenis?.stop();
     const tutup = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     const lebar = window.matchMedia("(min-width: 1024px)");
     const keDesktop = () => lebar.matches && setOpen(false);
@@ -34,6 +36,7 @@ export function SiteHeader() {
     lebar.addEventListener("change", keDesktop);
     return () => {
       html.style.overflow = semula;
+      lenis?.start();
       window.removeEventListener("keydown", tutup);
       lebar.removeEventListener("change", keDesktop);
     };
@@ -155,6 +158,7 @@ export function SiteHeader() {
       {open && (
         <div
           id="menu-ponsel"
+          data-lenis-prevent
           className="max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-[var(--line)] lg:hidden"
         >
           <nav aria-label={t("menu")} className="shell pt-4 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
