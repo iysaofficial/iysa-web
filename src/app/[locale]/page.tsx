@@ -143,7 +143,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         {/* Latar foto momen event dari dokumentasi dasbor (berganti pelan),
             dilapisi navy pekat di sisi teks. Pilihan fotonya: content/hero-foto.ts. */}
         <HeroFoto foto={fotoHero} />
-        <div className="shell grid items-center gap-10 py-20 md:grid-cols-12 md:py-28">
+        <div className="shell grid items-center gap-10 pt-[64vw] pb-14 md:grid-cols-12 md:py-28">
           <div className="md:col-span-7">
             <h1 className="rise max-w-[16ch] font-serif text-[clamp(2.6rem,1.4rem+5vw,5.5rem)] leading-[1.03] tracking-[-0.02em] text-white">
               {t("heroTitle")}
