@@ -621,3 +621,22 @@ summary {
     color: var(--on-coral);
   }
 }
+
+/* Latar foto hero beranda (HeroFoto): silang-pudar + zoom sangat lambat. */
+.hero-foto {
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 1.6s ease;
+}
+.hero-foto-aktif {
+  opacity: 1;
+  animation: hero-foto-zoom 9s linear both;
+}
+@keyframes hero-foto-zoom {
+  from { transform: scale(1.04); }
+  to { transform: scale(1.12); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-foto { transition: none; }
+  .hero-foto-aktif { animation: none; }
+}

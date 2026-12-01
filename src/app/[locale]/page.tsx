@@ -7,6 +7,8 @@ import { Section, StatRow, MoreLink, Pill } from "@/components/ui";
 import { SubscribeForm } from "@/components/subscribe-form";
 import { EventCard } from "@/components/event-card";
 import { HeroAtom } from "@/components/hero-atom";
+import { HeroFoto } from "@/components/hero-foto";
+import { fotoHero } from "@/content/hero-foto";
 import { statusEvent, waktuEvent } from "@/lib/event-seri";
 import { PartnerWall } from "@/components/partner-wall";
 import { MitraMasterWall } from "@/components/mitra-master-wall";
@@ -127,9 +129,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
     <>
       {/* ── Hero (konsep GYSO): bidang navy bergradasi + logo IYSA 3D ── */}
       <section className="relative isolate overflow-hidden bg-[#0b2948] text-white">
-        {/* Latar polos bergradasi: gelap di sisi teks (kontras judul), makin biru
-            ke sisi lambang 3D — tanpa kisi, tanpa foto. */}
-        <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(110deg,#0a2443_0%,#0b2948_45%,#123d6f_78%,#1a4f8c_100%)]" />
+        {/* Latar foto momen event dari dokumentasi dasbor (berganti pelan),
+            dilapisi navy pekat di sisi teks. Pilihan fotonya: content/hero-foto.ts. */}
+        <HeroFoto foto={fotoHero} locale={locale === "en" ? "en" : "id"} />
         <div className="shell grid items-center gap-10 py-20 md:grid-cols-12 md:py-28">
           <div className="md:col-span-7">
             <h1 className="rise max-w-[16ch] font-serif text-[clamp(2.6rem,1.4rem+5vw,5.5rem)] leading-[1.03] tracking-[-0.02em] text-white">
