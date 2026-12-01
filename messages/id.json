@@ -9,7 +9,7 @@
     "partners": "Mitra",
     "faq": "FAQ",
     "contact": "Kontak",
-    "dashboard": "Dasbor Peserta",
+    "dashboard": "Masuk dasbor",
     "menu": "Menu",
     "close": "Tutup",
     "skipToContent": "Lompat ke isi",
@@ -25,7 +25,13 @@
     "photos": "Galeri foto",
     "expertTeam": "Tim ahli",
     "more": "Lainnya",
-    "calendarShort": "Kalender"
+    "calendarShort": "Kalender",
+    "competitions": "Kompetisi",
+    "news": "Kabar",
+    "about": "Tentang IYSA",
+    "allEvents": "Semua event",
+    "videos": "Galeri video",
+    "register": "Daftar lomba"
   },
   "home": {
     "eyebrow": "Indonesian Young Scientist Association",

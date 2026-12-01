@@ -9,7 +9,7 @@
     "partners": "Partners",
     "faq": "FAQ",
     "contact": "Contact",
-    "dashboard": "Dashboard",
+    "dashboard": "Dashboard login",
     "menu": "Menu",
     "close": "Close",
     "skipToContent": "Skip to content",
@@ -25,7 +25,13 @@
     "photos": "Photo gallery",
     "expertTeam": "Expert team",
     "more": "More",
-    "calendarShort": "Calendar"
+    "calendarShort": "Calendar",
+    "competitions": "Competitions",
+    "news": "News",
+    "about": "About IYSA",
+    "allEvents": "All events",
+    "videos": "Video gallery",
+    "register": "Register"
   },
   "home": {
     "eyebrow": "Indonesian Young Scientist Association",

@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { primaryNav, secondaryNav } from "@/lib/nav";
+import { footerNav, secondaryNav } from "@/lib/nav";
 import { org, addressLine, primaryWhatsapp } from "@/content/org";
 import { SubscribeForm } from "./subscribe-form";
 import { IysaWordmark } from "./iysa-logo";
@@ -34,7 +34,7 @@ export async function SiteFooter() {
           <nav aria-label={t("explore")} className="md:col-span-2">
             <h2 className="eyebrow">{t("explore")}</h2>
             <ul className="mt-4 flex flex-col gap-2.5">
-              {primaryNav.map((item) => (
+              {footerNav.map((item) => (
                 <li key={item.key}>
                   <Link
                     href={item.path}

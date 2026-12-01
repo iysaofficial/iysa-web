@@ -12,22 +12,56 @@ export type NavItem = {
   children?: NavItem[];
 };
 
+/**
+ * Menu atas berkelompok (2026-12-01, permintaan Pras). Dulu delapan menu
+ * sejajar, Kurasi tidak ada di atas, dan Galeri langsung membuka video.
+ * Kelompok hanya memuat halaman yang SUDAH ada; jalur per peran ("Ikut
+ * Serta") dan daftar pemenang menyusul di tahap berikutnya.
+ * `path` kelompok = tujuan bila judul menunya diklik.
+ */
 export const primaryNav: NavItem[] = [
-  { key: "profile", path: "/profil" },
   {
-    key: "events",
+    key: "competitions",
     path: "/event",
     children: [
-      { key: "events", path: "/event" },
-      { key: "partners", path: "/mitra" },
+      { key: "allEvents", path: "/event" },
+      { key: "calendar", path: "/kalender" },
+      { key: "affiliateEvents", path: "/event/afiliasi" },
+      { key: "eventSites", path: "/event/situs" },
     ],
   },
+  { key: "curation", path: "/kurasi" },
+  {
+    key: "news",
+    path: "/newsletter",
+    children: [
+      { key: "newsletter", path: "/newsletter" },
+      { key: "photos", path: "/galeri/foto" },
+      { key: "videos", path: "/galeri/video" },
+    ],
+  },
+  {
+    key: "about",
+    path: "/profil",
+    children: [
+      { key: "profile", path: "/profil" },
+      { key: "team", path: "/tim" },
+      { key: "expertTeam", path: "/tim/ahli" },
+      { key: "partners", path: "/mitra" },
+      { key: "faq", path: "/faq" },
+      { key: "contact", path: "/kontak" },
+    ],
+  },
+];
+
+/** Daftar datar untuk kolom "Jelajahi" di kaki halaman. */
+export const footerNav: NavItem[] = [
+  { key: "profile", path: "/profil" },
+  { key: "events", path: "/event" },
   { key: "team", path: "/tim" },
-  /* Kalender jadi menu utama: di menu Event ia hanya submenu, dan navbar
-     desktop tidak merender submenu — sehingga tidak terjangkau dari atas. */
   { key: "calendarShort", path: "/kalender" },
   { key: "newsletter", path: "/newsletter" },
-  { key: "gallery", path: "/galeri/video" },
+  { key: "gallery", path: "/galeri/foto" },
   { key: "faq", path: "/faq" },
   { key: "contact", path: "/kontak" },
 ];
