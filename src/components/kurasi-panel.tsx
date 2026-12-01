@@ -92,7 +92,7 @@ export async function KurasiPanel({ locale }: { locale: string }) {
     // tepat di atas angka SIMT dan tautan pemeriksaannya — dua hal yang paling
     // tidak boleh terhalang di halaman ini. Sekarang ia lewat di belakang
     // panel, lalu muncul lagi di bawahnya.
-    <section className="relative z-30 border-y border-[var(--line)] bg-[var(--navy)] text-[var(--on-navy)]">
+    <section className="panel-kurasi relative z-30 border-y border-[var(--line)] bg-[var(--navy)] text-[var(--on-navy)]">
       <div className="shell py-14 md:py-20">
         <div className="grid gap-10 md:grid-cols-12 md:gap-14">
           {/* Klaim dan buktinya */}

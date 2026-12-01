@@ -581,3 +581,43 @@ summary {
   .text-\[11\.5px\] { font-size: 12.5px; }
   .text-\[12px\] { font-size: 13px; }
 }
+
+/*
+ * ── Tema terang tidak setengah gelap (2026-12-01, permintaan Pras) ──────
+ * Hero, panel Kurasi, dan kaki halaman navy menutup ±47% tinggi beranda
+ * terang. Hero dan kaki tetap navy sebagai pembuka/penutup; panel Kurasi di
+ * tema TERANG jadi abu-biru muda bertinta navy (bidang gelap ±27%). Panel
+ * ini menulis warnanya lewat --navy/--on-navy, jadi cukup dua variabel itu
+ * yang ditimpa di dalamnya. Tema gelap dikembalikan ke nilainya sendiri.
+ */
+.panel-kurasi {
+  --navy: #eef3fa;
+  --on-navy: #0b2948;
+}
+:root[data-theme="dark"] .panel-kurasi {
+  --navy: #a9c2f0;
+  --on-navy: #0c1220;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .panel-kurasi {
+    --navy: #a9c2f0;
+    --on-navy: #0c1220;
+  }
+}
+
+/* Tombol Langganan: navy seperti tombol utama lain di tema terang; tema
+   gelap tetap koral seperti sebelumnya. */
+.tombol-langganan {
+  background-color: var(--navy);
+  color: var(--on-navy);
+}
+:root[data-theme="dark"] .tombol-langganan {
+  background-color: var(--coral);
+  color: var(--on-coral);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .tombol-langganan {
+    background-color: var(--coral);
+    color: var(--on-coral);
+  }
+}
