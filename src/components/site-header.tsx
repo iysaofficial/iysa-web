@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { primaryNav, type NavItem } from "@/lib/nav";
@@ -19,6 +19,25 @@ export function SiteHeader() {
   /** Kelompok aktif bila salah satu anaknya (atau tujuannya sendiri) aktif. */
   const kelompokAktif = (item: NavItem) =>
     item.children ? item.children.some((c) => isActive(c.path)) : isActive(item.path);
+
+  /* Menu ponsel lebih tinggi dari layar: panelnya digulir sendiri, dan halaman
+     di belakangnya dikunci supaya sapuan jari tidak menggulir beranda. */
+  useEffect(() => {
+    if (!open) return;
+    const html = document.documentElement;
+    const semula = html.style.overflow;
+    html.style.overflow = "hidden";
+    const tutup = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const lebar = window.matchMedia("(min-width: 1024px)");
+    const keDesktop = () => lebar.matches && setOpen(false);
+    window.addEventListener("keydown", tutup);
+    lebar.addEventListener("change", keDesktop);
+    return () => {
+      html.style.overflow = semula;
+      window.removeEventListener("keydown", tutup);
+      lebar.removeEventListener("change", keDesktop);
+    };
+  }, [open]);
 
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--line)] bg-[var(--bg)]/88 backdrop-blur-md">
@@ -134,8 +153,11 @@ export function SiteHeader() {
 
       {/* Panel ponsel. Ponsel yang utama — peserta mendaftar dari HP. */}
       {open && (
-        <div id="menu-ponsel" className="border-t border-[var(--line)] lg:hidden">
-          <nav aria-label={t("menu")} className="shell py-4">
+        <div
+          id="menu-ponsel"
+          className="max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-[var(--line)] lg:hidden"
+        >
+          <nav aria-label={t("menu")} className="shell pt-4 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
             <ul className="flex flex-col gap-5">
               {primaryNav.map((item) => (
                 <li key={item.key}>
