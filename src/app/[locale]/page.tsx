@@ -33,9 +33,9 @@ export async function generateMetadata({
   return pageMetadata({
     locale,
     path: "/",
-    title: t("heroTitle"),
+    title: "IYSA - Indonesian Young Scientist Association",
     description: t("heroBody"),
-    ogTitle: "Indonesian Young Scientist Association",
+    ogTitle: "IYSA - Indonesian Young Scientist Association",
     og: { eyebrow: "IYSA", heading: t("heroTitle"), meta: t("heroLead") },
   });
 }

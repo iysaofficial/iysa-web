@@ -30,7 +30,7 @@ export async function generateMetadata({
     title: {
       // Judul per halaman mengisi %s. Situs lama memakai satu <title> global
       // untuk 80 halaman — semuanya tampil identik di hasil pencarian.
-      default: "IYSA — Indonesian Young Scientist Association",
+      default: "IYSA - Indonesian Young Scientist Association",
       template: "%s — IYSA",
     },
     description: t("heroBody"),
@@ -42,7 +42,7 @@ export async function generateMetadata({
       locale: locale === "id" ? "id_ID" : "en_US",
       alternateLocale: locale === "id" ? "en_US" : "id_ID",
       url: `${siteUrl}/${locale}`,
-      title: "IYSA — Indonesian Young Scientist Association",
+      title: "IYSA - Indonesian Young Scientist Association",
       description: t("heroBody"),
     },
     twitter: { card: "summary_large_image" },
