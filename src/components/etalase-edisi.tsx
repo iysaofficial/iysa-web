@@ -2,6 +2,7 @@
 
 import { Children, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { TombolSamping } from "./penggeser-mendatar";
+import { fokusFoto, type Fokus } from "@/lib/fokus-foto";
 
 /**
  * Etalase edisi beranda (2026-12-01), dua ragam:
@@ -96,19 +97,85 @@ function Jalur({ kartu, jalur, aktif, setAktif, sorot, diAkhir, atribut }: { kar
   );
 }
 
+/**
+ * Gambar latar yang DITEMPATKAN menurut titik wajahnya (2026-12-02, permintaan
+ * Pras: wajah di latar jangan tertutup kartu). Kartu menutupi tengah-kanan
+ * etalase, jadi titik fokus foto (`lib/fokus-foto.ts`, hasil deteksi wajah)
+ * ditaruh di sisi kiri yang bersih: ±27% lebar bidang gambar di layar lebar,
+ * tengah di ponsel. Ukuran = cukup untuk menutupi bidang, diperbesar seperlunya
+ * (maks. 1,7×) bila wajahnya terlalu ke tepi untuk mencapai titik itu.
+ */
+function GambarFokus({ src, fokus, className }: { src: string; fokus: Fokus; className?: string }) {
+  const bidang = useRef<HTMLDivElement>(null);
+  const [gaya, setGaya] = useState<React.CSSProperties>({ inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: `${fokus.x * 100}% ${fokus.y * 100}%` });
+  const ukuran = useRef<{ w: number; h: number } | null>(null);
+
+  const atur = useCallback(() => {
+    const el = bidang.current;
+    const u = ukuran.current;
+    if (!el || !u) return;
+    const cw = el.clientWidth, ch = el.clientHeight;
+    if (!cw || !ch) return;
+    const lebar = window.matchMedia("(min-width: 64rem)").matches;
+    const tx = lebar ? 0.27 : 0.5, ty = lebar ? 0.4 : 0.32;
+    const tutup = Math.max(cw / u.w, ch / u.h);
+    // Skala minimum agar titik fokus bisa tepat di (tx, ty) tanpa memperlihatkan tepi gambar.
+    const perlu = Math.max(
+      fokus.x > 0 ? (tx * cw) / (fokus.x * u.w) : 0,
+      fokus.x < 1 ? ((1 - tx) * cw) / ((1 - fokus.x) * u.w) : 0,
+      fokus.y > 0 ? (ty * ch) / (fokus.y * u.h) : 0,
+      fokus.y < 1 ? ((1 - ty) * ch) / ((1 - fokus.y) * u.h) : 0,
+    );
+    // Ponsel: bidangnya sempit-tinggi, pembesaran besar membuat wajah memenuhi layar.
+    const sk = Math.min(Math.max(tutup * 1.04, perlu), tutup * (lebar ? 1.7 : 1.15));
+    const rw = u.w * sk, rh = u.h * sk;
+    const kiri = Math.min(0, Math.max(cw - rw, tx * cw - fokus.x * rw));
+    const atas = Math.min(0, Math.max(ch - rh, ty * ch - fokus.y * rh));
+    setGaya({ left: kiri, top: atas, width: rw, height: rh, maxWidth: "none" });
+  }, [fokus.x, fokus.y]);
+
+  useEffect(() => {
+    const el = bidang.current;
+    if (!el) return;
+    const ro = new ResizeObserver(atur);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [atur]);
+
+  return (
+    <div ref={bidang} className={`absolute inset-0 overflow-hidden ${className ?? ""}`}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={src}
+        alt=""
+        className="absolute"
+        style={gaya}
+        onLoad={(e) => {
+          const i = e.currentTarget;
+          ukuran.current = { w: i.naturalWidth, h: i.naturalHeight };
+          atur();
+        }}
+      />
+    </div>
+  );
+}
+
 function LapisLatar({ p, masuk }: { p: PratinjauEdisi; masuk?: boolean }) {
+  const fokus = fokusFoto(p.gambar) ?? { x: 0.5, y: 0.4 };
   return (
     <div aria-hidden className={`absolute inset-0 -z-20 ${masuk ? "etalase-pudar" : ""}`}>
       {p.gambar ? (
-        /* Gambar hanya 3/4 kiri, memudar bersih ke kanan (2026-12-02). */
-        <div className="etalase-gambar-kiri absolute inset-y-0 left-0">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={p.gambar} alt="" className="absolute inset-0 h-full w-full object-cover" />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={p.gambar} alt="" className="etalase-buram absolute inset-0 h-full w-full object-cover" />
-          {/* Penggelap ikut memudar bersama gambar, jadi sisi kanan = warna tema. */}
-          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(9,32,60,0.5)_0%,rgba(9,32,60,0.28)_30%,rgba(9,32,60,0.38)_60%,rgba(9,32,60,0.5)_100%)]" />
-          <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[rgba(9,32,60,0.8)] to-transparent" />
+        /* Gambar 3/4 kiri, memudar bersih ke kanan; di layar lebar bidangnya
+           dimiringkan sedikit menjauh ke kanan (perspektif dari kiri), jadi
+           wajah di sisi kiri terasa dekat dan sisi yang tertutup kartu mundur. */
+        <div className="etalase-perspektif absolute inset-y-0 left-0 etalase-gambar-kiri">
+          <div className="etalase-bidang absolute inset-0">
+            <GambarFokus src={p.gambar} fokus={fokus} />
+            <GambarFokus src={p.gambar} fokus={fokus} className="etalase-buram" />
+            {/* Penggelap ikut memudar bersama gambar, jadi sisi kanan = warna tema. */}
+            <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(9,32,60,0.42)_0%,rgba(9,32,60,0.22)_30%,rgba(9,32,60,0.38)_60%,rgba(9,32,60,0.5)_100%)]" />
+            <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[rgba(9,32,60,0.8)] to-transparent" />
+          </div>
         </div>
       ) : (
         <div className="absolute inset-0 bg-[radial-gradient(70%_80%_at_20%_30%,#1f5fae,#0b2948)]" />
