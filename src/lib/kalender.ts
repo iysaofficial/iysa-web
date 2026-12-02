@@ -40,11 +40,18 @@ export type EdisiKalender = {
 export type Entri = AgendaKalender & { edisi: EdisiKalender };
 
 /** `bahasa` = bahasa halaman: judul kegiatan diterjemahkan dasbor (tersimpan, lalu glosarium). */
+/* Dicoba dua kali, tenggat 15 dtk (2026-12-02): panggilan dari Vercel ke API
+   dasbor kadang lambat; sekali gagal, seksi "Tanggal Penting" di beranda
+   hilang sampai revalidasi berikutnya. */
 export async function ambilKalender(dari: string, sampai: string, bahasa: "id" | "en"): Promise<EdisiKalender[] | null> {
+  return (await ambilKalenderSekali(dari, sampai, bahasa)) ?? (await ambilKalenderSekali(dari, sampai, bahasa));
+}
+
+async function ambilKalenderSekali(dari: string, sampai: string, bahasa: "id" | "en"): Promise<EdisiKalender[] | null> {
   try {
     const r = await fetch(`${PANGKAL}/_kalender?lembaga=IYSA,YPBI&dari=${dari}&sampai=${sampai}&bahasa=${bahasa}`, {
       next: { revalidate: SEGAR, tags: ["kalender"] },
-      signal: AbortSignal.timeout(8000),
+      signal: AbortSignal.timeout(15000),
     });
     if (!r.ok) return null;
     const j = (await r.json()) as { status?: string; data?: { edisi?: EdisiKalender[] } };
@@ -89,3 +96,61 @@ export function ratakan(edisi: EdisiKalender[]): Entri[] {
     .flatMap((e) => e.agenda.map((a) => ({ ...a, edisi: e })))
     .sort((a, b) => a.tanggal.localeCompare(b.tanggal) || a.edisi.akronim.localeCompare(b.edisi.akronim));
 }
+
+/**
+ * Event berorientasi MODA (2026-12-01) — seperti poster "IYSA Event Calendar":
+ * per edisi, rentang KOMPETISI DARING dan KOMPETISI LURING.
+ *
+ * Dasbor menurunkan kolom `online/offline_starts_at` dari timeline jalur
+ * online/offline (BE: modules/timelines/selaras-tanggal-moda.ts); kolom itu
+ * tidak ada di API publik, jadi diturunkan dengan cara yang sama di sini dari
+ * agenda `kegiatan` per jalur: hari paling awal s.d. paling akhir.
+ */
+export type Rentang = { mulai: string; selesai: string };
+export type EventModa = {
+  akronim: string;
+  tahun: string;
+  nama: string;
+  logo: string | null;
+  situs: string | null;
+  /** Slug seri untuk tautan halaman edisi (diisi halaman lewat slugSeri). */
+  seri: string;
+  dibuka: boolean;
+  daring: Rentang | null;
+  luring: Rentang | null;
+  lokasi: string | null;
+  /** Batas pendaftaran & pembayaran edisi (jadwal kegiatan "Batas …"). */
+  batasDaftar: string | null;
+  batasBayar: string | null;
+};
+
+export function eventModa(edisi: EdisiKalender[]): EventModa[] {
+  const rentang = (tgl: string[]): Rentang | null =>
+    tgl.length ? { mulai: tgl.reduce((a, b) => (b < a ? b : a)), selesai: tgl.reduce((a, b) => (b > a ? b : a)) } : null;
+  return edisi
+    .map((e) => {
+      const kg = e.agenda.filter((a) => a.jenis === "kegiatan");
+      const luring = kg.filter((a) => a.jalur === "offline");
+      const penting = e.agenda.filter((a) => a.jenis === "penting");
+      const cari = (re: RegExp) => penting.filter((a) => re.test(a.judul)).map((a) => a.tanggal).sort()[0] ?? null;
+      return {
+        akronim: e.akronim,
+        tahun: e.tahun,
+        nama: e.nama,
+        logo: e.logo,
+        situs: e.situs,
+        seri: e.akronim.toLowerCase(),
+        dibuka: e.pendaftaran_dibuka,
+        daring: rentang(kg.filter((a) => a.jalur === "online").map((a) => a.tanggal)),
+        luring: rentang(luring.map((a) => a.tanggal)),
+        lokasi: luring.map((a) => a.lokasi).find(Boolean) ?? null,
+        batasDaftar: cari(/pendaftaran|registration/i),
+        batasBayar: cari(/pembayaran|payment/i),
+      };
+    })
+    .filter((e) => e.daring || e.luring);
+}
+
+/** Tanggal paling awal di antara fase daring/luring. */
+export const awalEvent = (e: EventModa) => [e.daring?.mulai, e.luring?.mulai].filter(Boolean).sort()[0] as string;
+export const akhirEvent = (e: EventModa) => [e.daring?.selesai, e.luring?.selesai].filter(Boolean).sort().at(-1) as string;

@@ -1,0 +1,879 @@
+[
+ {
+  "nama": "Ade Kuswara, S.Pd.",
+  "jenis": "staff_ahli",
+  "institusi": null,
+  "negara": null,
+  "provinsi": null,
+  "pendidikan": null,
+  "keahlian": [],
+  "foto": null,
+  "menjuri": [],
+  "panitia": []
+ },
+ {
+  "nama": "Damsianus Sepulo Tukan, S.Pd",
+  "jenis": "staff_ahli",
+  "institusi": null,
+  "negara": null,
+  "provinsi": null,
+  "pendidikan": null,
+  "keahlian": [],
+  "foto": null,
+  "menjuri": [],
+  "panitia": []
+ },
+ {
+  "nama": "Dewi Suryana, S.Pd.",
+  "jenis": "staff_ahli",
+  "institusi": null,
+  "negara": null,
+  "provinsi": null,
+  "pendidikan": null,
+  "keahlian": [],
+  "foto": null,
+  "menjuri": [],
+  "panitia": []
+ },
+ {
+  "nama": "Maulidia Putri Laksmi",
+  "jenis": "staff_ahli",
+  "institusi": null,
+  "negara": null,
+  "provinsi": null,
+  "pendidikan": null,
+  "keahlian": [],
+  "foto": null,
+  "menjuri": [],
+  "panitia": []
+ },
+ {
+  "nama": "Ratih Pramayanti, S.Pd, MM",
+  "jenis": "staff_ahli",
+  "institusi": null,
+  "negara": null,
+  "provinsi": null,
+  "pendidikan": null,
+  "keahlian": [],
+  "foto": null,
+  "menjuri": [],
+  "panitia": []
+ },
+ {
+  "nama": "Zulfah Magdalena, S.Pd., M.Si",
+  "jenis": "staff_ahli",
+  "institusi": null,
+  "negara": null,
+  "provinsi": null,
+  "pendidikan": null,
+  "keahlian": [],
+  "foto": null,
+  "menjuri": [],
+  "panitia": []
+ },
+ {
+  "nama": "Deborah Taruly Widyaharumi, M.Pd.",
+  "jenis": "staff_ahli",
+  "institusi": null,
+  "negara": null,
+  "provinsi": null,
+  "pendidikan": null,
+  "keahlian": [],
+  "foto": null,
+  "menjuri": [],
+  "panitia": []
+ },
+ {
+  "nama": "Helita, M.Pd",
+  "jenis": "staff_ahli",
+  "institusi": "SMAN 2 Palangka Raya",
+  "negara": "Indonesia",
+  "provinsi": "Kalimantan",
+  "pendidikan": "S2",
+  "keahlian": [
+   "Biologi"
+  ],
+  "foto": null,
+  "menjuri": [
+   {
+    "akronim": "NSO",
+    "tahun": "2026"
+   }
+  ],
+  "panitia": []
+ },
+ {
+  "nama": "Maimunah Nasution, STP., M.Pd",
+  "jenis": "staff_ahli",
+  "institusi": null,
+  "negara": null,
+  "provinsi": null,
+  "pendidikan": null,
+  "keahlian": [],
+  "foto": null,
+  "menjuri": [],
+  "panitia": []
+ },
+ {
+  "nama": "Maria Purnama Simamora",
+  "jenis": "staff_ahli",
+  "institusi": null,
+  "negara": null,
+  "provinsi": null,
+  "pendidikan": null,
+  "keahlian": [],
+  "foto": null,
+  "menjuri": [],
+  "panitia": []
+ },
+ {
+  "nama": "Nurdini Lestari, S.Pd., M.Sc.",
+  "jenis": "staff_ahli",
+  "institusi": "SMAN 90 Jakarta",
+  "negara": "Indonesia",
+  "provinsi": "DKI Jakarta",
+  "pendidikan": "S2",
+  "keahlian": [
+   "Geografi"
+  ],
+  "foto": null,
+  "menjuri": [
+   {
+    "akronim": "NSO",
+    "tahun": "2026"
+   }
+  ],
+  "panitia": []
+ },
+ {
+  "nama": "Putu Sri Utami Dewi, S.Pd., M.Pd.",
+  "jenis": "staff_ahli",
+  "institusi": "SMP Negeri 3 Denpasar",
+  "negara": "Indonesia",
+  "provinsi": "Bali",
+  "pendidikan": "S-1 Pendidikan Fisika dan S-2 Pendidikan IPA",
+  "keahlian": [
+   "Environmental",
+   "Health & Medicine",
+   "Informatics & Artificial Intelligence",
+   "Life Sciences"
+  ],
+  "foto": "https://api-dashboard.iysa.or.id/media/coreapps/foto-drive/1hQxAVir9WLhctWJP8ZiNYvlixnasG9rD.jpg",
+  "menjuri": [
+   {
+    "akronim": "BIESF",
+    "tahun": "2026"
+   }
+  ],
+  "panitia": []
+ },
+ {
+  "nama": "Risat Kasiang, S.Pd",
+  "jenis": "staff_ahli",
+  "institusi": null,
+  "negara": null,
+  "provinsi": null,
+  "pendidikan": null,
+  "keahlian": [],
+  "foto": null,
+  "menjuri": [],
+  "panitia": []
+ },
+ {
+  "nama": "Widya Grantina, S.Pd., M.T.",
+  "jenis": "staff_ahli",
+  "institusi": null,
+  "negara": null,
+  "provinsi": null,
+  "pendidikan": null,
+  "keahlian": [],
+  "foto": null,
+  "menjuri": [],
+  "panitia": []
+ },
+ {
+  "nama": "Prof. Dr. Sri Adelila Sari, S.Pd., M.Si",
+  "jenis": "tim_ahli",
+  "institusi": "Universitas Negeri Medan",
+  "negara": "Indonesia",
+  "provinsi": "Sumatera Utara",
+  "pendidikan": "S3",
+  "keahlian": [
+   "Applied Environmental Sciences",
+   "Applied Life Science",
+   "Applied Life Sciences",
+   "Applied Social Sciences",
+   "Biologi",
+   "Biotechnology",
+   "Chemistry",
+   "Disaster and Crisis Studies",
+   "Education",
+   "Education & Social Impact Studies",
+   "Education and Social Sciences",
+   "Ekonomi",
+   "Energy",
+   "Entrepreneurship",
+   "Environment",
+   "Environment, Agriculture, and Food Science",
+   "Environmental Science",
+   "Fisika",
+   "Functional Food",
+   "Geografi",
+   "Innovative Science",
+   "Innovative Social Science",
+   "IoT and Its Applications",
+   "Kimia",
+   "Life Sciences",
+   "Matematika",
+   "Physics and Engineering",
+   "Pure Science",
+   "Research on Children with Special Needs",
+   "Social Science",
+   "Social Sciences",
+   "Technology",
+   "Waste Treatment"
+  ],
+  "foto": "https://api-dashboard.iysa.or.id/media/coreapps/foto-drive/1pG91HB9kik0ahVyKlMComQPfhAcjmVSj.jpg",
+  "menjuri": [
+   {
+    "akronim": "WYIIA",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "WSEEC",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "WICE",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "TISIIF",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "NSO",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "NSIF",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "NASPO",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "NASISC",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "JISF",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "IYMIA",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "ISIF",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "IIIEX",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "IIF",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "IICYMS",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "I3O",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "I2ASPO",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "BISF",
+    "tahun": "2026"
+   }
+  ],
+  "panitia": []
+ },
+ {
+  "nama": "Dr. Ir. Adithya Sudiarno, ST, MT, IPM, ASEAN Eng.",
+  "jenis": "tim_ahli",
+  "institusi": "IYSA",
+  "negara": null,
+  "provinsi": null,
+  "pendidikan": null,
+  "keahlian": [],
+  "foto": null,
+  "menjuri": [
+   {
+    "akronim": "NASPO",
+    "tahun": "2026"
+   }
+  ],
+  "panitia": []
+ },
+ {
+  "nama": "Ameilia Zuliyanti Siregar, S.Si, M.Sc., Ph.D",
+  "jenis": "tim_ahli",
+  "institusi": "Universitas Sumatera Utara (USU)",
+  "negara": "Indonesia",
+  "provinsi": "Sumatera Utara",
+  "pendidikan": "S3",
+  "keahlian": [
+   "Agriculture & Aquaculture",
+   "Biotechnology",
+   "Education",
+   "Energy",
+   "Energy and Engineering",
+   "Environment",
+   "Food Science",
+   "Life Science",
+   "Life Sciences",
+   "Physic",
+   "Social Sciences",
+   "Technology"
+  ],
+  "foto": "https://api-dashboard.iysa.or.id/media/coreapps/foto-drive/1c1PZhAdVGn1wLq13ZsyD82MpAIyEHPlU.jpg",
+  "menjuri": [
+   {
+    "akronim": "WYIIA",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "NYIIA",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "NRTC",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "JNSF",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "IYMIA",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "IIIEX",
+    "tahun": "2026"
+   }
+  ],
+  "panitia": []
+ },
+ {
+  "nama": "Prof. Dr. Moch. Bruri Triyono, M.Pd",
+  "jenis": "tim_ahli",
+  "institusi": null,
+  "negara": null,
+  "provinsi": null,
+  "pendidikan": null,
+  "keahlian": [],
+  "foto": null,
+  "menjuri": [],
+  "panitia": []
+ },
+ {
+  "nama": "Budi Santoso, M.Pd",
+  "jenis": "tim_ahli",
+  "institusi": "IYSA",
+  "negara": "Indonesia",
+  "provinsi": "Jawa Barat",
+  "pendidikan": "S2 SCIENCE",
+  "keahlian": [
+   "Applied Life Sciences",
+   "Life Sciences",
+   "Life Sciences, Translational Medicine, and Health"
+  ],
+  "foto": "https://api-dashboard.iysa.or.id/media/coreapps/foto-drive/13pp7DSdVqf6PSel750lrjuy2WkvjZDkC.jpg",
+  "menjuri": [
+   {
+    "akronim": "WICE",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "TISIIF",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "NSIF",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "ISIF",
+    "tahun": "2026"
+   }
+  ],
+  "panitia": []
+ },
+ {
+  "nama": "Dr.-Ing. Dase Hunaefi, STP, MFoodST",
+  "jenis": "tim_ahli",
+  "institusi": "IPB",
+  "negara": "Indonesia",
+  "provinsi": "Jawa Barat",
+  "pendidikan": "Postdoctoral",
+  "keahlian": [
+   "Applied Life Science",
+   "Applied Life Sciences",
+   "Entrepreneurship",
+   "Environmental Science",
+   "Innovative Science",
+   "Life Sciences",
+   "Physics and Engineering",
+   "Pure Science"
+  ],
+  "foto": "https://api-dashboard.iysa.or.id/media/coreapps/foto-drive/1pvt4k-kAe6laD6WFZIjrlHL_M0uLrdbq.jpg",
+  "menjuri": [
+   {
+    "akronim": "WRCSO",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "WICE",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "WASISC",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "NSIF",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "NASISC",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "JISF",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "ISIF",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "IIF",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "BISF",
+    "tahun": "2026"
+   }
+  ],
+  "panitia": []
+ },
+ {
+  "nama": "Nur Chamimmah Lailis Indriani, M.Si",
+  "jenis": "tim_ahli",
+  "institusi": "IYSA",
+  "negara": "Indonesia",
+  "provinsi": "Jawa Timur",
+  "pendidikan": "S3",
+  "keahlian": [
+   "Applied Life Science",
+   "Applied Life Sciences",
+   "Education",
+   "Environment",
+   "Environmental Science",
+   "Kimia",
+   "Life Science",
+   "Life Sciences",
+   "Mathematics",
+   "Physic"
+  ],
+  "foto": "https://api-dashboard.iysa.or.id/media/coreapps/foto-drive/1JL-iE_lRsTglJjHJGhqKe55mT4Nno_iy.jpg",
+  "menjuri": [
+   {
+    "akronim": "WYIIA",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "WSEEC",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "WICE",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "WASISC",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "NYIIA",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "NSO",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "NRTC",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "NASISC",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "IYMIA",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "ISIF",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "IIF",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "IICYMS",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "I2ASPO",
+    "tahun": "2026"
+   }
+  ],
+  "panitia": []
+ },
+ {
+  "nama": "Dr. Ihsan Iswaldi, S.Si., M.Si., M.Sc.,",
+  "jenis": "tim_ahli",
+  "institusi": "Universitas Prasetiya Mulya",
+  "negara": "Indonesia",
+  "provinsi": "Banten",
+  "pendidikan": "S3 Kimia",
+  "keahlian": [
+   "Applied Life Sciences",
+   "Functional Food",
+   "Life Sciences"
+  ],
+  "foto": "https://api-dashboard.iysa.or.id/media/coreapps/foto-drive/1hxT15jE0U884zUTdBbHOrhrokZtgTfKr.jpg",
+  "menjuri": [
+   {
+    "akronim": "YNSF",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "NSIF",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "NASPO",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "I2ASPO",
+    "tahun": "2026"
+   }
+  ],
+  "panitia": []
+ },
+ {
+  "nama": "Assoc.Prof. Dr. Drs. Soehardjoepri, M.Si",
+  "jenis": "tim_ahli",
+  "institusi": "Departemen Aktuaria ITS",
+  "negara": "Indonesia",
+  "provinsi": "Jawa Timur",
+  "pendidikan": "Department of Actuarial Science Mathematics, Statistics, and Actuarial Science",
+  "keahlian": [
+   "Applied Environmental Sciences",
+   "Applied Life Science",
+   "Applied Life Sciences",
+   "Applied Social Sciences",
+   "Digital & Sustainable Cooperative Innovation",
+   "Education & Social Impact Studies",
+   "Education and Social Sciences",
+   "Energy",
+   "Energy and Engineering",
+   "Entrepreneurship",
+   "Environment",
+   "Environmental Science",
+   "Food Security & Sustainable Agriculture",
+   "Functional Food",
+   "Innovative Science",
+   "IoT and Its Applications",
+   "Life Sciences",
+   "Life Sciences, Translational Medicine, and Health",
+   "Mathematics",
+   "Physics and Engineering",
+   "Pure Science",
+   "Research on Children with Special Needs",
+   "Social Science",
+   "Technology",
+   "Waste Treatment"
+  ],
+  "foto": "https://api-dashboard.iysa.or.id/media/coreapps/foto-drive/15kI_cdDdXsBBYmUs5ksbZiL9Qmn8wYv6.jpg",
+  "menjuri": [
+   {
+    "akronim": "WYIIA",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "WSEEC",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "WRCSO",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "WASISC",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "TISIIF",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "OSPC",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "NYIIA",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "NSIF",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "NASISC",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "LKTIN",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "JISF",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "ISIF",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "IIIEX",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "I2ASPO",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "GYIIF",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "BISF",
+    "tahun": "2026"
+   }
+  ],
+  "panitia": [
+   {
+    "akronim": "IIIEX",
+    "tahun": "2026",
+    "jenis": "oc",
+    "jabatan": null
+   },
+   {
+    "akronim": "IICYMS",
+    "tahun": "2025",
+    "jenis": "oc",
+    "jabatan": null
+   },
+   {
+    "akronim": "NICYMS",
+    "tahun": "2025",
+    "jenis": "oc",
+    "jabatan": null
+   },
+   {
+    "akronim": "WRCSO",
+    "tahun": "2025",
+    "jenis": "oc",
+    "jabatan": null
+   }
+  ]
+ },
+ {
+  "nama": "Prof. Dr. Ir.Tutuk Djoko Kusworo, M.Eng",
+  "jenis": "tim_ahli",
+  "institusi": null,
+  "negara": null,
+  "provinsi": null,
+  "pendidikan": null,
+  "keahlian": [],
+  "foto": null,
+  "menjuri": [],
+  "panitia": []
+ },
+ {
+  "nama": "Miftakhul Cahyati, drg, SpPM.",
+  "jenis": "tim_ahli",
+  "institusi": null,
+  "negara": null,
+  "provinsi": null,
+  "pendidikan": null,
+  "keahlian": [],
+  "foto": null,
+  "menjuri": [],
+  "panitia": []
+ },
+ {
+  "nama": "Mulyono.S.Si",
+  "jenis": "tim_ahli",
+  "institusi": null,
+  "negara": null,
+  "provinsi": null,
+  "pendidikan": null,
+  "keahlian": [],
+  "foto": "https://api-dashboard.iysa.or.id/media/coreapps/foto-drive/1KhrTe6WCTWnBAKhMCLcmoRDXiQ0XlSy5.jpg",
+  "menjuri": [],
+  "panitia": []
+ },
+ {
+  "nama": "Agus Widayoko",
+  "jenis": "tim_ahli",
+  "institusi": null,
+  "negara": null,
+  "provinsi": null,
+  "pendidikan": null,
+  "keahlian": [],
+  "foto": null,
+  "menjuri": [],
+  "panitia": []
+ },
+ {
+  "nama": "Berto Mulia Wibawa, S.Pi, M.M",
+  "jenis": "tim_ahli",
+  "institusi": "Institut Teknologi Sepuluh Nopember",
+  "negara": "Indonesia",
+  "provinsi": "Jawa Timur",
+  "pendidikan": "S3 (Ph.D. Cand.) Monash University Malaysia",
+  "keahlian": [
+   "Ekonomi"
+  ],
+  "foto": null,
+  "menjuri": [
+   {
+    "akronim": "OSPC",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "NSO",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "LKTIN",
+    "tahun": "2026"
+   }
+  ],
+  "panitia": []
+ },
+ {
+  "nama": "Raldi Hendro T. Koestoer (Drs, MSc., PhD., APU., AKAU, Prof.)",
+  "jenis": "tim_ahli",
+  "institusi": "Universitas Indonesia",
+  "negara": "Indonesia",
+  "provinsi": "Jawa Barat",
+  "pendidikan": "Environmental Science",
+  "keahlian": [
+   "Environment",
+   "Life Sciences",
+   "Social Sciences"
+  ],
+  "foto": "https://api-dashboard.iysa.or.id/media/coreapps/foto-drive/1yXux-FjZJkPgW0TVJ8otxUz1AAviNrTl.jpg",
+  "menjuri": [
+   {
+    "akronim": "WYIIA",
+    "tahun": "2026"
+   }
+  ],
+  "panitia": [
+   {
+    "akronim": "WRCSO",
+    "tahun": "2026",
+    "jenis": "oc",
+    "jabatan": null
+   },
+   {
+    "akronim": "NICYMS",
+    "tahun": "2026",
+    "jenis": "oc",
+    "jabatan": null
+   },
+   {
+    "akronim": "IICYMS",
+    "tahun": "2026",
+    "jenis": "oc",
+    "jabatan": null
+   },
+   {
+    "akronim": "WSEEC",
+    "tahun": "2026",
+    "jenis": "oc",
+    "jabatan": null
+   }
+  ]
+ },
+ {
+  "nama": "Yuda Setiabudi, S.T.",
+  "jenis": "tim_ahli",
+  "institusi": "IYSA dan GISA",
+  "negara": "Indonesia",
+  "provinsi": "Jawa Barat",
+  "pendidikan": "S1. Teknik Elektro",
+  "keahlian": [
+   "Electronics and IoT",
+   "Energy and Engineering",
+   "Life Science",
+   "Mathematics",
+   "Physic",
+   "Physics",
+   "Physics, Energy and Engineering",
+   "Technology"
+  ],
+  "foto": "https://api-dashboard.iysa.or.id/media/coreapps/foto-drive/1lv9VcPgt7sFb8xN0-dAVCjRNMy-DxB9w.jpg",
+  "menjuri": [
+   {
+    "akronim": "WYIIA",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "WSEEC",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "NSIF",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "ISIF",
+    "tahun": "2026"
+   },
+   {
+    "akronim": "IIIEX",
+    "tahun": "2026"
+   }
+  ],
+  "panitia": []
+ }
+]

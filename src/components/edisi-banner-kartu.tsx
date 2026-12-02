@@ -69,7 +69,7 @@ export async function EdisiBannerKartu({
               src={gambarDashboard(edisi.banner, 640)}
               alt={`${akronim} ${edisi.tahun}`}
               loading="lazy"
-              className="relative h-full w-full object-contain transition-transform duration-[var(--gerak-sedang)] group-hover:scale-[1.03]"
+              className="media-kartu relative h-full w-full object-contain"
             />
           </>
         ) : (
@@ -100,7 +100,7 @@ export async function EdisiBannerKartu({
     </>
   );
 
-  const kelas = "group flex h-full w-full flex-col bg-[var(--bg)] transition-colors duration-[var(--gerak-cepat)] hover:bg-[var(--bg-sunk)]";
+  const kelas = "kartu kartu-hidup group flex h-full w-full flex-col";
   if (hrefWarisan) return <Link href={hrefWarisan} className={kelas}>{isi}</Link>;
   if (edisi.dipin && dash?.situs)
     return <a href={dash.situs} target="_blank" rel="noreferrer" className={kelas}>{isi}</a>;

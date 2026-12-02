@@ -1,4 +1,16 @@
 @import "tailwindcss";
+@import "./bentuk-orbit.css";
+@import "./gaya-kalender.css";
+@import "./gaya-kurasi.css";
+@import "./gaya-galeri.css";
+@import "./gaya-seri.css";
+@import "./gaya-edisi.css";
+@import "./gaya-merch.css";
+@import "./gaya-akun.css";
+@import "./gaya-obrolan.css";
+@import "./gaya-footer.css";
+@import "./gaya-newsletter.css";
+@import "./gaya-kontak.css";
 
 /* ═══════════════════════════════════════════════════════════════════
    Token warna
@@ -194,8 +206,13 @@
    Dasar
    ═══════════════════════════════════════════════════════════════════ */
 
-* {
-  border-color: var(--line);
+/* Di @layer base (2026-12-01): tanpa layer, aturan ini menang atas SEMUA
+   kelas ber-layer — termasuk `hover:border-[var(--teal)]` Tailwind dan kelas
+   identitas Orbit — sehingga warna garis hover tidak pernah tampil. */
+@layer base {
+  * {
+    border-color: var(--line);
+  }
 }
 
 html {
@@ -240,7 +257,18 @@ summary {
 :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
-  border-radius: 2px;
+  /* Tanpa border-radius: garis fokus mengikuti lengkung elemennya sendiri
+     (kapsul, orbit). Dulu 2px memaksa tombol kapsul jadi kotak saat difokus. */
+}
+
+/* Kolom yang cincin fokusnya digambar SENDIRI — oleh pembungkus (:focus-within)
+   atau box-shadow kolom itu — tidak memakai garis bawaan di atas. Pengecualian
+   harus di sini: aturan di atas tak-berlapis, jadi `outline: none` di dalam
+   @layer components kalah dan kolom tampil bergaris kotak di dalam kapsul
+   (dikeluhkan di kolom chat, 2026-12-02). Pembungkus baru: beri atribut
+   `data-cincin-sendiri`, jangan tambah nama kelas ke daftar ini. */
+:is(.obrolan-kolom, .dok-langganan-isian, .akun-isian, .toko-isian, [data-cincin-sendiri]) :is(input, textarea, select):focus-visible {
+  outline: none;
 }
 
 ::selection {

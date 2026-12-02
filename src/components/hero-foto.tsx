@@ -10,19 +10,27 @@ import type { FotoHero } from "@/content/hero-foto";
  * tidak ada lompatan skala. Lapisan navy di atasnya menjaga
  * kontras judul di kiri dan membiarkan wajah terlihat di kanan.
  *
- * - Foto pertama dimuat segera (prioritas tinggi); sisanya baru diminta
- *   sesudah halaman tampil, jadi isi pertama tidak ikut melambat.
+ * - Foto pertama dimuat segera (prioritas tinggi); foto berikutnya baru
+ *   diminta menjelang gilirannya.
  * - `prefers-reduced-motion`: tidak berganti dan tidak zoom, foto pertama saja.
  * - Ukuran diperkecil lewat `?w=` dasbor (WebP).
  */
 export function HeroFoto({ foto }: { foto: FotoHero[] }) {
   const [aktif, setAktif] = useState(0);
-  const [muatSemua, setMuatSemua] = useState(false);
+  /* Indeks foto terjauh yang sudah boleh diunduh: foto berikutnya baru
+     diminta tepat sebelum gilirannya, bukan semuanya sekaligus. */
+  const [dimuat, setDimuat] = useState(0);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || foto.length < 2) return;
-    const tunda = window.setTimeout(() => setMuatSemua(true), 1200);
-    const putar = window.setInterval(() => setAktif((i) => (i + 1) % foto.length), 8000);
+    const tunda = window.setTimeout(() => setDimuat((d) => Math.max(d, 1)), 2500);
+    const putar = window.setInterval(() => {
+      setAktif((i) => {
+        const baru = (i + 1) % foto.length;
+        setDimuat((d) => Math.max(d, Math.min(foto.length - 1, baru + 1)));
+        return baru;
+      });
+    }, 8000);
     return () => {
       window.clearTimeout(tunda);
       window.clearInterval(putar);
@@ -32,12 +40,14 @@ export function HeroFoto({ foto }: { foto: FotoHero[] }) {
   return (
     <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-[78vw] overflow-hidden bg-[#0b2948] md:inset-0 md:h-auto">
       {foto.map((f, i) =>
-        i === 0 || muatSemua ? (
+        i <= dimuat ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             key={f.src}
-            src={`${f.src}?w=1600`}
-            srcSet={`${f.src}?w=960 960w, ${f.src}?w=1600 1600w`}
+            /* Lebar harus salah satu MEDIA_WIDTHS backend (maks 1280) — lebar
+               lain (mis. 1600) membuat proxy mengirim PNG asli 1,4 MB. */
+            src={`${f.src}?w=1280`}
+            srcSet={`${f.src}?w=640 640w, ${f.src}?w=960 960w, ${f.src}?w=1280 1280w`}
             sizes="100vw"
             alt=""
             fetchPriority={i === 0 ? "high" : "low"}
@@ -50,8 +60,8 @@ export function HeroFoto({ foto }: { foto: FotoHero[] }) {
       {/* Ponsel: foto = pita di atas judul, memudar ke navy di bawahnya. */}
       <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(11,41,72,0.1)_0%,rgba(11,41,72,0.3)_45%,#0b2948_90%,#0b2948_100%)] -bottom-px md:hidden" />
       {/* Layar lebar: navy pekat di sisi teks, menipis ke kanan; bawah menyatu ke pita info. */}
-      <div className="absolute inset-0 hidden md:block bg-[linear-gradient(100deg,rgba(9,32,60,0.96)_0%,rgba(11,41,72,0.88)_38%,rgba(11,41,72,0.55)_68%,rgba(18,61,111,0.35)_100%)]" />
-      <div className="absolute inset-x-0 bottom-0 hidden h-40 md:block bg-[linear-gradient(to_top,rgba(11,41,72,0.9),transparent)]" />
+      <div className="absolute inset-0 hidden md:block bg-[linear-gradient(100deg,rgba(9,32,60,0.94)_0%,rgba(11,41,72,0.8)_34%,rgba(11,41,72,0.3)_58%,rgba(11,41,72,0.08)_80%,rgba(11,41,72,0)_100%)]" />
+      <div className="absolute inset-x-0 bottom-0 hidden h-32 md:block bg-[linear-gradient(to_top,rgba(11,41,72,0.85),transparent)]" />
     </div>
   );
 }

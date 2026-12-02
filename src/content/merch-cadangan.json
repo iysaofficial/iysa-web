@@ -1,0 +1,334 @@
+[
+ {
+  "id": "6018e2c9-259c-4510-83dc-aa206aa664ea",
+  "name": "Official Event T-Shirt",
+  "description": "official t-shirt YISF 2026",
+  "category": "Apparel",
+  "is_official": true,
+  "price": 150000.0,
+  "price_usd": 60.0,
+  "image_url": "https://api-dashboard.iysa.or.id/media/coreapps/merchandises/images/image-1777361918152.jpg",
+  "available_sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL",
+   "XXXL"
+  ],
+  "size_guide_url": "https://api-dashboard.iysa.or.id/media/coreapps/merchandises/size-guides/size-guide-1794158959851.jpg",
+  "gallery": [],
+  "specs": [],
+  "stock_status": "habis",
+  "mockup": null
+ },
+ {
+  "id": "cf3796ea-5058-49dd-a6e3-56e158593570",
+  "name": "Kaos IYSA 1 · Maskot",
+  "description": "Kaos putih, sablon oranye maskot lumba-lumba IYSA.",
+  "category": "Apparel",
+  "is_official": false,
+  "price": null,
+  "price_usd": null,
+  "image_url": "https://api-dashboard.iysa.or.id/media/coreapps/merchandises/images/image-1796108621331-0.png",
+  "available_sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL",
+   "XXXL"
+  ],
+  "size_guide_url": null,
+  "gallery": [
+   {
+    "url": "https://api-dashboard.iysa.or.id/media/coreapps/merchandises/gallery/galeri-1796108621417-1.png",
+    "label": "Sablon depan"
+   },
+   {
+    "url": "https://api-dashboard.iysa.or.id/media/coreapps/merchandises/gallery/galeri-1796108621430-2.png",
+    "label": "Sablon belakang"
+   }
+  ],
+  "specs": [
+   {
+    "label": "Berkas",
+    "value": "BAJU MEARCH.ai, artboard 1"
+   },
+   {
+    "label": "Depan",
+    "value": "Logo IYSA di dada"
+   },
+   {
+    "label": "Belakang",
+    "value": "Maskot lumba-lumba, logo, tagline “Empowering Young Scientists to Change the World.”"
+   },
+   {
+    "label": "Warna",
+    "value": "Kaos putih, sablon oranye + hitam"
+   }
+  ],
+  "stock_status": "tersedia",
+  "mockup": {
+   "jenis": "kaos",
+   "depan_url": "https://api-dashboard.iysa.or.id/media/coreapps/merchandises/mockup/mockup-depan-1796108621446-3.png",
+   "warna_kain": "#f3f3f0",
+   "cetak_depan": {
+    "h": 0.2524,
+    "w": 0.4612,
+    "cx": 0.4927,
+    "cy": 0.2816
+   },
+   "belakang_url": "https://api-dashboard.iysa.or.id/media/coreapps/merchandises/mockup/mockup-belakang-1796108621459-4.png",
+   "cetak_belakang": {
+    "h": 0.8462,
+    "w": 0.6885,
+    "cx": 0.5096,
+    "cy": 0.5692
+   }
+  }
+ },
+ {
+  "id": "575701d7-7f2e-4eed-9a06-398b81ba718b",
+  "name": "Kaos IYSA 2 · Sains",
+  "description": "Kaos putih, sablon hijau ikon laboratorium.",
+  "category": "Apparel",
+  "is_official": false,
+  "price": null,
+  "price_usd": null,
+  "image_url": "https://api-dashboard.iysa.or.id/media/coreapps/merchandises/images/image-1796108621487-5.png",
+  "available_sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL",
+   "XXXL"
+  ],
+  "size_guide_url": null,
+  "gallery": [
+   {
+    "url": "https://api-dashboard.iysa.or.id/media/coreapps/merchandises/gallery/galeri-1796108621507-6.png",
+    "label": "Sablon depan"
+   },
+   {
+    "url": "https://api-dashboard.iysa.or.id/media/coreapps/merchandises/gallery/galeri-1796108621519-7.png",
+    "label": "Sablon belakang"
+   }
+  ],
+  "specs": [
+   {
+    "label": "Berkas",
+    "value": "BAJU MEARCH.ai, artboard 2"
+   },
+   {
+    "label": "Depan",
+    "value": "Ikon atom di dada kiri"
+   },
+   {
+    "label": "Belakang",
+    "value": "Tulisan Indonesian Young Scientist Association dengan ikon lab, “THINK. CREATE. INNOVATE.”"
+   },
+   {
+    "label": "Warna",
+    "value": "Kaos putih, sablon hijau + hitam"
+   }
+  ],
+  "stock_status": "tersedia",
+  "mockup": {
+   "jenis": "kaos",
+   "depan_url": "https://api-dashboard.iysa.or.id/media/coreapps/merchandises/mockup/mockup-depan-1796108621533-8.png",
+   "warna_kain": "#f3f3f0",
+   "cetak_depan": {
+    "h": 0.2098,
+    "w": 0.2098,
+    "cx": 0.739,
+    "cy": 0.2463
+   },
+   "belakang_url": "https://api-dashboard.iysa.or.id/media/coreapps/merchandises/mockup/mockup-belakang-1796108621551-9.png",
+   "cetak_belakang": {
+    "h": 0.5468,
+    "w": 0.7753,
+    "cx": 0.5112,
+    "cy": 0.5056
+   }
+  }
+ },
+ {
+  "id": "e44bcb42-8778-4481-976a-fb9bf300f89d",
+  "name": "Kaos IYSA 3 · Logo",
+  "description": "Kaos putih, sablon biru logo IYSA besar.",
+  "category": "Apparel",
+  "is_official": false,
+  "price": null,
+  "price_usd": null,
+  "image_url": "https://api-dashboard.iysa.or.id/media/coreapps/merchandises/images/image-1796108621577-10.png",
+  "available_sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL",
+   "XXXL"
+  ],
+  "size_guide_url": null,
+  "gallery": [
+   {
+    "url": "https://api-dashboard.iysa.or.id/media/coreapps/merchandises/gallery/galeri-1796108621593-11.png",
+    "label": "Sablon depan"
+   },
+   {
+    "url": "https://api-dashboard.iysa.or.id/media/coreapps/merchandises/gallery/galeri-1796108621607-12.png",
+    "label": "Sablon belakang"
+   }
+  ],
+  "specs": [
+   {
+    "label": "Berkas",
+    "value": "BAJU MEARCH.ai, artboard 3"
+   },
+   {
+    "label": "Depan",
+    "value": "Logo IYSA besar"
+   },
+   {
+    "label": "Belakang",
+    "value": "Logo simbol IYSA + tagline"
+   },
+   {
+    "label": "Warna",
+    "value": "Kaos putih, sablon biru + hitam"
+   }
+  ],
+  "stock_status": "tersedia",
+  "mockup": {
+   "jenis": "kaos",
+   "depan_url": "https://api-dashboard.iysa.or.id/media/coreapps/merchandises/mockup/mockup-depan-1796108621624-13.png",
+   "warna_kain": "#f3f3f0",
+   "cetak_depan": {
+    "h": 0.3356,
+    "w": 0.6443,
+    "cx": 0.5101,
+    "cy": 0.3691
+   },
+   "belakang_url": "https://api-dashboard.iysa.or.id/media/coreapps/merchandises/mockup/mockup-belakang-1796108621635-14.png",
+   "cetak_belakang": {
+    "h": 0.9129,
+    "w": 0.75,
+    "cx": 0.5,
+    "cy": 0.6193
+   }
+  }
+ },
+ {
+  "id": "892b672e-db65-4c28-941f-1482afa416b9",
+  "name": "Tumbler IYSA 1 · Lab",
+  "description": "Tumbler dengan ilustrasi penuh melingkar: maskot lumba-lumba berjas lab.",
+  "category": "Drinkware",
+  "is_official": false,
+  "price": null,
+  "price_usd": null,
+  "image_url": "https://api-dashboard.iysa.or.id/media/coreapps/merchandises/images/image-1796108621658-15.jpg",
+  "available_sizes": null,
+  "size_guide_url": null,
+  "gallery": [],
+  "specs": [
+   {
+    "label": "Berkas",
+    "value": "DESIGN TUMBLER 2.ai, artboard 1"
+   },
+   {
+    "label": "Ukuran cetak",
+    "value": "23 × 16 cm, melingkar penuh"
+   },
+   {
+    "label": "Isi",
+    "value": "Maskot lumba-lumba berjas lab, logo IYSA"
+   },
+   {
+    "label": "Model",
+    "value": "Botol termos doff, tinggi 26 cm"
+   }
+  ],
+  "stock_status": "tersedia",
+  "mockup": {
+   "jenis": "tumbler",
+   "penuh": true,
+   "tekstur_url": "https://api-dashboard.iysa.or.id/media/coreapps/merchandises/mockup/mockup-tekstur-1796108621690-16.jpg"
+  }
+ },
+ {
+  "id": "96507474-d8ae-4042-8f5b-9d703262a04a",
+  "name": "Tumbler IYSA 2 · Hijau",
+  "description": "Tumbler dasar hijau dengan ikon sains kuning.",
+  "category": "Drinkware",
+  "is_official": false,
+  "price": null,
+  "price_usd": null,
+  "image_url": "https://api-dashboard.iysa.or.id/media/coreapps/merchandises/images/image-1796108621728-17.jpg",
+  "available_sizes": null,
+  "size_guide_url": null,
+  "gallery": [],
+  "specs": [
+   {
+    "label": "Berkas",
+    "value": "DESIGN TUMBLER 2.ai, artboard 2"
+   },
+   {
+    "label": "Ukuran cetak",
+    "value": "16 × 23 cm, menghadap depan"
+   },
+   {
+    "label": "Isi",
+    "value": "Ikon sains kuning, “Small Discovery, Big Impact.”, logo IYSA"
+   },
+   {
+    "label": "Model",
+    "value": "Botol termos doff, tinggi 26 cm"
+   }
+  ],
+  "stock_status": "tersedia",
+  "mockup": {
+   "jenis": "tumbler",
+   "penuh": false,
+   "tekstur_url": "https://api-dashboard.iysa.or.id/media/coreapps/merchandises/mockup/mockup-tekstur-1796108621756-18.jpg"
+  }
+ },
+ {
+  "id": "9fa8487c-7380-4f1b-af79-8c09c54dcc16",
+  "name": "Tumbler IYSA 3 · Navy",
+  "description": "Tumbler dasar navy dengan ikon sains kuning.",
+  "category": "Drinkware",
+  "is_official": false,
+  "price": null,
+  "price_usd": null,
+  "image_url": "https://api-dashboard.iysa.or.id/media/coreapps/merchandises/images/image-1796108621786-19.jpg",
+  "available_sizes": null,
+  "size_guide_url": null,
+  "gallery": [],
+  "specs": [
+   {
+    "label": "Berkas",
+    "value": "DESIGN TUMBLER 2.ai, artboard 3"
+   },
+   {
+    "label": "Ukuran cetak",
+    "value": "16 × 23 cm, menghadap depan"
+   },
+   {
+    "label": "Isi",
+    "value": "Ikon sains kuning, “Small Discovery, Big Impact.”, logo IYSA"
+   },
+   {
+    "label": "Model",
+    "value": "Botol termos doff, tinggi 26 cm"
+   }
+  ],
+  "stock_status": "tersedia",
+  "mockup": {
+   "jenis": "tumbler",
+   "penuh": false,
+   "tekstur_url": "https://api-dashboard.iysa.or.id/media/coreapps/merchandises/mockup/mockup-tekstur-1796108621824-20.jpg"
+  }
+ }
+]

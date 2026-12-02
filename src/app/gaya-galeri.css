@@ -1,0 +1,1156 @@
+/*
+ * ── GALERI (2026-12-01) ─────────────────────────────────────────────────
+ *
+ * Foto: sorotan bersuasana → pita film tahun → mozaik tumpukan per tahun.
+ * Video: panggung bioskop → rol mendatar per tahun → teater.
+ * Penampil foto & teater video: layar penuh "mode suasana".
+ *
+ * Aturan identitas yang dipegang di sini:
+ *   - gerak masuk HANYA transform (translate/scale/rotate), tak pernah opacity;
+ *   - semua hover bergerak digerbangi (hover: hover) dan reduced-motion;
+ *   - bayangan selalu token --bayang-*.
+ */
+
+@layer components {
+  /* ═══════════════════════════════════════════════════════════════════
+     Saat ada yang tersaring: sorotan, pita film & panggung menyingkir,
+     mozaik menjadi seragam supaya hasil tampil rapat tanpa lubang.
+     ═══════════════════════════════════════════════════════════════════ */
+  .galeri-foto:has([data-item][hidden]) :is(.galeri-sorotan, .pita-film),
+  .galeri-video:has([data-item][hidden]) .galeri-panggung {
+    display: none;
+  }
+  .galeri-foto:has([data-item][hidden]) .ubin-album {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+  /* Kolom tahun menyusut jadi kepala ramping: hitungannya milik tahun
+     penuh, bukan hasil saringan. */
+  .galeri-foto:has([data-item][hidden]) .kolom-tahun > div {
+    display: none;
+  }
+  .galeri-foto:has([data-item][hidden]) .angka-tahun {
+    font-size: 44px;
+  }
+  .galeri-foto:has([data-item][hidden]) .tahun-foto {
+    @media (width >= 64rem) {
+      grid-template-columns: 140px minmax(0, 1fr);
+    }
+  }
+  .galeri-foto:has([data-item][hidden]) .tahun-foto + .tahun-foto {
+    margin-top: 28px;
+    padding-top: 24px;
+  }
+  .galeri-foto:has([data-item][hidden]) #daftar-album,
+  .galeri-video:has([data-item][hidden]) #daftar-video {
+    margin-top: 0;
+  }
+
+  /* ═══════════════════════════════════════════════════════════════════
+     1. SOROTAN
+     ═══════════════════════════════════════════════════════════════════ */
+  .galeri-sorotan {
+    --latar-lekuk: var(--bg);
+  }
+  .galeri-sorotan::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(ellipse 60% 80% at 0% 100%, rgb(46 196 182 / 0.16), transparent 70%),
+      linear-gradient(100deg, #0b2948 28%, rgb(11 41 72 / 0.72) 62%, rgb(11 41 72 / 0.5));
+  }
+  .sorotan-latar {
+    position: absolute;
+    inset: -12%;
+    z-index: -2;
+    width: 124%;
+    height: 124%;
+    max-width: none;
+    object-fit: cover;
+    filter: blur(44px) saturate(1.35);
+    opacity: 0.55;
+    pointer-events: none;
+  }
+  .sorotan-akronim {
+    font-variant-numeric: lining-nums;
+    font-size: clamp(52px, 6.6vw, 100px);
+    line-height: 0.92;
+    letter-spacing: -0.025em;
+    color: #fff;
+    overflow-wrap: anywhere;
+  }
+  .sorotan-tahun {
+    font-size: 30px;
+    line-height: 1;
+    color: #7fd6cf;
+  }
+
+  .sorotan-mozaik {
+    display: grid;
+    gap: 10px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr)) repeat(2, 96px);
+    grid-template-areas:
+      "a a a a"
+      "a a a a"
+      "b b c c"
+      "d d e e";
+    aspect-ratio: 4 / 4.4;
+    @media (width >= 40rem) {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      grid-template-rows: repeat(4, minmax(0, 1fr));
+      grid-template-areas:
+        "a a a a b b"
+        "a a a a b b"
+        "a a a a c c"
+        "d d e e c c";
+      aspect-ratio: 6 / 4.3;
+    }
+  }
+  .sorotan-ubin {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: var(--r-3) var(--r-1);
+    background: rgb(255 255 255 / 0.06);
+    cursor: zoom-in;
+    transition: translate var(--gerak-sedang) var(--pegas), box-shadow var(--gerak-sedang) var(--lengkung);
+  }
+  .sorotan-ubin:first-child {
+    border-radius: var(--r-4) var(--r-2);
+  }
+  .sorotan-ubin img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: scale var(--gerak-morf) var(--lengkung);
+  }
+  .sorotan-ubin:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+  }
+  .sorotan-sisa {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: rgb(5 12 28 / 0.58);
+    font: 400 34px/1 var(--font-serif);
+    color: #fff;
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .sorotan-ubin:hover {
+      translate: 0 -3px;
+      box-shadow: var(--bayang-3);
+    }
+    .sorotan-ubin:hover img {
+      scale: 1.06;
+    }
+  }
+  .sorotan-ubin:active {
+    translate: 0 0;
+    transition-duration: 90ms;
+  }
+
+  /* ═══════════════════════════════════════════════════════════════════
+     2. PITA FILM — navigasi tahun
+     Alas film gelap di kedua tema; lubang sproket = deret elektron kecil.
+     ═══════════════════════════════════════════════════════════════════ */
+  .pita-film {
+    position: relative;
+    padding: 24px 12px;
+    border-radius: var(--r-3) var(--r-1);
+    background: #0c1424;
+    box-shadow: var(--bayang-2);
+  }
+  .pita-film::before,
+  .pita-film::after {
+    content: "";
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    height: 8px;
+    background: radial-gradient(circle, rgb(255 255 255 / 0.22) 3px, transparent 3.5px) 0 50% / 18px 8px repeat-x;
+    pointer-events: none;
+  }
+  .pita-film::before {
+    top: 8px;
+  }
+  .pita-film::after {
+    bottom: 8px;
+  }
+  .pita-film-jalur {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    padding-block: 4px;
+  }
+  .pita-film-jalur > li {
+    flex: 1 0 112px;
+    scroll-snap-align: start;
+  }
+  .bingkai-film {
+    display: block;
+    padding: 5px;
+    border-radius: 8px;
+    color: #fff;
+    transition:
+      translate var(--gerak-sedang) var(--pegas),
+      background-color var(--gerak-cepat) ease;
+  }
+  .bingkai-gambar {
+    position: relative;
+    display: block;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: 5px;
+    background: #18233a;
+  }
+  .bingkai-gambar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(0.7) brightness(0.72);
+    transition:
+      filter var(--gerak-morf) var(--lengkung),
+      scale var(--gerak-morf) var(--lengkung);
+  }
+  .bingkai-gambar::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgb(5 10 22 / 0.75), transparent 60%);
+  }
+  .bingkai-tahun {
+    position: absolute;
+    left: 9px;
+    bottom: 6px;
+    z-index: 1;
+    font: 400 26px/1 var(--font-serif);
+  }
+  .bingkai-teks {
+    display: block;
+    margin-top: 7px;
+    padding-inline: 2px;
+    overflow: hidden;
+    font-size: 11px;
+    color: rgb(255 255 255 / 0.62);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .bingkai-film:is(:hover, :focus-visible) {
+    background: rgb(255 255 255 / 0.07);
+  }
+  .bingkai-film:is(:hover, :focus-visible) .bingkai-gambar img {
+    filter: none;
+    scale: 1.07;
+  }
+  .bingkai-film:focus-visible {
+    outline: 2px solid #2ec4b6;
+    outline-offset: 1px;
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .bingkai-film:hover {
+      translate: 0 -3px;
+    }
+  }
+
+  /* ═══════════════════════════════════════════════════════════════════
+     3. TAHUN — kolom menempel + mozaik tumpukan
+     ═══════════════════════════════════════════════════════════════════ */
+  .tahun-foto {
+    @media (width >= 64rem) {
+      grid-template-columns: 220px minmax(0, 1fr);
+    }
+  }
+  .tahun-foto + .tahun-foto {
+    margin-top: 48px;
+    padding-top: 40px;
+    border-top: 1px solid var(--line);
+    @media (width >= 64rem) {
+      margin-top: 64px;
+      padding-top: 56px;
+    }
+  }
+  .kolom-tahun {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 6px 18px;
+    @media (width >= 64rem) {
+      display: block;
+    }
+  }
+  /* Angka tahun bergaris; terisi tinta dari bawah saat seksinya disentuh. */
+  .angka-tahun {
+    font-size: clamp(54px, 6vw, 88px);
+    line-height: 0.86;
+    letter-spacing: -0.035em;
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--navy);
+    background: linear-gradient(var(--navy) 0 0) 0 100% / 100% 0% no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    transition: background-size var(--gerak-morf) var(--lengkung);
+    @media (width >= 64rem) {
+      margin-bottom: 14px;
+    }
+  }
+  .tahun-foto:is(:hover, :focus-within) .angka-tahun {
+    background-size: 100% 100%;
+  }
+
+  .bilah-jenis {
+    display: flex;
+    gap: 2px;
+    height: 7px;
+    overflow: hidden;
+    border-radius: var(--r-pil);
+  }
+  .bilah-jenis > span,
+  .titik-jenis {
+    background: var(--navy);
+  }
+  :is(.bilah-jenis > span, .titik-jenis)[data-jenis="daring"] {
+    background: var(--teal);
+  }
+  :is(.bilah-jenis > span, .titik-jenis)[data-jenis="sarpras"] {
+    background: var(--ink-faint);
+  }
+  .titik-jenis {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+  }
+
+  .deret-logo {
+    align-items: center;
+  }
+  .deret-logo > span {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    margin-left: -9px;
+    padding: 4px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 0 2px var(--bg), var(--bayang-1);
+    transition: translate var(--gerak-sedang) var(--pegas);
+  }
+  .deret-logo > span:first-child {
+    margin-left: 0;
+  }
+  .deret-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .deret-logo .deret-logo-sisa {
+    background: var(--bg-sunk);
+    color: var(--ink-muted);
+    font-size: 11px;
+    font-weight: 700;
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .deret-logo:hover > span:nth-child(odd) {
+      translate: 0 -3px;
+    }
+  }
+
+  /* Mozaik: 2 kolom di ponsel, 4 kolom di layar lebar; ukuran dari data. */
+  .mozaik-album {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 150px;
+    grid-auto-flow: row dense;
+    gap: 26px 12px;
+    padding-top: 16px;
+    @media (width >= 40rem) {
+      grid-auto-rows: 190px;
+      gap: 30px 18px;
+    }
+    @media (width >= 64rem) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-auto-rows: 176px;
+    }
+  }
+  .ubin-album {
+    position: relative;
+    min-width: 0;
+  }
+  .ubin-album[data-ukuran="besar"] {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+  .ubin-album[data-ukuran="lebar"] {
+    grid-column: span 2;
+  }
+
+  /* Tumpukan cetak: dua foto lain mengintip dari tepi atas. */
+  .ubin-lapis {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--r-3);
+    background: var(--bg-sunk);
+    box-shadow: var(--bayang-1);
+    transform-origin: 50% 0;
+    transition:
+      translate var(--gerak-morf) var(--pegas-lembut),
+      rotate var(--gerak-morf) var(--pegas-lembut),
+      scale var(--gerak-morf) var(--pegas-lembut);
+  }
+  .ubin-lapis img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.75) brightness(0.9);
+  }
+  .ubin-lapis-1 {
+    translate: 0 -8px;
+    scale: 0.95;
+  }
+  .ubin-lapis-2 {
+    translate: 0 -15px;
+    scale: 0.9;
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .ubin-album:is(:hover, :focus-within) .ubin-lapis-1 {
+      translate: -12px -12px;
+      rotate: -3.5deg;
+      scale: 0.96;
+    }
+    .ubin-album:is(:hover, :focus-within) .ubin-lapis-2 {
+      translate: 14px -16px;
+      rotate: 3deg;
+      scale: 0.93;
+    }
+    .ubin-album[data-ukuran="besar"]:is(:hover, :focus-within) .ubin-lapis-1 {
+      rotate: -1.6deg;
+    }
+    .ubin-album[data-ukuran="besar"]:is(:hover, :focus-within) .ubin-lapis-2 {
+      rotate: 1.4deg;
+    }
+  }
+
+  .ubin-isi {
+    z-index: 1;
+    height: 100%;
+    container-type: size;
+  }
+  .ubin-tombol {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    border-radius: inherit;
+    cursor: zoom-in;
+  }
+  a.ubin-tombol {
+    cursor: pointer;
+  }
+  .ubin-tombol:focus-visible {
+    outline: 2px solid var(--teal);
+    outline-offset: -4px;
+  }
+  .ubin-media {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    gap: 3px;
+    background: var(--bg-sunk);
+  }
+  .ubin-sampul {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+  }
+  .ubin-sampul img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .ubin-sampul::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgb(5 12 28 / 0.78), rgb(5 12 28 / 0.1) 48%, transparent 70%);
+    pointer-events: none;
+  }
+  /* Panel samping (LEBAR) & lembar kontak (BESAR) — hanya bila muat. */
+  .ubin-samping,
+  .ubin-kontak {
+    display: none;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .ubin-samping {
+    width: 30%;
+  }
+  .ubin-kontak {
+    width: 22%;
+  }
+  :is(.ubin-samping, .ubin-kontak) img {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    object-fit: cover;
+  }
+  @container (min-width: 340px) {
+    .ubin-samping {
+      display: flex;
+    }
+  }
+  @container (min-width: 340px) and (min-height: 300px) {
+    .ubin-kontak {
+      display: flex;
+    }
+  }
+
+  .ubin-logo {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 4px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: var(--bayang-1);
+    pointer-events: none;
+  }
+  .ubin-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .ubin-teks {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 12px;
+    z-index: 2;
+    display: grid;
+    gap: 3px;
+    color: #fff;
+    text-shadow: 0 1px 12px rgb(0 0 0 / 0.35);
+    pointer-events: none;
+  }
+  .ubin-akronim {
+    font-variant-numeric: lining-nums;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 8px;
+    font-size: 21px;
+    line-height: 1.05;
+  }
+  .ubin-bulan {
+    font: 700 10px/1 var(--font-sans);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgb(255 255 255 / 0.78);
+  }
+  .ubin-nama {
+    display: none;
+    overflow: hidden;
+    font-size: 12.5px;
+    color: rgb(255 255 255 / 0.82);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  @container (min-width: 340px) {
+    .ubin-teks {
+      right: calc(30cqw + 16px);
+    }
+    .ubin-nama {
+      display: block;
+    }
+  }
+  @container (min-width: 340px) and (min-height: 300px) {
+    .ubin-teks {
+      left: 22px;
+      bottom: 20px;
+      right: calc(22cqw + 22px);
+    }
+    .ubin-akronim {
+      font-size: 40px;
+      letter-spacing: -0.02em;
+    }
+    .ubin-nama {
+      font-size: 14px;
+    }
+  }
+  .ubin-aksi {
+    position: absolute;
+    top: 10px;
+    left: 54px;
+    z-index: 4;
+    display: flex;
+    gap: 6px;
+    pointer-events: none;
+  }
+  .ubin-jumlah,
+  .ubin-drive {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 24px;
+    padding-inline: 9px;
+    border-radius: var(--r-pil);
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .ubin-jumlah {
+    background: rgb(255 255 255 / 0.94);
+    color: #0b2948;
+    box-shadow: var(--bayang-1);
+  }
+  .ubin-drive {
+    background: rgb(5 12 28 / 0.62);
+    color: #fff;
+    pointer-events: auto;
+    transition: background-color var(--gerak-cepat) ease;
+  }
+  .ubin-drive:hover {
+    background: #0b2948;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .ubin-drive {
+      visibility: hidden;
+    }
+    .ubin-album:is(:hover, :focus-within) .ubin-drive {
+      visibility: visible;
+    }
+  }
+  /* Album tanpa foto: hanya logo + folder Drive. */
+  .ubin-kosong .ubin-teks {
+    color: var(--ink);
+    text-shadow: none;
+  }
+  .ubin-kosong .ubin-bulan {
+    color: var(--ink-faint);
+  }
+  :is(.ubin-kosong, .tanpa-logo) .ubin-aksi {
+    left: 12px;
+  }
+  .ubin-kosong .ubin-drive {
+    visibility: visible;
+  }
+
+  /* ═══════════════════════════════════════════════════════════════════
+     PENAMPIL FOTO — layar penuh "mode suasana"
+     ═══════════════════════════════════════════════════════════════════ */
+  .penampil,
+  .teater {
+    background: #05080f;
+  }
+  .penampil::after,
+  .teater::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 75% 70% at 50% 45%, rgb(5 8 15 / 0.15), rgb(5 8 15 / 0.82));
+    pointer-events: none;
+  }
+  .penampil-suasana,
+  .teater-suasana {
+    position: absolute;
+    inset: -15%;
+    width: 130%;
+    height: 130%;
+    max-width: none;
+    object-fit: cover;
+    filter: blur(64px) saturate(1.5);
+    opacity: 0.6;
+    pointer-events: none;
+  }
+  .penampil-tombol {
+    border: 1px solid rgb(255 255 255 / 0.16);
+    background: rgb(255 255 255 / 0.1);
+    color: #fff;
+    transition:
+      background-color var(--gerak-cepat) ease,
+      scale var(--gerak-sedang) var(--pegas);
+  }
+  .penampil-tombol:hover {
+    background: rgb(255 255 255 / 0.2);
+  }
+  .penampil-tombol:active {
+    scale: 0.94;
+    transition-duration: 90ms;
+  }
+  .penampil-tombol:focus-visible,
+  .penampil-jempol:focus-visible {
+    outline: 2px solid #2ec4b6;
+    outline-offset: 2px;
+  }
+  .penampil-panah {
+    top: 50%;
+    margin-top: -24px;
+  }
+  .penampil-kemajuan {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: #2ec4b6;
+    transform-origin: left;
+    transition: scale 420ms var(--lengkung);
+  }
+  .penampil-panggung {
+    touch-action: none;
+    cursor: grab;
+  }
+  .penampil-panggung:active {
+    cursor: grabbing;
+  }
+  .penampil-gambar {
+    border-radius: var(--r-2);
+    box-shadow: 0 30px 90px -24px rgb(0 0 0 / 0.85);
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .penampil-gambar:is([data-arah="1"], [data-arah="-1"]) {
+      animation: penampil-masuk 440ms var(--lengkung);
+    }
+    .penampil-gambar[data-arah="0"] {
+      animation: penampil-buka 420ms var(--pegas-lembut);
+    }
+  }
+  @keyframes penampil-masuk {
+    from {
+      translate: calc(var(--arah) * 64px) 0;
+      scale: 0.97;
+    }
+  }
+  @keyframes penampil-buka {
+    from {
+      scale: 0.93;
+    }
+  }
+  .penampil-jempol {
+    opacity: 0.45;
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    transition:
+      opacity var(--gerak-cepat) ease,
+      outline-color var(--gerak-cepat) ease,
+      scale var(--gerak-sedang) var(--pegas);
+  }
+  .penampil-jempol:hover {
+    opacity: 0.85;
+  }
+  .penampil-jempol[aria-current] {
+    opacity: 1;
+    outline-color: #2ec4b6;
+    scale: 1.06;
+  }
+
+  /* ═══════════════════════════════════════════════════════════════════
+     VIDEO 1. PANGGUNG — bioskop dengan pendaran suasana
+     ═══════════════════════════════════════════════════════════════════ */
+  .galeri-panggung {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: var(--orbit-panel);
+    background: #070b14;
+    color: #fff;
+    box-shadow: var(--bayang-panel, var(--bayang-4));
+  }
+  .galeri-panggung::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(180deg, rgb(7 11 20 / 0.35), rgb(7 11 20 / 0.88) 75%);
+  }
+  .panggung-suasana {
+    position: absolute;
+    inset: -20%;
+    z-index: -2;
+    width: 140%;
+    height: 140%;
+    max-width: none;
+    object-fit: cover;
+    filter: blur(70px) saturate(1.6);
+    opacity: 0.75;
+    pointer-events: none;
+  }
+  .panggung-layar,
+  .teater-layar {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: var(--r-3) var(--r-1);
+    background: #000;
+    box-shadow: 0 30px 80px -30px rgb(0 0 0 / 0.9);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .panggung-layar,
+    .teater-layar {
+      animation: penampil-buka 480ms var(--pegas-lembut);
+    }
+  }
+  .panggung-poster {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    cursor: pointer;
+  }
+  .panggung-gambar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: scale 900ms var(--lengkung);
+  }
+  .panggung-redup {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgb(0 0 0 / 0.05), rgb(0 0 0 / 0.45));
+  }
+  .panggung-putar {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 22px 8px 8px;
+    border-radius: var(--r-pil);
+    background: rgb(255 255 255 / 0.94);
+    color: #0b2948;
+    box-shadow: var(--bayang-4);
+    translate: -50% -50%;
+    transition: scale var(--gerak-sedang) var(--pegas);
+    @media (width < 40rem) {
+      padding: 6px;
+    }
+  }
+  .panggung-putar-bola {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #0b2948;
+    color: #fff;
+    transition: background-color var(--gerak-cepat) ease;
+  }
+  .panggung-poster:focus-visible {
+    outline: 3px solid #2ec4b6;
+    outline-offset: -3px;
+  }
+  .panggung-poster:is(:hover, :focus-visible) .panggung-putar-bola {
+    background: #1f5fae;
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .panggung-poster:hover .panggung-gambar {
+      scale: 1.03;
+    }
+    .panggung-poster:hover .panggung-putar {
+      scale: 1.06;
+    }
+  }
+  .panggung-poster:active .panggung-putar {
+    scale: 0.95;
+    transition-duration: 90ms;
+  }
+
+  .panggung-antrean {
+    min-width: 0;
+    padding: 14px 10px;
+    border: 1px solid rgb(255 255 255 / 0.08);
+    border-radius: var(--r-3) var(--r-1);
+    background: rgb(255 255 255 / 0.04);
+  }
+  .antrean-butir {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 6px;
+    border-radius: var(--r-2);
+    transition:
+      background-color var(--gerak-cepat) ease,
+      translate var(--gerak-sedang) var(--pegas);
+  }
+  .antrean-butir:hover,
+  .antrean-butir:focus-visible {
+    background: rgb(255 255 255 / 0.08);
+  }
+  .antrean-butir:focus-visible {
+    outline: 2px solid #2ec4b6;
+    outline-offset: 0;
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .antrean-butir:hover {
+      translate: 3px 0;
+    }
+  }
+  .antrean-gambar {
+    position: relative;
+    width: 112px;
+    flex-shrink: 0;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: var(--r-1);
+    background: #111a2c;
+  }
+  .antrean-gambar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .antrean-putar {
+    position: absolute;
+    right: 5px;
+    bottom: 5px;
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.92);
+    color: #0b2948;
+    transition: scale var(--gerak-sedang) var(--pegas);
+  }
+  .antrean-butir:hover .antrean-putar {
+    scale: 1.15;
+  }
+
+  /* ═══════════════════════════════════════════════════════════════════
+     VIDEO 2. ROL PER TAHUN
+     ═══════════════════════════════════════════════════════════════════ */
+  .rol-video + .rol-video {
+    margin-top: 40px;
+    @media (width >= 64rem) {
+      margin-top: 52px;
+    }
+  }
+  .rol-kepala {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 6px;
+  }
+  .rol-tahun {
+    font-size: clamp(34px, 3.6vw, 48px);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .rol-garis {
+    flex: 1;
+    height: 1px;
+    align-self: center;
+    background: linear-gradient(90deg, var(--line), transparent);
+  }
+  /* Ruang atas-bawah di dalam jalur gulir supaya kartu yang membesar tidak
+     terpotong (overflow-x memotong sumbu y juga). */
+  .rol-jalur {
+    padding: 14px 4px 10px;
+    margin-inline: -4px;
+  }
+  .rol-butir {
+    flex-shrink: 0;
+    width: 78%;
+    scroll-snap-align: start;
+    @media (width >= 40rem) {
+      width: calc((100% - 16px) / 2);
+    }
+    @media (width >= 64rem) {
+      width: calc((100% - 48px) / 4);
+    }
+  }
+  .kartu-rol {
+    display: block;
+    width: 100%;
+    border-radius: var(--r-3);
+  }
+  .kartu-rol:focus-visible {
+    outline: none;
+  }
+  .rol-layar {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: var(--r-3) var(--r-1);
+    background: var(--bg-sunk);
+    box-shadow: var(--bayang-2);
+    transition:
+      scale var(--gerak-sedang) var(--pegas),
+      box-shadow var(--gerak-sedang) var(--lengkung),
+      border-radius var(--gerak-morf) var(--pegas-lembut);
+  }
+  .kartu-rol:focus-visible .rol-layar {
+    outline: 2px solid var(--teal);
+    outline-offset: 3px;
+  }
+  .rol-sampul {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    scale: 1.01;
+  }
+  .rol-layar::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: linear-gradient(to top, rgb(5 12 28 / 0.55), transparent 45%);
+    pointer-events: none;
+  }
+  .rol-nomor {
+    position: absolute;
+    left: 12px;
+    bottom: 8px;
+    z-index: 3;
+    font-size: 26px;
+    line-height: 1;
+    color: #fff;
+  }
+  .rol-putar {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.94);
+    color: #0b2948;
+    box-shadow: var(--bayang-2);
+    transition:
+      scale var(--gerak-sedang) var(--pegas),
+      background-color var(--gerak-cepat) ease,
+      color var(--gerak-cepat) ease;
+  }
+  .kartu-rol:is(:hover, :focus-visible) .rol-putar {
+    background: var(--teal);
+    color: var(--on-teal, #fff);
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .kartu-rol:hover .rol-layar {
+      scale: 1.04;
+      box-shadow: var(--bayang-3);
+      border-radius: var(--r-1) var(--r-3);
+    }
+    .kartu-rol:hover .rol-putar {
+      scale: 1.12;
+    }
+  }
+  .kartu-rol:active .rol-layar {
+    scale: 0.98;
+    transition-duration: 90ms;
+  }
+
+  /* Pratinjau flipbook: tiga cuplikan bergantian (visibility, bukan
+     opacity — potongan tegas seperti menggeser lini masa video). */
+  .rol-pratinjau {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+  .rol-pratinjau img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    visibility: hidden;
+    animation: rol-kilas 2.4s steps(1, end) infinite;
+    animation-delay: calc(var(--k) * 0.8s);
+  }
+  @keyframes rol-kilas {
+    0% {
+      visibility: visible;
+    }
+    33.33% {
+      visibility: hidden;
+    }
+    100% {
+      visibility: hidden;
+    }
+  }
+  .rol-segmen {
+    position: absolute;
+    top: 8px;
+    left: 10px;
+    right: 10px;
+    z-index: 3;
+    display: flex;
+    gap: 4px;
+  }
+  .rol-segmen > span {
+    position: relative;
+    flex: 1;
+    height: 3px;
+    overflow: hidden;
+    border-radius: var(--r-pil);
+    background: rgb(255 255 255 / 0.35);
+  }
+  .rol-segmen > span::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #fff;
+    transform-origin: left;
+    scale: 0 1;
+    animation: rol-segmen 2.4s linear infinite;
+    animation-delay: calc(var(--k) * 0.8s);
+  }
+  @keyframes rol-segmen {
+    0% {
+      scale: 0 1;
+    }
+    33.33% {
+      scale: 1 1;
+    }
+    33.34%,
+    100% {
+      scale: 0 1;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rol-pratinjau {
+      display: none;
+    }
+  }
+
+  /* Teater */
+  .teater-suasana {
+    opacity: 0.7;
+  }
+}
+
+/* Gerak dikurangi: tumpukan diam, angka tahun tak terisi, tak ada animasi
+   ganti foto/layar. */
+@media (prefers-reduced-motion: reduce) {
+  .ubin-lapis,
+  .angka-tahun,
+  .penampil-kemajuan,
+  .sorotan-ubin,
+  .sorotan-ubin img,
+  .bingkai-film,
+  .bingkai-gambar img,
+  .rol-layar,
+  .panggung-gambar {
+    transition: none !important;
+  }
+}

@@ -7,6 +7,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing, type Locale } from "@/i18n/routing";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { MerchPanel } from "@/components/merch-panel";
+import { ObrolanDok } from "@/components/obrolan-dok";
 import { GulirHalus } from "@/components/gulir-halus";
 import { ThemeScript } from "@/components/theme-script";
 import { TemaTetap } from "@/components/tema-tetap";
@@ -102,6 +104,9 @@ export default async function LocaleLayout({
           <SiteHeader />
           <main id="isi">{children}</main>
           <SiteFooter />
+          {/* Dok kanan bawah: live chat + slot pil merch (satu wadah, tak bertabrakan). Dipasang sebelum MerchPanel — ia menempelkan pilnya ke #dok-slot. */}
+          <ObrolanDok />
+          <MerchPanel />
         </NextIntlClientProvider>
       </body>
     </html>

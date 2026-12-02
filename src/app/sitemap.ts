@@ -21,16 +21,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const paths: { path: string; priority: number }[] = [
     ...allStaticPaths
-      // /tim/staf-ahli hanya mengalihkan ke /tim/ahli; halaman pengalihan tidak
+      // /team/expert-staff hanya mengalihkan ke /team/ahli; halaman pengalihan tidak
       // pantas masuk sitemap.
-      .filter((p) => p !== "/tim/staf-ahli")
+      .filter((p) => p !== "/team/expert-staff")
       .map((p) => ({ path: p, priority: p === "/" ? 1 : 0.7 })),
 
-    ...allEvents().map((e) => ({ path: `/event/${e.slug}`, priority: 0.8 })),
+    ...allEvents().map((e) => ({ path: `/events/${e.slug}`, priority: 0.8 })),
     ...terbitan.map((i) => ({ path: `/newsletter/${i.slug}`, priority: 0.5 })),
-    ...allAffiliates().map((a) => ({ path: `/mitra/${a.slug}`, priority: 0.6 })),
-    ...curation.folders.map((f) => ({ path: `/kurasi/${f.key}`, priority: 0.4 })),
-    ...seriKurasi.map((s) => ({ path: `/kurasi/${s.slug}`, priority: 0.5 })),
+    ...allAffiliates().map((a) => ({ path: `/partners/${a.slug}`, priority: 0.6 })),
+    ...curation.folders.map((f) => ({ path: `/curation/${f.key}`, priority: 0.4 })),
+    ...seriKurasi.map((s) => ({ path: `/curation/${s.slug}`, priority: 0.5 })),
   ];
 
   return paths.flatMap(({ path, priority }) =>

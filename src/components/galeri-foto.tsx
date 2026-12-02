@@ -1,154 +1,179 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
-import type { Album } from "@/lib/galeri";
+import { useCallback, useMemo, useState } from "react";
+import { useLocale } from "next-intl";
+import { kecil, type Album } from "@/lib/galeri";
+import { indeksSampul, jenisAlbum, kelompokTahun, pilihSorotan } from "@/lib/galeri-olah";
+import { KosongSaring } from "@/components/penyaring-daftar";
+import { indeksCari, nilaiSaring } from "@/lib/indeks-cari";
+import { PenampilFoto } from "@/components/galeri-penampil";
+import { SorotanAlbum, PitaFilm, KolomTahun, UbinAlbum } from "@/components/galeri-foto-bagian";
 
-const kecil = (url: string, w: number) => `${url}${url.includes("?") ? "&" : "?"}w=${w}`;
+export type TeksGaleriFoto = {
+  foto: string;
+  album: string;
+  tutup: string;
+  sebelum: string;
+  sesudah: string;
+  folder: string;
+  luring: string;
+  daring: string;
+  sarpras: string;
+  kosong: string;
+  sorotan: string;
+  bukaAlbum: string;
+  lompatTahun: string;
+  arsipTahun: string;
+  asli: string;
+};
 
 /**
- * Album dokumentasi per event + penampil foto (‹ ›, panah keyboard, Esc).
+ * Galeri foto (2026-12-01) — bukan lagi satu kisi seragam. Tiga bagian,
+ * masing-masing dengan konsepnya sendiri:
+ *
+ *  1. SOROTAN — album terbaru sebagai panel navy bersuasana buram dengan
+ *     mozaik lima fotonya; akronim raksasa di kiri.
+ *  2. PITA FILM — navigasi tahun berupa potongan film berlubang sproket,
+ *     tiap bingkai berisi sampul tahun itu dan hitungannya.
+ *  3. TAHUN — per tahun: kolom kiri menempel (angka tahun bergaris, jumlah
+ *     album/foto, komposisi luring/daring/tempat, deret logo) dan mozaik
+ *     ubin beragam ukuran di kanan. Tiap ubin adalah tumpukan cetak foto
+ *     yang mengipas pelan saat disentuh.
+ *
+ * Standar daftar data tetap: tiap ubin membawa `data-item`, `data-cari`,
+ * `data-f-year`, `data-f-type`; tiap tahun `data-item-grup`; PenyaringDaftar
+ * di kepala halaman menyaring wadah `#daftar-album`. Selama ada yang
+ * tersaring, sorotan & pita film disembunyikan dan mozaik menjadi seragam
+ * (CSS `:has`), jadi hasil pencarian tampil rapat tanpa lubang.
  */
 export function GaleriFoto({
-  album, teks,
+  album, teks, folderTahun,
 }: {
   album: Album[];
-  teks: { foto: string; tutup: string; sebelum: string; sesudah: string; folder: string; luring: string; daring: string; sarpras: string };
+  teks: TeksGaleriFoto;
+  /** Tautan arsip Google Drive per tahun (situs lama). */
+  folderTahun: Record<string, string>;
 }) {
-  const [buka, setBuka] = useState<{ a: number; i: number } | null>(null);
+  const locale = useLocale();
+  const [buka, setBuka] = useState<{ a: number; i: number; arah: number } | null>(null);
+
+  const sampul = useMemo(() => indeksSampul(album), [album]);
+  const tahun = useMemo(() => kelompokTahun(album), [album]);
+  const sorotan = useMemo(() => pilihSorotan(album), [album]);
+
+  const label = useCallback(
+    (j: string) => (j === "luring" ? teks.luring : j === "daring" ? teks.daring : j === "sarpras" ? teks.sarpras : j),
+    [teks.luring, teks.daring, teks.sarpras],
+  );
+
+  const bukaAlbum = useCallback((a: number, i: number) => setBuka({ a, i: Math.max(0, i), arah: 0 }), []);
+  const ke = useCallback((i: number, arah: number) => setBuka((b) => (b ? { ...b, i, arah } : b)), []);
+  const geser = useCallback(
+    (d: number) =>
+      setBuka((b) => {
+        if (!b) return b;
+        const n = album[b.a].foto.length;
+        return { a: b.a, i: (b.i + d + n) % n, arah: d };
+      }),
+    [album],
+  );
+  const tutup = useCallback(() => setBuka(null), []);
+
+  /* Indeks cari & nilai filter per album. */
+  const atribut = useMemo(
+    () =>
+      album.map((al) => {
+        const jenis = jenisAlbum(al);
+        return {
+          "data-item": "",
+          "data-cari": indeksCari(
+            al.akronim,
+            `${al.akronim} ${al.tahun}`,
+            al.nama,
+            al.tahun,
+            al.mulai,
+            jenis.includes("luring") && [teks.luring, "luring", "offline", "onsite"],
+            jenis.includes("daring") && [teks.daring, "daring", "online"],
+            jenis.includes("sarpras") && [teks.sarpras, "tempat", "venue", "sarpras"],
+            al.foto.map((f) => f.label),
+          ),
+          "data-f-year": nilaiSaring(al.tahun),
+          "data-f-type": nilaiSaring(...jenis),
+        };
+      }),
+    [album, teks.luring, teks.daring, teks.sarpras],
+  );
+
   const a = buka ? album[buka.a] : null;
 
-  const geser = useCallback((d: number) => {
-    setBuka((b) => (b ? { a: b.a, i: (b.i + d + album[b.a].foto.length) % album[b.a].foto.length } : b));
-  }, [album]);
-
-  useEffect(() => {
-    if (!buka) return;
-    const kunci = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setBuka(null);
-      if (e.key === "ArrowRight") geser(1);
-      if (e.key === "ArrowLeft") geser(-1);
-    };
-    window.addEventListener("keydown", kunci);
-    document.body.style.overflow = "hidden";
-    return () => { window.removeEventListener("keydown", kunci); document.body.style.overflow = ""; };
-  }, [buka, geser]);
-
-  /* Sampul: foto kegiatan (bukan foto gedung/lokasi), dan tidak sama dengan
-     sampul album lain — ajang yang digelar bersamaan berbagi dokumentasi. */
-  const sampulIdx = useMemo(() => {
-    /* Sampul: foto kegiatan (bukan foto gedung/lokasi). Ajang yang digelar
-       bersamaan berbagi dokumentasi yang diunggah terpisah (alamat dan
-       keterangan bisa sedikit berbeda), jadi album dikelompokkan menurut
-       tanggal mulai + jumlah foto, dan tiap album dalam kelompok mengambil
-       foto kegiatan dengan urutan berbeda. */
-    const tempat = /^(gedung|building|venue|lokasi|tempat|kampus|campus)\b/i;
-    const urutan = new Map<string, number>();
-    return album.map((al) => {
-      const kandidat = al.foto
-        .map((f, i) => ({ f, i }))
-        .sort((x, y) => Number(tempat.test(x.f.label)) - Number(tempat.test(y.f.label)) || Number(x.f.jenis === "sarpras") - Number(y.f.jenis === "sarpras") || x.i - y.i);
-      if (kandidat.length === 0) return 0;
-      const grup = `${al.mulai ?? al.tahun}|${al.foto.length}`;
-      const ke = urutan.get(grup) ?? 0;
-      urutan.set(grup, ke + 1);
-      return kandidat[(ke * 3) % kandidat.length].i;
-    });
-  }, [album]);
-
-  const label = (j: string) => (j === "luring" ? teks.luring : j === "daring" ? teks.daring : j === "sarpras" ? teks.sarpras : j);
-
   return (
-    <>
-      <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {album.map((al, ai) => {
-          const sampul = al.foto[sampulIdx[ai]];
-          const folder = al.tautan.luring ?? al.tautan.daring ?? al.tautan.sarpras;
-          return (
-            <li key={`${al.akronim}-${al.tahun}`} className="overflow-hidden rounded-lg border border-[var(--line)] bg-[var(--bg)]">
-              {sampul ? (
-                <button type="button" onClick={() => setBuka({ a: ai, i: sampulIdx[ai] })} className="group relative block aspect-[4/3] w-full overflow-hidden bg-[var(--bg-sunk)]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={kecil(sampul.gambar, 640)} alt={sampul.label} loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-[var(--gerak-sedang)] group-hover:scale-[1.04]" />
-                  <span className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                  <span className="tnum absolute right-2.5 bottom-2.5 rounded-full bg-black/55 px-2 py-0.5 text-[11.5px] font-semibold text-white">
-                    {teks.foto.replace("#", String(al.foto.length))}
-                  </span>
-                </button>
-              ) : (
-                <a href={folder ?? "#"} target="_blank" rel="noreferrer"
-                  className="grid aspect-[4/3] w-full place-items-center bg-[var(--bg-sunk)] text-[13px] text-[var(--teal)]">
-                  {teks.folder} ↗
-                </a>
-              )}
-              <div className="flex items-center gap-3 px-4 py-3">
-                {al.logo && (
-                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded bg-white p-0.5 ring-1 ring-[var(--line)]">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={kecil(al.logo, 320)} alt="" className="h-full w-full object-contain" loading="lazy" />
-                  </span>
-                )}
-                <div className="min-w-0 flex-1">
-                  <p className="font-serif text-[15.5px] leading-tight font-bold text-[var(--ink)]">{al.akronim} {al.tahun}</p>
-                  <p className="truncate text-[12.5px] text-[var(--ink-muted)]">{al.nama}</p>
-                </div>
-                {folder && sampul && (
-                  <a href={folder} target="_blank" rel="noreferrer" title={teks.folder}
-                    className="shrink-0 rounded-full border border-[var(--border)] px-2.5 py-1 text-[12px] text-[var(--ink-muted)] hover:border-[var(--teal)] hover:text-[var(--teal)]">
-                    Drive ↗
-                  </a>
-                )}
-              </div>
-            </li>
-          );
+    <div className="galeri-foto">
+      {sorotan >= 0 && (
+        <SorotanAlbum
+          album={album[sorotan]}
+          sampul={sampul[sorotan]}
+          locale={locale}
+          teks={teks}
+          label={label}
+          onBuka={(i) => bukaAlbum(sorotan, i)}
+        />
+      )}
+
+      <PitaFilm
+        label={teks.lompatTahun}
+        bingkai={tahun.map((t) => {
+          const utama = album[t.album[0]];
+          const s = sampul[t.album[0]];
+          return {
+            tahun: t.tahun,
+            gambar: s >= 0 ? kecil(utama.foto[s].gambar, 320) : utama.logo ? kecil(utama.logo, 320) : null,
+            album: teks.album.replace("#", String(t.album.length)),
+            foto: teks.foto.replace("#", t.foto.toLocaleString(locale)),
+          };
         })}
-      </ul>
+      />
+
+      <div id="daftar-album" className="mt-10 md:mt-14">
+        <KosongSaring teks={teks.kosong} />
+        {tahun.map((t) => (
+          <section key={t.tahun} id={`foto-${t.tahun}`} data-item-grup="" aria-labelledby={`judul-foto-${t.tahun}`}
+            className="tahun-foto grid scroll-mt-28 gap-x-10 gap-y-6">
+            <KolomTahun
+              tahun={t}
+              album={album}
+              locale={locale}
+              teks={teks}
+              folder={folderTahun[t.tahun]}
+            />
+            <ul className="mozaik-album">
+              {t.album.map((ai, k) => (
+                <UbinAlbum
+                  key={`${album[ai].akronim}-${album[ai].tahun}`}
+                  album={album[ai]}
+                  sampul={sampul[ai]}
+                  ukuran={t.ukuran[k]}
+                  atribut={atribut[ai]}
+                  teks={teks}
+                  locale={locale}
+                  onBuka={(i) => bukaAlbum(ai, i)}
+                />
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
 
       {a && buka && (
-        <div role="dialog" aria-modal="true" aria-label={`${a.akronim} ${a.tahun}`}
-          className="fixed inset-0 z-[60] flex flex-col bg-[#05080f] text-white" onClick={() => setBuka(null)}>
-          <div className="flex items-center justify-between gap-4 px-4 py-3" onClick={(e) => e.stopPropagation()}>
-            <p className="font-serif text-[16px] font-bold">
-              {a.akronim} {a.tahun}
-              <span className="tnum ml-3 font-sans text-[13px] font-normal text-white/60">{buka.i + 1} / {a.foto.length}</span>
-            </p>
-            <button type="button" onClick={() => setBuka(null)} aria-label={teks.tutup}
-              className="grid h-9 w-9 place-items-center rounded-full bg-white/15 text-xl hover:bg-white/25">×</button>
-          </div>
-
-          <div className="relative flex min-h-0 flex-1 items-center justify-center px-4" onClick={(e) => e.stopPropagation()}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img key={a.foto[buka.i].gambar} src={kecil(a.foto[buka.i].gambar, 1280)} alt={a.foto[buka.i].label}
-              className="max-h-full max-w-full rounded object-contain" />
-            {a.foto.length > 1 && (
-              <>
-                <button type="button" onClick={() => geser(-1)} aria-label={teks.sebelum}
-                  className="absolute left-3 grid h-11 w-11 place-items-center rounded-full bg-white/15 text-2xl hover:bg-white/30">‹</button>
-                <button type="button" onClick={() => geser(1)} aria-label={teks.sesudah}
-                  className="absolute right-3 grid h-11 w-11 place-items-center rounded-full bg-white/15 text-2xl hover:bg-white/30">›</button>
-              </>
-            )}
-          </div>
-
-          <div className="px-4 pt-3 pb-4" onClick={(e) => e.stopPropagation()}>
-            <p className="mx-auto max-w-3xl text-center text-[14px] leading-relaxed text-white/85">
-              <span className="mr-2 rounded-full bg-white/15 px-2 py-0.5 text-[11px] uppercase tracking-wide">{label(a.foto[buka.i].jenis)}</span>
-              {a.foto[buka.i].label}
-            </p>
-            {a.foto.length > 1 && (
-              <div className="mx-auto mt-3 flex max-w-4xl gap-2 overflow-x-auto pb-1">
-                {a.foto.map((f, i) => (
-                  <button key={i} type="button" onClick={() => setBuka({ a: buka.a, i })}
-                    className={`h-14 w-20 shrink-0 overflow-hidden rounded ${i === buka.i ? "ring-2 ring-white" : "opacity-55 hover:opacity-100"}`}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={kecil(f.gambar, 320)} alt="" className="h-full w-full object-cover" loading="lazy" />
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-        </div>
+        <PenampilFoto
+          album={a}
+          i={buka.i}
+          arah={buka.arah}
+          ke={ke}
+          geser={geser}
+          tutup={tutup}
+          teks={{ tutup: teks.tutup, sebelum: teks.sebelum, sesudah: teks.sesudah, folder: teks.folder, asli: teks.asli, jenis: label }}
+        />
       )}
-    </>
+    </div>
   );
 }

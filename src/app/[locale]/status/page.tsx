@@ -51,7 +51,7 @@ export default async function StatusPage({
 
   return (
     <>
-      <PageHeader
+      <PageHeader ikon="activity"
         eyebrow="Internal"
         title="Status"
         lead={id ? "Halaman diagnostik. Tidak diindeks." : "Internal diagnostics page. Not indexed."}

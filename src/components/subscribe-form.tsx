@@ -60,12 +60,12 @@ export function SubscribeForm({ compact = false }: { compact?: boolean }) {
           placeholder={t("emailPlaceholder")}
           aria-label={compact ? t("email") : undefined}
           disabled={state === "sending"}
-          className="min-w-0 flex-1 rounded border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-[15px] text-[var(--ink)] placeholder:text-[var(--ink-faint)] disabled:opacity-60"
+          className="isian-kapsul min-w-0 flex-1 border border-[var(--border)] bg-[var(--bg)] px-4 py-2 text-[15px] text-[var(--ink)] placeholder:text-[var(--ink-faint)] disabled:opacity-60"
         />
         <button
           type="submit"
           disabled={state === "sending"}
-          className={`shrink-0 rounded px-5 py-2 text-[14px] font-semibold transition-opacity duration-[var(--gerak-cepat)] hover:opacity-90 disabled:opacity-60 ${
+          className={`shrink-0 rounded-full px-5 py-2 text-[14px] font-semibold transition-[scale,opacity] active:scale-95 duration-[var(--gerak-cepat)] hover:opacity-90 disabled:opacity-60 ${
             compact
               ? "bg-[var(--navy)] text-[var(--on-navy)]"
               : "tombol-langganan"

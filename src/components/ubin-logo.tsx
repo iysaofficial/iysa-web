@@ -15,7 +15,7 @@ export function UbinLogo({ logo, akronim, tahun }: { logo: string | null; akroni
       {logo ? (
         /* Ukuran tetap: tinggi persen di dalam kotak ber-aspect-ratio tidak
            terselesaikan, dan logo tampil sebesar berkas aslinya. */
-        <span className="relative flex h-20 items-center rounded-[var(--radius)] bg-white px-4 py-3 sm:h-24 sm:px-5">
+        <span className="orbit relative flex h-20 items-center bg-white px-4 py-3 sm:h-24 sm:px-5">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={gambarDashboard(logo, 256)} alt="" loading="lazy" className="h-full w-auto max-w-[120px] object-contain sm:max-w-[170px]" />
         </span>

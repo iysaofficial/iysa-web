@@ -44,17 +44,17 @@ export function PitaDaftar({ teks, aksi }: { teks: string; aksi: string }) {
       style={{ marginBottom: "env(safe-area-inset-bottom)" }}
     >
       <Link
-        href="/event"
+        href="/events"
         tabIndex={tampak ? 0 : -1}
-        className="flex min-h-[52px] items-center justify-between gap-3 rounded-[var(--radius)] bg-[var(--navy)] py-2 pr-2 pl-5 text-[var(--on-navy)]"
+        className="flex min-h-[52px] items-center justify-between gap-3 rounded-full bg-[var(--navy)] py-1.5 pr-1.5 pl-5 text-[var(--on-navy)] shadow-[var(--bayang-angkat)]"
       >
         <span className="flex min-w-0 items-center gap-2.5 text-[14px] font-semibold whitespace-nowrap">
           <span aria-hidden className="relative flex h-2.5 w-2.5">
-            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#2ec4b6]" />
+            <span className="titik-elektron hidup h-2.5 w-2.5 text-[#2ec4b6]" />
           </span>
           {teks}
         </span>
-        <span className="shrink-0 rounded-[3px] bg-white px-4 py-2.5 text-[13.5px] font-bold whitespace-nowrap text-[#0b2948]">
+        <span className="shrink-0 rounded-full bg-white px-4 py-2.5 text-[13.5px] font-bold whitespace-nowrap text-[#0b2948]">
           {aksi} →
         </span>
       </Link>

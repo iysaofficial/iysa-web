@@ -31,7 +31,7 @@ export function alternatesFor(path: string, locale: Locale): Metadata["alternate
 
 type PageMetaInput = {
   locale: Locale;
-  /** Path tanpa prefiks locale, mis. "event/ospc-2024". */
+  /** Path tanpa prefiks locale, mis. "events/ospc-2024". */
   path: string;
   title: string;
   description: string;
@@ -141,7 +141,7 @@ export function eventJsonLd(e: {
     "@context": "https://schema.org",
     "@type": "Event",
     name: e.title,
-    url: `${siteUrl}/${locale}/event/${e.slug}`,
+    url: `${siteUrl}/${locale}/events/${e.slug}`,
     // Tanggal di data lama berupa teks bebas ("1 - 14 Agustus 2024"), belum
     // tanggal terstruktur. Diisi sebagai deskripsi sampai dasbor menyajikan
     // startDate/endDate yang sebenarnya.

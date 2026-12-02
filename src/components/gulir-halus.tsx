@@ -33,6 +33,18 @@ import { useEffect } from "react";
  * gulir yang meluncur adalah pemicu mabuk gerak yang diketahui, dan tidak ada
  * cara lain bagi pengunjung untuk mematikannya dari dalam halaman.
  */
+/** Apakah roda di `el` milik kotak gulir di dalam halaman, bukan jendela? */
+function bolehGulirSendiri(el: HTMLElement): boolean {
+  if (el.closest("dialog, [role='dialog'], [aria-modal='true'], [data-lenis-prevent]")) return true;
+  for (let n: HTMLElement | null = el; n && n !== document.body; n = n.parentElement) {
+    if (n.scrollHeight > n.clientHeight + 1) {
+      const oy = getComputedStyle(n).overflowY;
+      if (oy === "auto" || oy === "scroll") return true;
+    }
+  }
+  return false;
+}
+
 export function GulirHalus() {
   useEffect(() => {
     const kurangiGerak = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -59,6 +71,12 @@ export function GulirHalus() {
            menumpuknya dengan inersia kedua terasa licin, bukan mewah. */
         smoothWheel: true,
         syncTouch: false,
+        /* Kotak gulir di dalam halaman (modal, panel merch, penampil foto,
+           daftar bergulir) HARUS menerima rodanya sendiri. Dulu Lenis
+           mencegat semua roda untuk jendela, jadi modal "tidak bisa digulir"
+           (2026-12-01). Lepas bila kursor ada di dalam dialog, atau di dalam
+           elemen yang memang bisa digulir tegak. */
+        prevent: (el: HTMLElement) => bolehGulirSendiri(el),
       });
 
       /* Dipakai menu ponsel untuk menghentikan gulir halaman selama terbuka:

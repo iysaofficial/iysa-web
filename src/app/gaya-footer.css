@@ -1,0 +1,428 @@
+/* ── Kaki halaman: isi biasa ⇄ bumi (bumi-footer.tsx) ────────────────────
+   Dua lapisan, SATU yang hidup. `data-bumi` di <footer> memilih lapisan;
+   yang tidak aktif `inert` (diset JS) + pointer-events none, dan sesudah
+   pudarnya selesai juga visibility hidden — jadi tak ada kapsul hantu di
+   atas footer biasa, dan tak ada kolom footer hantu di atas bumi.
+   (Aturan lama `footer[data-bumi]:focus-within` yang memunculkan isi footer
+   di atas bumi saat kapsul diklik/difokus SENGAJA dihapus — itulah penyebab
+   dua lapisan bertumpuk, 2 Des 2026.) */
+@layer components {
+  /* Lapisan bumi menempel di DASAR footer, setinggi layar paling banyak:
+     di ponsel isi footer biasa (kolom bertumpuk) jauh lebih tinggi dari
+     layar, dan bumi yang dipasang dari tepi atas footer jatuh di luar
+     pandangan pengunjung yang sedang berada di ujung halaman.
+     `--tinggi-kartu-bumi` (JS) menjaga kartu tetap muat di layar pendek. */
+  .bumi-footer {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 100%;
+    max-height: max(100svh, var(--tinggi-kartu-bumi, 0px));
+    z-index: -10;
+    opacity: 0;
+    scale: 1.04;
+    visibility: hidden;
+    pointer-events: none;
+    /* 1,5 dtk — sama dengan DURASI di bumi-footer.tsx. */
+    transition: opacity 1500ms ease, scale 1500ms var(--lengkung), visibility 0s linear 1500ms;
+  }
+  .bumi-footer > canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: pan-y;
+  }
+  footer[data-bumi] .bumi-footer {
+    opacity: 1;
+    scale: 1;
+    visibility: visible;
+    /* Bumi bisa diseret untuk diputar; gulir vertikal halaman tetap jalan. */
+    pointer-events: auto;
+    cursor: grab;
+    touch-action: pan-y;
+    transition: opacity 1500ms ease, scale 1500ms var(--lengkung), visibility 0s;
+  }
+  footer[data-bumi] .bumi-footer[data-seret] { cursor: grabbing; }
+  footer[data-bumi] { user-select: none; -webkit-user-select: none; }
+
+  .isi-footer {
+    transition: opacity 700ms ease, translate 900ms var(--lengkung), filter 700ms ease, visibility 0s;
+  }
+  footer[data-bumi] .isi-footer {
+    opacity: 0;
+    translate: 0 -14px;
+    filter: blur(6px);
+    pointer-events: none;
+    visibility: hidden;
+    transition: opacity 700ms ease, translate 900ms var(--lengkung), filter 700ms ease, visibility 0s linear 700ms;
+  }
+
+  /* ── Menu melengkung di cakrawala ─────────────────────────────────────
+     Lapisan & <ul> TIDAK menerima klik (dulu <ul> cincin kedua, inset 0,
+     menutupi semua kapsul cincin pertama); hanya kapsul & kartu. */
+  .cincin-menu { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+  .cincin-busur ul { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
+  .cincin-busur .cincin-kapsul {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform-origin: 50% 50%;
+    pointer-events: auto;
+    will-change: transform;
+    transition: opacity 300ms ease, visibility 0s;
+  }
+  /* Di luar lebar footer / di balik bumi (diset JS). */
+  .cincin-busur .cincin-kapsul[data-luar] {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 300ms ease, visibility 0s linear 300ms;
+  }
+
+  /* Tautan = bidang klik yang DIAM; yang terangkat saat disentuh hanya
+     `.cincin-isi` di dalamnya, dan ::before memperluas bidang klik ke atas
+     supaya kapsul yang terangkat tetap di bawah kursor (tanpa kedip hover). */
+  .cincin-kapsul > a,
+  .cincin-kapsul > button {
+    position: relative;
+    display: block;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .cincin-kapsul > a::before,
+  .cincin-kapsul > button::before {
+    content: "";
+    position: absolute;
+    inset: -9px -4px -4px;
+  }
+  .cincin-isi {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    white-space: nowrap;
+    padding: 0.42rem 0.95rem 0.42rem 0.75rem;
+    border: 1px solid rgb(255 255 255 / 0.3);
+    border-radius: var(--r-pil);
+    /* Tanpa backdrop-filter: kaca buram di atas kanvas WebGL yang terus
+       digambar ulang berkedip di Chrome saat kapsul bergerak. */
+    background: linear-gradient(180deg, rgb(40 78 125 / 0.94), rgb(16 46 84 / 0.94));
+    box-shadow: 0 6px 18px -8px rgb(0 0 0 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.25);
+    color: #fff;
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.2;
+    transition: translate 350ms var(--pegas), scale 250ms var(--pegas), background-color 200ms ease, border-color 200ms ease, box-shadow 300ms ease;
+  }
+  .cincin-isi svg { color: #7fe3d6; transition: color 200ms ease; }
+  [data-cincin="1"] .cincin-isi,
+  [data-baris="1"] .cincin-isi {
+    padding: 0.34rem 0.8rem 0.34rem 0.62rem;
+    background: linear-gradient(180deg, rgb(26 58 100 / 0.92), rgb(12 38 72 / 0.92));
+    color: rgb(255 255 255 / 0.9);
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+  /* Kapsul akun: Masuk / Dashboard — satu-satunya yang berisi warna. */
+  .cincin-kapsul > [data-akun] .cincin-isi {
+    border-color: #7fe3d6;
+    background: linear-gradient(180deg, rgb(46 156 151 / 0.95), rgb(22 96 120 / 0.95));
+    color: #fff;
+    font-weight: 700;
+  }
+  .cincin-kapsul > [data-akun] .cincin-isi svg { color: #fff; }
+  .cincin-kapsul > [aria-busy="true"] .cincin-isi { opacity: 0.7; }
+
+  .cincin-kapsul > :focus-visible .cincin-isi,
+  .cincin-kapsul > :active .cincin-isi {
+    background: linear-gradient(180deg, rgb(46 196 182 / 0.9), rgb(31 95 174 / 0.9));
+    border-color: #7fe3d6;
+  }
+  .cincin-kapsul > :focus-visible .cincin-isi {
+    translate: 0 -6px;
+    outline: 2px solid #7fe3d6;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 4px rgb(46 196 182 / 0.18), 0 14px 26px -10px rgb(46 196 182 / 0.7);
+  }
+  .cincin-kapsul > :focus-visible .cincin-isi svg { color: #fff; }
+  .cincin-kapsul > :active .cincin-isi { scale: 0.95; }
+  @media (hover: hover) and (pointer: fine) {
+    .cincin-kapsul > :hover .cincin-isi {
+      translate: 0 -6px;
+      background: linear-gradient(180deg, rgb(46 196 182 / 0.9), rgb(31 95 174 / 0.9));
+      border-color: #7fe3d6;
+      box-shadow: 0 0 0 4px rgb(46 196 182 / 0.18), 0 14px 26px -10px rgb(46 196 182 / 0.7);
+    }
+    .cincin-kapsul > :hover .cincin-isi svg { color: #fff; }
+  }
+  /* Saat diseret, kapsul tidak menyala di bawah kursor yang lewat. */
+  .bumi-footer[data-seret] .cincin-isi { translate: 0 0 !important; }
+
+  /* Masuk bergiliran mengikuti lengkung (skala & geser, tanpa opacity).
+     `backwards`, bukan `both`: sesudah selesai, angkat hover tetap jalan. */
+  footer[data-bumi] .cincin-busur .cincin-isi {
+    animation: kapsul-masuk 700ms var(--pegas) backwards;
+    animation-delay: calc(400ms + var(--i, 0) * 45ms);
+  }
+  @keyframes kapsul-masuk {
+    from { scale: 0.4; translate: 0 24px; }
+    to { scale: 1; translate: 0 0; }
+  }
+
+  /* ── Layar sempit: busur → dua baris kapsul bergulir mendatar ──────── */
+  .cincin-baris {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: max(12px, calc(var(--puncak, 300px) - 112px));
+    display: none;
+    flex-direction: column;
+    gap: 0.5rem;
+    pointer-events: auto;
+    cursor: auto;
+  }
+  .cincin-baris ul {
+    display: flex;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 6px 16px;
+    list-style: none;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    touch-action: pan-x pan-y;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 14px), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 14px), transparent);
+  }
+  .cincin-baris ul::-webkit-scrollbar { display: none; }
+  .cincin-baris li { flex: none; scroll-snap-align: start; scroll-margin-inline: 16px; }
+  .cincin-menu[data-ringkas] .cincin-busur { display: none; }
+  .cincin-menu[data-ringkas] .cincin-baris { display: flex; }
+  @media (width < 40rem) {
+    .cincin-busur { display: none; }
+    .cincin-baris { display: flex; }
+  }
+
+  /* ── Kartu di permukaan bumi ──────────────────────────────────────────
+     Isian pejal + gradasi, TANPA backdrop-filter (berkedip di atas WebGL).
+     Bentuk panel orbit (36px/12px). */
+  .dok-bumi {
+    position: absolute;
+    left: 0;
+    right: 0;
+    /* 40px — sama dengan JARAK_KARTU di bumi-footer.tsx. */
+    top: calc(var(--puncak, 300px) + 40px);
+    width: min(48rem, calc(100% - 2rem));
+    margin-inline: auto;
+    padding: 1.2rem 1.35rem 0.95rem;
+    border: 1px solid rgb(127 227 214 / 0.22);
+    border-radius: var(--orbit-panel, 36px 12px);
+    background:
+      radial-gradient(120% 80% at 12% -20%, rgb(46 156 151 / 0.26), transparent 60%),
+      radial-gradient(90% 70% at 100% 120%, rgb(239 81 56 / 0.1), transparent 60%),
+      linear-gradient(180deg, rgb(15 45 82 / 0.97), rgb(8 27 52 / 0.98));
+    box-shadow: 0 30px 60px -28px rgb(0 0 0 / 0.85), 0 0 0 1px rgb(0 0 0 / 0.15), inset 0 1px 0 rgb(255 255 255 / 0.08);
+    color: #fff;
+    text-align: left;
+    pointer-events: auto;
+    cursor: auto;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  /* Garis lambang tipis di tepi atas: teal → koral (seperti garis navbar). */
+  .dok-bumi::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 12%;
+    right: 12%;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, transparent, #4fc4bc 25%, #7ea3e0 50%, #ff7a5e 75%, transparent);
+    opacity: 0.85;
+  }
+  footer[data-bumi] .dok-bumi { animation: kapsul-masuk 900ms var(--pegas) 600ms backwards; }
+
+  .dok-kepala { display: grid; gap: 1rem; }
+  @media (width >= 40rem) {
+    .dok-kepala { grid-template-columns: minmax(0, 1fr) 17.5rem; align-items: start; gap: 1.5rem; }
+  }
+  .dok-bumi .wordmark-iysa { background-color: #fff; }
+  .dok-tagline { margin-top: 0.55rem; font-family: var(--font-serif, Georgia, serif); font-size: 15px; line-height: 1.45; color: rgb(255 255 255 / 0.86); }
+  .dok-nama { margin-top: 0.3rem; font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgb(127 227 214 / 0.8); }
+
+  .dok-langganan-label { display: block; margin-bottom: 0.45rem; font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgb(255 255 255 / 0.6); }
+  .dok-langganan-isian {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.25rem 0.25rem 0.25rem 0.95rem;
+    border: 1px solid rgb(255 255 255 / 0.2);
+    border-radius: var(--r-pil);
+    background: rgb(255 255 255 / 0.07);
+    transition: border-color var(--gerak-cepat) ease, box-shadow var(--gerak-sedang) ease;
+  }
+  .dok-langganan-isian:focus-within { border-color: #7fe3d6; box-shadow: 0 0 0 3px rgb(127 227 214 / 0.2); }
+  .dok-langganan-isian input {
+    min-width: 0;
+    flex: 1;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    font-size: 14px;
+    outline: none;
+  }
+  .dok-langganan-isian input::placeholder { color: rgb(255 255 255 / 0.45); }
+  .dok-langganan-isian button {
+    display: grid;
+    place-items: center;
+    width: 2.2rem;
+    height: 2.2rem;
+    flex: none;
+    border-radius: 50%;
+    background: #7fe3d6;
+    color: #0b2948;
+    cursor: pointer;
+    transition: scale var(--gerak-sedang) var(--pegas), background-color var(--gerak-cepat) ease;
+  }
+  .dok-langganan-isian button:active { scale: 0.92; }
+  .dok-langganan-isian button:disabled { opacity: 0.6; }
+  .dok-langganan-status { font-size: 13px; line-height: 1.4; color: #7fe3d6; }
+  .dok-langganan-galat { margin-top: 0.35rem; font-size: 12px; line-height: 1.4; color: #ffb4a3; }
+
+  .dok-kontak { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.55rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+  /* Alamat surel paling panjang: ubinnya diberi ruang lebih. */
+  @media (width >= 40rem) {
+    .dok-kontak { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr); }
+  }
+  .dok-kontak-ubin {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    height: 100%;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid rgb(255 255 255 / 0.12);
+    border-radius: var(--r-3) var(--r-1);
+    background: rgb(255 255 255 / 0.05);
+    color: #fff;
+    transition: translate var(--gerak-sedang) var(--pegas), background-color var(--gerak-cepat) ease, border-color var(--gerak-cepat) ease;
+  }
+  .dok-kontak-ikon {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    flex: none;
+    border-radius: 50%;
+    background: rgb(127 227 214 / 0.14);
+    color: #7fe3d6;
+    transition: background-color var(--gerak-cepat) ease, color var(--gerak-cepat) ease, rotate var(--gerak-sedang) var(--pegas);
+  }
+  .dok-kontak-judul { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgb(255 255 255 / 0.55); }
+  .dok-kontak-isi { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 700; color: #fff; }
+  @media (hover: hover) and (pointer: fine) {
+    .dok-kontak-ubin:hover { translate: 0 -2px; border-color: rgb(127 227 214 / 0.55); background: rgb(127 227 214 / 0.1); }
+    .dok-kontak-ubin:hover .dok-kontak-ikon { background: #7fe3d6; color: #0b2948; rotate: -8deg; }
+  }
+  /* Ponsel: ubin tegak — ikon + nama saja (isinya di `title`/tujuan). */
+  @media (width < 40rem) {
+    .dok-kontak-ubin { flex-direction: column; justify-content: center; gap: 0.35rem; padding: 0.65rem 0.4rem; text-align: center; }
+    .dok-kontak-judul { font-size: 11.5px; letter-spacing: 0.02em; text-transform: none; color: #fff; }
+    .dok-kontak-isi { display: none; }
+  }
+
+  .dok-kaki {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 1rem;
+    margin-top: 0.9rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid rgb(255 255 255 / 0.1);
+  }
+  .dok-sosial { display: flex; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
+  .dok-sosial a {
+    display: grid;
+    place-items: center;
+    width: 2.15rem;
+    height: 2.15rem;
+    border: 1px solid rgb(255 255 255 / 0.18);
+    border-radius: 50%;
+    color: rgb(255 255 255 / 0.82);
+    transition: scale var(--gerak-sedang) var(--pegas), background-color var(--gerak-cepat) ease, color var(--gerak-cepat) ease, border-color var(--gerak-cepat) ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .dok-sosial a:hover { scale: 1.1; border-color: #7fe3d6; background: #7fe3d6; color: #0b2948; }
+  }
+  .dok-hak { flex: 1; min-width: 10rem; font-size: 11.5px; line-height: 1.4; color: rgb(255 255 255 / 0.55); }
+  .dok-keatas {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.4rem 0.8rem 0.4rem 0.6rem;
+    border: 1px solid rgb(255 255 255 / 0.2);
+    border-radius: var(--r-pil);
+    color: rgb(255 255 255 / 0.85);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color var(--gerak-cepat) ease, color var(--gerak-cepat) ease;
+  }
+  .dok-keatas svg { transition: translate var(--gerak-sedang) var(--pegas); }
+  @media (hover: hover) and (pointer: fine) {
+    .dok-keatas:hover { border-color: #7fe3d6; color: #fff; }
+    .dok-keatas:hover svg { translate: 0 -2px; }
+  }
+  .dok-bumi a:focus-visible,
+  .dok-bumi button:focus-visible { outline: 2px solid #7fe3d6; outline-offset: 2px; }
+  @media (width < 40rem) {
+    .dok-bumi { padding: 1rem 1rem 0.85rem; }
+    .dok-kaki { justify-content: space-between; }
+    .dok-hak { order: 3; flex-basis: 100%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bumi-footer, .isi-footer, footer[data-bumi] .bumi-footer, footer[data-bumi] .isi-footer {
+      transition-duration: 0.01ms;
+      transition-delay: 0s;
+    }
+    footer[data-bumi] .cincin-busur .cincin-isi,
+    footer[data-bumi] .dok-bumi { animation: none; }
+    .cincin-isi, .dok-kontak-ubin, .dok-sosial a { transition-property: background-color, border-color, color, box-shadow; }
+  }
+}
+
+/* Di luar @layer dengan sengaja: cincin fokus global (globals.css, tak
+   berlapis) akan menang atas aturan berlapis. Kapsul menggambar cincin
+   fokusnya sendiri di `.cincin-isi` yang ikut terangkat & berputar. */
+.cincin-kapsul > a:focus-visible,
+.cincin-kapsul > button:focus-visible { outline: none; }
+
+/* Tepi atas footer (2026-12-02): MASKER radial sepusat bola — jarinya
+   --lengkung-r ditulis bumi-footer.tsx (datar → melengkung mengikuti gulir).
+   Lebar pudar --lengkung-pudar terdaftar (@property) supaya BISA dianimasikan:
+   0 = garis tajam (mode biasa), 170px = memudar ke bening (mode bumi); pindah
+   modenya bertransisi halus, durasinya sama dengan pergantian bumi (1,5 dtk). */
+@property --lengkung-pudar {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+footer:has(.bumi-footer) {
+  --lengkung-pudar: 0px;
+  -webkit-mask-image: radial-gradient(circle at 50% var(--lengkung-r, 4000px), #000 calc(var(--lengkung-r, 4000px) - var(--lengkung-pudar) - 0.6px), rgb(0 0 0 / 0.55) calc(var(--lengkung-r, 4000px) - var(--lengkung-pudar) * 0.41), transparent var(--lengkung-r, 4000px));
+  mask-image: radial-gradient(circle at 50% var(--lengkung-r, 4000px), #000 calc(var(--lengkung-r, 4000px) - var(--lengkung-pudar) - 0.6px), rgb(0 0 0 / 0.55) calc(var(--lengkung-r, 4000px) - var(--lengkung-pudar) * 0.41), transparent var(--lengkung-r, 4000px));
+  transition: --lengkung-pudar 1500ms var(--lengkung);
+}
+footer[data-bumi]:has(.bumi-footer) { --lengkung-pudar: 170px; }
+@media (prefers-reduced-motion: reduce) {
+  footer:has(.bumi-footer) { transition: none; }
+}

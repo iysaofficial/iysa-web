@@ -141,6 +141,15 @@ export function HeroAtom({ className = "", warnaHero }: { className?: string; wa
     if (!kotak || !layer) return;
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    /* Hemat: layar kecil, mode hemat data, jaringan lambat, atau memori kecil
+       → three.js tidak diunduh sama sekali; lambang SVG statis tetap tampil. */
+    const nav = navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string }; deviceMemory?: number };
+    if (
+      window.innerWidth < 768 ||
+      nav.connection?.saveData ||
+      /(^|-)2g|3g/.test(nav.connection?.effectiveType ?? "") ||
+      (nav.deviceMemory !== undefined && nav.deviceMemory <= 2)
+    ) return;
 
     let batal = false;
     let bersihkan: (() => void) | undefined;
@@ -149,6 +158,8 @@ export function HeroAtom({ className = "", warnaHero }: { className?: string; wa
       /* three.js (±150 KB gzip) baru diunduh saat peramban senggang, supaya
          tidak berebut jaringan dan CPU dengan tampilan awal halaman. Paling
          lambat 1,5 detik — lambangnya tetap muncul cepat. */
+      /* Tunggu halaman selesai dimuat dulu (gambar & teks hero menang). */
+      if (document.readyState !== "complete") await new Promise<void>((r) => window.addEventListener("load", () => r(), { once: true }));
       await new Promise<void>((lanjut) => {
         const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
         if (w.requestIdleCallback) w.requestIdleCallback(() => lanjut(), { timeout: 1500 });
@@ -234,6 +245,7 @@ export function HeroAtom({ className = "", warnaHero }: { className?: string; wa
          posisi gulir — lihat blok Gerak di bawah. */
       const bahanLapisan: import("three").MeshStandardMaterial[] = [];
       const warnaAsal: import("three").Color[] = [];
+      const namaLapisan: string[] = [];
       const warnaDiHero: import("three").Color[] = [];
 
       /* Bentuknya diambil dari berkas SVG yang SUDAH diunduh halaman ini
@@ -273,6 +285,7 @@ export function HeroAtom({ className = "", warnaHero }: { className?: string; wa
         dibuang.push(bahan);
         bahanLapisan.push(bahan);
         warnaAsal.push(isi.clone());
+        namaLapisan.push(nama);
         warnaDiHero.push(new THREE.Color(paletHero.current?.[nama] ?? isi.getStyle()));
 
         for (const b of path.toShapes()) {
@@ -338,11 +351,18 @@ export function HeroAtom({ className = "", warnaHero }: { className?: string; wa
          mengecil. Semua angka berasal dari kotak kosong dan ukuran layar —
          tidak satu pun dari kanvas itu sendiri. */
       let majuTerakhir = -1;
+      let majuKini = 0;
+      /* Pekat lambang saat melayang, per tema (--atom-kabur di CSS): di tema
+         terang warna asli logo butuh lebih pekat supaya tidak pucat. */
+      const bacaKabur = () => Number(bacaWarna(kotak, "--atom-kabur", "0.55")) || 0.55;
+      let kaburDasar = bacaKabur();
       const aturWarna = (maju: number) => {
-        if (!paletHero.current || Math.abs(maju - majuTerakhir) < 0.01) return;
+        majuKini = maju;
+        if (Math.abs(maju - majuTerakhir) < 0.01) return;
         majuTerakhir = maju;
         for (let i = 0; i < bahanLapisan.length; i++) {
-          bahanLapisan[i].color.copy(warnaDiHero[i]).lerp(warnaAsal[i], maju);
+          if (paletHero.current) bahanLapisan[i].color.copy(warnaDiHero[i]).lerp(warnaAsal[i], maju);
+          else bahanLapisan[i].color.copy(warnaAsal[i]);
           bahanLapisan[i].emissive.copy(bahanLapisan[i].color);
         }
         if (maju < 0.5) layer.dataset.diHero = "1";
@@ -391,7 +411,7 @@ export function HeroAtom({ className = "", warnaHero }: { className?: string; wa
         let tujuanX = xf * lebarLayar;
         let tujuanY = yf * tinggiLayar;
         let tujuanSisi = sisiDasar * mengembang;
-        let tujuanKabur = 0.42;
+        let tujuanKabur = kaburDasar;
 
         /* ── Perhentian terakhir ──────────────────────────────────────────
            Begitu kaki halaman masuk layar, lambang bergerak ke tengah secara
@@ -406,7 +426,7 @@ export function HeroAtom({ className = "", warnaHero }: { className?: string; wa
           tujuanX = antara(tujuanX, lebarLayar / 2 - sisiAkhir / 2, akhirJalan);
           tujuanY = antara(tujuanY, atapFooter - sisiAkhir * 0.75, akhirJalan);
           tujuanSisi = sisiAkhir;
-          tujuanKabur = antara(0.42, 0.95, akhirJalan);
+          tujuanKabur = antara(kaburDasar, 0.95, akhirJalan);
         }
 
         // 0 selagi lambang masih di tempatnya di hero, 1 saat lepas penuh.
@@ -499,7 +519,29 @@ export function HeroAtom({ className = "", warnaHero }: { className?: string; wa
       };
       gambar();
 
+      /* Tema berganti (tombol tema atau preferensi sistem) → baca ulang
+         --logo-*. Dulu warnanya dibaca SEKALI saat dibangun, jadi setelah
+         pindah ke tema terang lambangnya tetap memakai palet pucat tema gelap. */
+      const perbaruiTema = () => {
+        requestAnimationFrame(() => {
+          for (let i = 0; i < warnaAsal.length; i++) {
+            const n = namaLapisan[i];
+            warnaAsal[i].set(bacaWarna(kotak, TOKEN[n], CADANGAN[n]));
+          }
+          majuTerakhir = -1;
+          kaburDasar = bacaKabur();
+          aturWarna(majuKini);
+          window.dispatchEvent(new Event("scroll"));
+        });
+      };
+      const pengamatTema = new MutationObserver(perbaruiTema);
+      pengamatTema.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class"] });
+      const mediaGelap = window.matchMedia("(prefers-color-scheme: dark)");
+      mediaGelap.addEventListener("change", perbaruiTema);
+
       bersihkan = () => {
+        pengamatTema.disconnect();
+        mediaGelap.removeEventListener("change", perbaruiTema);
         cancelAnimationFrame(raf);
         window.removeEventListener("pointermove", onPointer);
         document.removeEventListener("visibilitychange", onVisibilitas);

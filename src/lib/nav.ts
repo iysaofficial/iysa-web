@@ -22,48 +22,48 @@ export type NavItem = {
 export const primaryNav: NavItem[] = [
   {
     key: "competitions",
-    path: "/event",
+    path: "/events",
     children: [
-      { key: "allEvents", path: "/event" },
-      { key: "calendar", path: "/kalender" },
-      { key: "affiliateEvents", path: "/event/afiliasi" },
-      { key: "eventSites", path: "/event/situs" },
+      { key: "allEvents", path: "/events" },
+      { key: "calendar", path: "/calendar" },
+      { key: "affiliateEvents", path: "/events/affiliates" },
+      { key: "eventSites", path: "/events/sites" },
     ],
   },
-  { key: "curation", path: "/kurasi" },
+  { key: "curation", path: "/curation" },
   {
     key: "news",
     path: "/newsletter",
     children: [
       { key: "newsletter", path: "/newsletter" },
-      { key: "photos", path: "/galeri/foto" },
-      { key: "videos", path: "/galeri/video" },
+      { key: "photos", path: "/gallery/photos" },
+      { key: "videos", path: "/gallery/videos" },
     ],
   },
   {
     key: "about",
-    path: "/profil",
+    path: "/about",
     children: [
-      { key: "profile", path: "/profil" },
-      { key: "team", path: "/tim" },
-      { key: "expertTeam", path: "/tim/ahli" },
-      { key: "partners", path: "/mitra" },
+      { key: "profile", path: "/about" },
+      { key: "team", path: "/team" },
+      { key: "expertTeam", path: "/team/experts" },
+      { key: "partners", path: "/partners" },
       { key: "faq", path: "/faq" },
-      { key: "contact", path: "/kontak" },
+      { key: "contact", path: "/contact" },
     ],
   },
 ];
 
 /** Daftar datar untuk kolom "Jelajahi" di kaki halaman. */
 export const footerNav: NavItem[] = [
-  { key: "profile", path: "/profil" },
-  { key: "events", path: "/event" },
-  { key: "team", path: "/tim" },
-  { key: "calendarShort", path: "/kalender" },
+  { key: "profile", path: "/about" },
+  { key: "events", path: "/events" },
+  { key: "team", path: "/team" },
+  { key: "calendarShort", path: "/calendar" },
   { key: "newsletter", path: "/newsletter" },
-  { key: "gallery", path: "/galeri/foto" },
+  { key: "gallery", path: "/gallery/photos" },
   { key: "faq", path: "/faq" },
-  { key: "contact", path: "/kontak" },
+  { key: "contact", path: "/contact" },
 ];
 
 /**
@@ -83,18 +83,18 @@ export const footerNav: NavItem[] = [
  * tiap halaman punya sedikitnya satu tautan masuk.
  */
 export const secondaryNav: NavItem[] = [
-  { key: "curation", path: "/kurasi" },
-  { key: "calendar", path: "/kalender" },
-  { key: "partners", path: "/mitra" },
-  { key: "affiliateEvents", path: "/event/afiliasi" },
-  { key: "eventSites", path: "/event/situs" },
-  { key: "photos", path: "/galeri/foto" },
-  { key: "expertTeam", path: "/tim/ahli" },
+  { key: "curation", path: "/curation" },
+  { key: "calendar", path: "/calendar" },
+  { key: "partners", path: "/partners" },
+  { key: "affiliateEvents", path: "/events/affiliates" },
+  { key: "eventSites", path: "/events/sites" },
+  { key: "photos", path: "/gallery/photos" },
+  { key: "expertTeam", path: "/team/experts" },
 ];
 
 export const secondaryPaths = [
   ...secondaryNav.map((n) => n.path),
-  "/tim/staf-ahli",
+  "/team/expert-staff",
 ];
 
 export const allStaticPaths = [

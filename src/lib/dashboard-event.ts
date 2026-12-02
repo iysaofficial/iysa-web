@@ -33,6 +33,8 @@
  * yang sama persis, dan tidak ada dua tempat yang menyimpan aturannya sendiri.
  */
 
+import { bannerAtauFoto, fotoDokumentasi } from "@/lib/foto-dokumentasi";
+
 const PANGKAL = "https://api-dashboard.iysa.or.id/api/public/v1";
 
 /**
@@ -40,7 +42,7 @@ const PANGKAL = "https://api-dashboard.iysa.or.id/api/public/v1";
  * berubah di sini — `pendaftaran_dibuka` — adalah saklar yang dibalik panitia,
  * bukan sesuatu yang berubah tiap menit.
  */
-const SEGAR = 3600;
+const SEGAR = 300; // 5 menit: perubahan di dasbor (foto, banner, jadwal) cepat tiba
 
 /**
  * Lebar yang diterima proxy gambar dashboard. Daftarnya tertutup — lebar lain
@@ -61,6 +63,10 @@ export type EdisiDashboard = {
   logo: string | null;
   /** Gambar lebar 3:2 — foto acara, bukan poster. */
   banner: string | null;
+  /** Foto dokumentasi acara (dasbor) — dipakai sebagai latar. */
+  foto: string | null;
+  /** Foto dokumentasi SERI (bukan edisi) — dari `_seri.foto_seri`. */
+  fotoSeri?: string | null;
   /**
    * Tautan pendaftaran di situs LAIN, kalau ajang ini tidak mendaftar lewat
    * dashboard. Lihat catatan `bisaDaftar` di bawah.
@@ -161,7 +167,7 @@ function hitungStatus(
 
 async function ambilJson(url: string): Promise<unknown | null> {
   try {
-    const r = await fetch(url, { next: { revalidate: SEGAR } });
+    const r = await fetch(url, { next: { revalidate: SEGAR }, signal: AbortSignal.timeout(10_000) });
     if (!r.ok) return null; // 404 = seri belum dipin; itu keadaan wajar
     return await r.json();
   } catch {
@@ -211,7 +217,8 @@ export async function ambilSeriDashboard(akronim: string): Promise<EdisiDashboar
     tahun: teks(id.tahun) ?? "",
     slug: teks(id.slug) ?? "",
     logo: teks(id.logo),
-    banner: teks(id.banner),
+    banner: bannerAtauFoto(teks(id.banner), teks(id.akronim) ?? akronim, teks(id.tahun), bannerSeragam, teks(id.foto)),
+    foto: teks(id.foto) ?? fotoDokumentasi(teks(id.akronim) ?? akronim, teks(id.tahun)),
     pendaftaranUrl: teks(id.pendaftaran_url),
     situs: teks(id.situs),
     mulai,
@@ -269,7 +276,9 @@ export async function ambilSemuaSeriDashboard(): Promise<Map<string, EdisiDashbo
       tahun: teks(r.tahun) ?? "",
       slug: teks(r.slug) ?? "",
       logo: teks(r.logo),
-      banner: teks(r.banner),
+      banner: bannerAtauFoto(teks(r.banner), akronim, teks(r.tahun), bannerSeragam, teks(r.foto)),
+      foto: teks(r.foto) ?? fotoDokumentasi(akronim, teks(r.tahun)),
+      fotoSeri: teks(r.foto_seri) ?? fotoDokumentasi(akronim),
       pendaftaranUrl: pUrl,
       situs: teks(r.situs),
       mulai,
@@ -306,6 +315,7 @@ export type EdisiRingkas = {
   status: string | null;
   logo: string | null;
   banner: string | null;
+  foto: string | null;
   mulai: string | null;
   selesai: string | null;
   moda: "online" | "offline" | "hybrid" | null;
@@ -338,7 +348,8 @@ export async function ambilEdisiDashboard(akronim: string): Promise<EdisiRingkas
       dipin: r.dipin === true,
       status: teks(r.status),
       logo: teks(r.logo),
-      banner: teks(r.banner),
+      banner: bannerAtauFoto(teks(r.banner), akronim, tahun, bannerSeragam, teks(r.foto)),
+      foto: teks(r.foto) ?? fotoDokumentasi(akronim, tahun),
       mulai: teks(r.mulai),
       selesai: teks(r.selesai),
       moda: moda === "online" || moda === "offline" || moda === "hybrid" ? moda : null,

@@ -14,6 +14,11 @@ export const config = {
    *
    * Pola `.*\..*` sudah menangkap /sitemap.xml, /robots.txt, dan /favicon.ico
    * karena bertitik; /og tidak bertitik, jadi harus disebut sendiri.
+   *
+   * `auth/` juga dilewati (2026-12-02): /auth/google/callback adalah alamat
+   * kembali login Google yang ditetapkan backend dasbor, tanpa prefiks
+   * bahasa. Dialihkan ke /id/auth/... berarti token ikut berpindah satu
+   * pengalihan lagi — halamannya hidup di src/app/auth/.
    */
-  matcher: ["/((?!api|og|_next|_vercel|.*\\..*).*)"],
+  matcher: ["/((?!api|og|auth/|_next|_vercel|.*\\..*).*)"],
 };

@@ -12,7 +12,7 @@ function buildHref(active: Active, patch: Partial<Active>) {
   if (next.mode) q.set("mode", next.mode);
   if (next.q) q.set("q", next.q);
   const s = q.toString();
-  return `/event${s ? `?${s}` : ""}`;
+  return `/events${s ? `?${s}` : ""}`;
 }
 
 const chip =
@@ -130,7 +130,7 @@ export async function EventFilters({
       />
 
       {/* GET biasa — tidak butuh JavaScript sama sekali. */}
-      <form action="/event" method="get" className="flex flex-1 flex-wrap items-center gap-2">
+      <form action="/events" method="get" className="flex flex-1 flex-wrap items-center gap-2">
         <label htmlFor="cari" className="sr-only">
           {t("search")}
         </label>
@@ -142,7 +142,7 @@ export async function EventFilters({
           type="search"
           defaultValue={active.q ?? ""}
           placeholder={t("searchPlaceholder")}
-          className="min-w-0 flex-1 rounded border border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 text-[14px] text-[var(--ink)] placeholder:text-[var(--ink-faint)] sm:max-w-xs"
+          className="isian-kapsul min-w-0 flex-1 border border-[var(--border)] bg-[var(--bg)] px-4 py-1.5 text-[14px] text-[var(--ink)] placeholder:text-[var(--ink-faint)] sm:max-w-xs"
         />
         <button
           type="submit"
@@ -152,7 +152,7 @@ export async function EventFilters({
         </button>
         {(active.level || active.mode || active.q) && (
           <Link
-            href="/event"
+            href="/events"
             className="text-[13px] text-[var(--ink-faint)] underline decoration-1 underline-offset-2 hover:text-[var(--teal)]"
           >
             {t("reset")}

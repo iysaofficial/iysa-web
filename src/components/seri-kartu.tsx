@@ -66,54 +66,49 @@ export async function SeriKartu({ seri, dash }: { seri: Seri; dash?: EdisiDashbo
       ? { teks: t("statusUpcoming"), warna: "text-[var(--coral)]", titik: "bg-[var(--coral)]" }
       : null;
 
+  const intl = (dash?.lingkup ?? seri.edisi[0]?.level) === "international";
+  const titik = Math.min(jumlahEdisi, 10);
+
+  /* Ubin rak seri (2026-12-01): kepala bergradien dengan akronim raksasa
+     sebagai tanda air, logo di gelembung tetes, satu titik per edisi; disentuh
+     → ubin miring 3D, tanda air bergeser, logo berputar. */
   return (
-    <Link
-      href={`/event/seri/${seri.slug}`}
-      className="group flex h-full w-full flex-col gap-2 bg-[var(--bg)] p-4 transition-colors duration-[var(--gerak-cepat)] hover:bg-[var(--bg-sunk)] sm:p-5"
-    >
-      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-        <span className="flex min-w-0 items-center gap-2.5">
-          {dash?.logo && (
-            // Ubin terang: logo event dirancang untuk latar putih dan sebagian
-            // besar akan lenyap di tema gelap tanpa alasnya sendiri.
-            <span className="grid h-7 w-7 shrink-0 place-items-center self-center rounded-sm bg-white p-0.5">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={gambarDashboard(dash.logo, 64)}
-                alt=""
-                width={28}
-                height={28}
-                loading="lazy"
-                className="h-full w-full object-contain"
-              />
-            </span>
-          )}
-          <span className="min-w-0 font-serif text-[19px] leading-none font-bold tracking-[-0.02em] break-words text-[var(--navy)] transition-colors duration-[var(--gerak-cepat)] group-hover:text-[var(--teal)]">
-            {seri.akronim}
-          </span>
-        </span>
-        <span className="tnum shrink-0 font-sans text-[11.5px] text-[var(--ink-faint)]">
-          {t("editions", { count: jumlahEdisi })}
-        </span>
-      </div>
-
-      {seri.nama && (
-        <span className="line-clamp-2 text-[13.5px] leading-snug text-[var(--ink-muted)]">
-          {seri.nama}
-        </span>
-      )}
-
-      {/* Didorong ke dasar kartu supaya baris tahun tiap kartu sejajar,
-          betapa pun berbedanya panjang namanya. */}
-      <div className="mt-auto flex items-center justify-between gap-3 pt-1.5">
-        <span className="tnum font-sans text-[12px] text-[var(--ink-faint)]">{rentang}</span>
+    <Link href={`/events/series/${seri.slug}`} className={`ubin-seri group ${intl ? "ubin-seri-intl" : ""}`}>
+      <span className="ubin-seri-kepala">
+        <span aria-hidden className="ubin-seri-air">{seri.akronim}</span>
         {tanda && (
-          <span className={`flex items-center gap-1.5 text-[11.5px] font-medium ${tanda.warna}`}>
-            <span aria-hidden className={`h-1.5 w-1.5 rounded-full ${tanda.titik}`} />
+          <span className="absolute top-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-0.5 text-[11px] font-bold text-[#0b2948]">
+            <span aria-hidden className={`titik-elektron h-1.5 w-1.5 ${status.includes("terbuka") ? "hidup text-[#2e9c97]" : "text-[#ef5138]"}`} />
             {tanda.teks}
           </span>
         )}
-      </div>
+        <span className="absolute top-3 left-4 rounded-full bg-white/12 px-2.5 py-0.5 text-[10.5px] font-bold tracking-[0.1em] text-white/85 uppercase backdrop-blur-sm">
+          {intl ? (t("levelInternational")) : t("levelNational")}
+        </span>
+      </span>
+        <span className="ubin-seri-logo">
+          {dash?.logo ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={gambarDashboard(dash.logo, 128)} alt="" width={44} height={44} loading="lazy" className="h-full w-full object-contain" />
+          ) : (
+            <span className="text-[11px] font-black tracking-tight text-[#0b2948]">{seri.akronim.slice(0, 4)}</span>
+          )}
+        </span>
+      <span className="flex flex-1 flex-col gap-1.5 px-4 pt-8 pb-4">
+        <span className="font-serif text-[20px] leading-none font-bold tracking-[-0.02em] text-[var(--navy)] transition-colors duration-[var(--gerak-cepat)] group-hover:text-[var(--teal)]">
+          {seri.akronim}
+        </span>
+        {seri.nama && <span className="line-clamp-2 text-[13px] leading-snug text-[var(--ink-muted)]">{seri.nama}</span>}
+        <span className="mt-auto flex items-center justify-between gap-3 pt-3">
+          <span className="flex items-center gap-1" aria-label={t("editions", { count: jumlahEdisi })}>
+            {Array.from({ length: titik }).map((_, i) => (
+              <span key={i} aria-hidden className={`h-1.5 w-1.5 rounded-full ${i === titik - 1 ? "bg-[var(--logo-coral)]" : "bg-[color-mix(in_srgb,var(--teal)_55%,transparent)]"}`} />
+            ))}
+            <span className="tnum ml-1.5 text-[11.5px] text-[var(--ink-faint)]">{t("editions", { count: jumlahEdisi })}</span>
+          </span>
+          <span className="tnum text-[11.5px] font-semibold text-[var(--ink-faint)]">{rentang}</span>
+        </span>
+      </span>
     </Link>
   );
 }

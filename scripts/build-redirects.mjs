@@ -34,23 +34,23 @@ const L = "/id";
 
 const staticMap = {
   "/": L,
-  "/About": `${L}/profil`,
-  "/AllEventPage": `${L}/event`,
-  "/AllEventWebPage": `${L}/event/situs`,
-  "/AllEventAffiliation": `${L}/event/afiliasi`,
-  "/AllEventAffiliationWebPage": `${L}/mitra`,
-  "/CalenderEvent": `${L}/kalender`,
-  "/ContactPage": `${L}/kontak`,
-  "/Curasi": `${L}/kurasi`,
-  "/CurationLKTIN": `${L}/kurasi/lktin`,
-  "/CurationOSPC": `${L}/kurasi/ospc`,
-  "/ExpertTeam": `${L}/tim/ahli`,
-  "/ExpertStaff": `${L}/tim/staf-ahli`,
+  "/About": `${L}/about`,
+  "/AllEventPage": `${L}/events`,
+  "/AllEventWebPage": `${L}/events/sites`,
+  "/AllEventAffiliation": `${L}/events/affiliates`,
+  "/AllEventAffiliationWebPage": `${L}/partners`,
+  "/CalenderEvent": `${L}/calendar`,
+  "/ContactPage": `${L}/contact`,
+  "/Curasi": `${L}/curation`,
+  "/CurationLKTIN": `${L}/curation/lktin`,
+  "/CurationOSPC": `${L}/curation/ospc`,
+  "/ExpertTeam": `${L}/team/experts`,
+  "/ExpertStaff": `${L}/team/expert-staff`,
   "/FaqPage": `${L}/faq`,
-  "/GalleryPhoto": `${L}/galeri/foto`,
-  "/GalleryVideo": `${L}/galeri/video`,
+  "/GalleryPhoto": `${L}/gallery/photos`,
+  "/GalleryVideo": `${L}/gallery/videos`,
   "/NewsletterPage": `${L}/newsletter`,
-  "/OurTeam": `${L}/tim`,
+  "/OurTeam": `${L}/team`,
 };
 
 /* ── 3. Rute dinamis ───────────────────────────────────────────────── */
@@ -127,7 +127,7 @@ for (const route of legacyRoutes) {
 
   if (/^\/EventAffiliationPage\d+$/.test(route)) {
     const slug = affBySource.get(route);
-    if (slug) add(route, `${L}/mitra/${slug}`);
+    if (slug) add(route, `${L}/partners/${slug}`);
     else unmapped.push(route);
     continue;
   }
@@ -136,11 +136,11 @@ for (const route of legacyRoutes) {
     // Satu redirect per event, bukan satu pola — karena id numerik lama tidak
     // punya hubungan apa pun dengan slug baru.
     for (const e of events) {
-      if (e.origin === "iysa") add(`/Event/${e.legacyId}`, `${L}/event/${e.slug}`);
+      if (e.origin === "iysa") add(`/Event/${e.legacyId}`, `${L}/events/${e.slug}`);
     }
     // Jaring pengaman: id yang tidak dikenal mendarat di daftar event,
     // bukan di halaman 404.
-    add("/Event/:id", `${L}/event`);
+    add("/Event/:id", `${L}/events`);
     continue;
   }
 
@@ -166,7 +166,7 @@ console.log(`\nRute lama terbaca dari App.js : ${legacyRoutes.length}`);
 console.log(`Redirect dihasilkan          : ${redirects.length}`);
 console.log(`  halaman statis             : ${Object.keys(staticMap).length}`);
 console.log(`  newsletter                 : ${redirects.filter((r) => r.destination.includes("/newsletter/")).length}`);
-console.log(`  mitra afiliasi             : ${redirects.filter((r) => r.destination.includes("/mitra/")).length}`);
+console.log(`  mitra afiliasi             : ${redirects.filter((r) => r.destination.includes("/partners/")).length}`);
 console.log(`  event per id               : ${redirects.filter((r) => /^\/Event\/\d+$/.test(r.source)).length}`);
 console.log(`  varian huruf kecil         : ${extra.length}`);
 

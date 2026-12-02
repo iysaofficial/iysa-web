@@ -80,11 +80,18 @@ export function uraiNama(nama: string) {
 
 const lama = (issuesRaw as NewsletterIssue[]).map((i): Terbitan => ({ ...i, sumber: "lama" }));
 
+/* Dicoba dua kali (2026-12-02): saat build Vercel memuat puluhan halaman
+   serentak, satu panggilan bisa melewati tenggat — halaman lalu memakai data
+   lama, dan terbitan terbaru terlempar ke daftar (Batch 3 2026 di produksi). */
 async function ambilApi(): Promise<BarisApi[] | null> {
+  return (await ambilApiSekali()) ?? (await ambilApiSekali());
+}
+
+async function ambilApiSekali(): Promise<BarisApi[] | null> {
   try {
     const r = await fetch(`${PANGKAL}/_newsletter?lembaga=IYSA,YPBI`, {
       next: { revalidate: SEGAR, tags: ["newsletter"] },
-      signal: AbortSignal.timeout(8000),
+      signal: AbortSignal.timeout(10000),
     });
     if (!r.ok) return null;
     const j = (await r.json()) as { status?: string; data?: { newsletter?: BarisApi[] } };
@@ -171,3 +178,32 @@ export function labelTerbitan(i: Terbitan, locale: "id" | "en"): string {
   }
   return String(i.year);
 }
+
+/**
+ * Perkiraan lama baca. Newsletter IYSA padat foto dan poster, jadi patokannya
+ * ±1 menit per halaman — bukan hitungan kata seperti artikel.
+ */
+export const menitBaca = (halaman: number | null | undefined) => (halaman ? Math.max(3, Math.round(halaman)) : null);
+
+/**
+ * Ukuran berkas PDF (byte) lewat HEAD — ditampilkan di tombol unduh supaya
+ * pembaca di data seluler tahu bahwa satu terbitan bisa 30–80 MB. Gagal atau
+ * lambat → null; halaman tetap jadi tanpa angka ini.
+ */
+export async function ukuranPdf(url: string | null): Promise<number | null> {
+  if (!url || !url.includes("api-dashboard.iysa.or.id")) return null;
+  try {
+    const r = await fetch(url, { method: "HEAD", signal: AbortSignal.timeout(2500), next: { revalidate: 86400 } });
+    const n = Number(r.headers.get("content-length"));
+    return r.ok && n > 0 ? n : null;
+  } catch {
+    return null;
+  }
+}
+
+export const teksUkuran = (byte: number | null) =>
+  byte ? `${byte >= 1e6 ? Math.round(byte / 1e6) : Math.max(1, Math.round(byte / 1e3))} ${byte >= 1e6 ? "MB" : "KB"}` : null;
+
+/** Sampul dasbor diperkecil lewat proksi /media (lebar dari daftar tertutup). */
+export const sampulKecil = (url: string | null, w: 320 | 640 | 960) =>
+  url && url.includes("api-dashboard.iysa.or.id") ? `${url}${url.includes("?") ? "&" : "?"}w=${w}` : url;

@@ -1,0 +1,3 @@
+Model 3D pratinjau merchandise (dipakai komponen PratinjauMerch3D):
+- kaos.glb (+ kaos-0.jpg, kaos-1.jpg): model kaos dari threejs-t-shirt, lisensi MIT.
+- botol.glb (+ botol-0/1/2.png, botol-gelap.png): "Thermos I Water Bottle I Unwrapped" oleh UmangRank (Sketchfab), lisensi CC BY 4.0.

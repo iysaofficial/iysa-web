@@ -43,7 +43,19 @@ import { partners } from "@/lib/data";
  * institusi datang dalam rasio yang sangat berbeda — lencana bundar, spanduk
  * memanjang — dan tanpa kotak seragam barisnya jadi tinggi-rendah acak.
  */
-export function PartnerWall({ scope, batas }: { scope?: "national" | "international"; batas?: number }) {
+/* Kata cari dinding warisan: hanya cakupan. Nama berkas logo sengaja tidak
+   diindeks — lihat "Kenapa tanpa nama" di atas. */
+const KATA_CAKUPAN = {
+  national: ["nasional", "national", "indonesia"],
+  international: ["internasional", "international", "luar negeri", "abroad"],
+};
+
+export function PartnerWall({ scope, batas, saring = false }: {
+  scope?: "national" | "international";
+  batas?: number;
+  /** Pasang atribut penyaring (halaman /partners): `jenis=institusi`, `cakupan`. */
+  saring?: boolean;
+}) {
   const items = partners()
     .filter((p) => (scope ? p.scope === scope : true))
     .map((p) => ({ ...p, src: logoUrl(p.logo) }))
@@ -52,10 +64,21 @@ export function PartnerWall({ scope, batas }: { scope?: "national" | "internatio
 
   return (
     <ul
-      className="rise-stagger grid grid-cols-3 border-t border-l border-[var(--line)] sm:grid-cols-4 lg:grid-cols-6"
+      className="muncul-anak grid grid-cols-3 gap-2.5 sm:grid-cols-4 lg:grid-cols-6"
     >
       {items.map((p, i) => (
-        <li key={`${p.logo}-${i}`} className="border-r border-b border-[var(--line)] bg-[var(--bg)]">
+        <li
+          key={`${p.logo}-${i}`}
+          className="orbit-hidup overflow-hidden border border-[var(--line)] bg-[var(--bg)]"
+          {...(saring
+            ? {
+                "data-item": "",
+                "data-cari": [...KATA_CAKUPAN[p.scope], "institusi", "institution", "mitra", "partner"].join(" "),
+                "data-f-type": "institusi",
+                "data-f-scope": p.scope === "national" ? "nasional" : "internasional",
+              }
+            : {})}
+        >
           {/*
             Tinggi tetap, BUKAN `aspect-[3/2]`.
 

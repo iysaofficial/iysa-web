@@ -4,7 +4,7 @@ import { useRouter } from "@/i18n/navigation";
 
 /**
  * Kontrol bulan kalender dalam satu baris: ‹ [bulan] [tahun] › Bulan ini.
- * Mengganti bulan/tahun langsung membuka ?bulan=YYYY-MM, tanpa tombol kirim.
+ * Mengganti bulan/tahun langsung membuka ?month=YYYY-MM, tanpa tombol kirim.
  */
 export function PilihBulan({
   tahun, bulan, namaBulan, tahunPilihan, label,
@@ -18,7 +18,7 @@ export function PilihBulan({
   const router = useRouter();
   const buka = (t: number, b: number) => {
     const d = new Date(Date.UTC(t, b - 1, 1));
-    router.push(`/kalender?bulan=${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}`, { scroll: false });
+    router.push(`/calendar?month=${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}`, { scroll: false });
   };
 
   const tombol =
@@ -36,7 +36,7 @@ export function PilihBulan({
         {tahunPilihan.map((t) => <option key={t} value={t}>{t}</option>)}
       </select>
       <button type="button" aria-label={label.sesudah} onClick={() => buka(tahun, bulan + 1)} className={tombol}>›</button>
-      <button type="button" onClick={() => router.push("/kalender", { scroll: false })}
+      <button type="button" onClick={() => router.push("/calendar", { scroll: false })}
         className="h-9 rounded-full px-3 text-[13.5px] font-medium text-[var(--teal)] hover:bg-[var(--bg-sunk)]">
         {label.kini}
       </button>

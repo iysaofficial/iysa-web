@@ -6,62 +6,62 @@
   },
   {
     "source": "/About",
-    "destination": "/id/profil",
+    "destination": "/id/about",
     "permanent": true
   },
   {
     "source": "/AllEventPage",
-    "destination": "/id/event",
+    "destination": "/id/events",
     "permanent": true
   },
   {
     "source": "/AllEventWebPage",
-    "destination": "/id/event/situs",
+    "destination": "/id/events/sites",
     "permanent": true
   },
   {
     "source": "/AllEventAffiliation",
-    "destination": "/id/event/afiliasi",
+    "destination": "/id/events/affiliates",
     "permanent": true
   },
   {
     "source": "/AllEventAffiliationWebPage",
-    "destination": "/id/mitra",
+    "destination": "/id/partners",
     "permanent": true
   },
   {
     "source": "/CalenderEvent",
-    "destination": "/id/kalender",
+    "destination": "/id/calendar",
     "permanent": true
   },
   {
     "source": "/ContactPage",
-    "destination": "/id/kontak",
+    "destination": "/id/contact",
     "permanent": true
   },
   {
     "source": "/Curasi",
-    "destination": "/id/kurasi",
+    "destination": "/id/curation",
     "permanent": true
   },
   {
     "source": "/CurationLKTIN",
-    "destination": "/id/kurasi",
+    "destination": "/id/curation",
     "permanent": true
   },
   {
     "source": "/CurationOSPC",
-    "destination": "/id/kurasi",
+    "destination": "/id/curation",
     "permanent": true
   },
   {
     "source": "/ExpertTeam",
-    "destination": "/id/tim/ahli",
+    "destination": "/id/team/experts",
     "permanent": true
   },
   {
     "source": "/ExpertStaff",
-    "destination": "/id/tim/staf-ahli",
+    "destination": "/id/team/expert-staff",
     "permanent": true
   },
   {
@@ -71,12 +71,12 @@
   },
   {
     "source": "/GalleryPhoto",
-    "destination": "/id/galeri/foto",
+    "destination": "/id/gallery/photos",
     "permanent": true
   },
   {
     "source": "/GalleryVideo",
-    "destination": "/id/galeri/video",
+    "destination": "/id/gallery/videos",
     "permanent": true
   },
   {
@@ -86,382 +86,382 @@
   },
   {
     "source": "/OurTeam",
-    "destination": "/id/tim",
+    "destination": "/id/team",
     "permanent": true
   },
   {
     "source": "/Event/1",
-    "destination": "/id/event/olimpiade-sains-siswa-madrasah-nasional-os2mn-2024",
+    "destination": "/id/events/olimpiade-sains-siswa-madrasah-nasional-os2mn-2024",
     "permanent": true
   },
   {
     "source": "/Event/2",
-    "destination": "/id/event/youth-national-science-fair-ynsf-2025",
+    "destination": "/id/events/youth-national-science-fair-ynsf-2025",
     "permanent": true
   },
   {
     "source": "/Event/3",
-    "destination": "/id/event/youth-international-science-fair-yisf-2025",
+    "destination": "/id/events/youth-international-science-fair-yisf-2025",
     "permanent": true
   },
   {
     "source": "/Event/4",
-    "destination": "/id/event/national-youth-invention-and-innovation-award-nyiia-2024",
+    "destination": "/id/events/national-youth-invention-and-innovation-award-nyiia-2024",
     "permanent": true
   },
   {
     "source": "/Event/5",
-    "destination": "/id/event/international-science-project-competition-ispc-2024",
+    "destination": "/id/events/international-science-project-competition-ispc-2024",
     "permanent": true
   },
   {
     "source": "/Event/6",
-    "destination": "/id/event/world-invention-competition-and-exhibition-wice-2024",
+    "destination": "/id/events/world-invention-competition-and-exhibition-wice-2024",
     "permanent": true
   },
   {
     "source": "/Event/7",
-    "destination": "/id/event/indonesia-international-applied-science-project-olympiad-i2aspo-2025",
+    "destination": "/id/events/indonesia-international-applied-science-project-olympiad-i2aspo-2025",
     "permanent": true
   },
   {
     "source": "/Event/8",
-    "destination": "/id/event/national-applied-science-project-olympiad-naspo-2025",
+    "destination": "/id/events/national-applied-science-project-olympiad-naspo-2025",
     "permanent": true
   },
   {
     "source": "/Event/9",
-    "destination": "/id/event/international-science-and-invention-fair-isif",
+    "destination": "/id/events/international-science-and-invention-fair-isif",
     "permanent": true
   },
   {
     "source": "/Event/10",
-    "destination": "/id/event/nasional-research-teacher-competition-nrtc-2025",
+    "destination": "/id/events/nasional-research-teacher-competition-nrtc-2025",
     "permanent": true
   },
   {
     "source": "/Event/11",
-    "destination": "/id/event/international-research-teacher-competition-irtc-2025",
+    "destination": "/id/events/international-research-teacher-competition-irtc-2025",
     "permanent": true
   },
   {
     "source": "/Event/12",
-    "destination": "/id/event/international-science-festival-isf-2025",
+    "destination": "/id/events/international-science-festival-isf-2025",
     "permanent": true
   },
   {
     "source": "/Event/13",
-    "destination": "/id/event/global-competition-for-life-sciences-glocolis-2024",
+    "destination": "/id/events/global-competition-for-life-sciences-glocolis-2024",
     "permanent": true
   },
   {
     "source": "/Event/14",
-    "destination": "/id/event/international-science-project-competition-ispc-2025",
+    "destination": "/id/events/international-science-project-competition-ispc-2025",
     "permanent": true
   },
   {
     "source": "/Event/15",
-    "destination": "/id/event/nyiia-ke-2-national-youth-invention-and-innovation-award-2025",
+    "destination": "/id/events/nyiia-ke-2-national-youth-invention-and-innovation-award-2025",
     "permanent": true
   },
   {
     "source": "/Event/16",
-    "destination": "/id/event/5th-wyiia-world-youth-invention-and-innovation-award",
+    "destination": "/id/events/5th-wyiia-world-youth-invention-and-innovation-award",
     "permanent": true
   },
   {
     "source": "/Event/17",
-    "destination": "/id/event/national-invention-competition-for-young-moslem-scientists-iicyms-2024",
+    "destination": "/id/events/national-invention-competition-for-young-moslem-scientists-iicyms-2024",
     "permanent": true
   },
   {
     "source": "/Event/18",
-    "destination": "/id/event/indonesia-international-iot-olympiad-i3o-2024",
+    "destination": "/id/events/indonesia-international-iot-olympiad-i3o-2024",
     "permanent": true
   },
   {
     "source": "/Event/19",
-    "destination": "/id/event/international-youth-business-competition-iybc-2024",
+    "destination": "/id/events/international-youth-business-competition-iybc-2024",
     "permanent": true
   },
   {
     "source": "/Event/20",
-    "destination": "/id/event/world-youth-stem-invention-innovation-wysii-2024",
+    "destination": "/id/events/world-youth-stem-invention-innovation-wysii-2024",
     "permanent": true
   },
   {
     "source": "/Event/21",
-    "destination": "/id/event/international-youth-physics-olympiad-iypo-2024",
+    "destination": "/id/events/international-youth-physics-olympiad-iypo-2024",
     "permanent": true
   },
   {
     "source": "/Event/22",
-    "destination": "/id/event/world-invention-competition-and-exhibition-2025-wice",
+    "destination": "/id/events/world-invention-competition-and-exhibition-2025-wice",
     "permanent": true
   },
   {
     "source": "/Event/23",
-    "destination": "/id/event/world-robotics-computer-science-olympiad-wrcso-2025",
+    "destination": "/id/events/world-robotics-computer-science-olympiad-wrcso-2025",
     "permanent": true
   },
   {
     "source": "/Event/24",
-    "destination": "/id/event/international-invention-competition-for-young-moslem-scientists-iicyms-2025",
+    "destination": "/id/events/international-invention-competition-for-young-moslem-scientists-iicyms-2025",
     "permanent": true
   },
   {
     "source": "/Event/25",
-    "destination": "/id/event/national-innovative-science-environmental-and-entrepreneur-fair-niseef-2026",
+    "destination": "/id/events/national-innovative-science-environmental-and-entrepreneur-fair-niseef-2026",
     "permanent": true
   },
   {
     "source": "/Event/26",
-    "destination": "/id/event/asean-innovative-science-environmental-and-entrepreneur-fair-aiseef-2026",
+    "destination": "/id/events/asean-innovative-science-environmental-and-entrepreneur-fair-aiseef-2026",
     "permanent": true
   },
   {
     "source": "/Event/27",
-    "destination": "/id/event/international-young-moslem-inventor-award-iymia-2026",
+    "destination": "/id/events/international-young-moslem-inventor-award-iymia-2026",
     "permanent": true
   },
   {
     "source": "/Event/28",
-    "destination": "/id/event/global-youth-invention-and-innovation-fair-gyiif-2026",
+    "destination": "/id/events/global-youth-invention-and-innovation-fair-gyiif-2026",
     "permanent": true
   },
   {
     "source": "/Event/29",
-    "destination": "/id/event/youth-national-science-fair-ynsf-2026",
+    "destination": "/id/events/youth-national-science-fair-ynsf-2026",
     "permanent": true
   },
   {
     "source": "/Event/30",
-    "destination": "/id/event/youth-international-science-fair-yisf-2026",
+    "destination": "/id/events/youth-international-science-fair-yisf-2026",
     "permanent": true
   },
   {
     "source": "/Event/31",
-    "destination": "/id/event/online-science-project-competition-ospc-2026",
+    "destination": "/id/events/online-science-project-competition-ospc-2026",
     "permanent": true
   },
   {
     "source": "/Event/32",
-    "destination": "/id/event/lomba-karya-tulis-ilmiah-nasional-lktin-2026",
+    "destination": "/id/events/lomba-karya-tulis-ilmiah-nasional-lktin-2026",
     "permanent": true
   },
   {
     "source": "/Event/33",
-    "destination": "/id/event/invention-and-innovation-fair-iif-2026",
+    "destination": "/id/events/invention-and-innovation-fair-iif-2026",
     "permanent": true
   },
   {
     "source": "/Event/34",
-    "destination": "/id/event/jakarta-international-science-fair-jisf-2026",
+    "destination": "/id/events/jakarta-international-science-fair-jisf-2026",
     "permanent": true
   },
   {
     "source": "/Event/35",
-    "destination": "/id/event/jakarta-national-science-fair-jnsf-2026",
+    "destination": "/id/events/jakarta-national-science-fair-jnsf-2026",
     "permanent": true
   },
   {
     "source": "/Event/36",
-    "destination": "/id/event/imsef-international-mathematics-and-science-education-fair-2026",
+    "destination": "/id/events/imsef-international-mathematics-and-science-education-fair-2026",
     "permanent": true
   },
   {
     "source": "/Event/37",
-    "destination": "/id/event/os2mn-olimpiade-sains-siswa-madrasah-nasional-2026",
+    "destination": "/id/events/os2mn-olimpiade-sains-siswa-madrasah-nasional-2026",
     "permanent": true
   },
   {
     "source": "/Event/38",
-    "destination": "/id/event/bisf-bali-international-science-fair-2026",
+    "destination": "/id/events/bisf-bali-international-science-fair-2026",
     "permanent": true
   },
   {
     "source": "/Event/39",
-    "destination": "/id/event/i3oindonesia-international-iot-olympiad-2026",
+    "destination": "/id/events/i3oindonesia-international-iot-olympiad-2026",
     "permanent": true
   },
   {
     "source": "/Event/40",
-    "destination": "/id/event/iybcinternational-youth-business-competition-2026",
+    "destination": "/id/events/iybcinternational-youth-business-competition-2026",
     "permanent": true
   },
   {
     "source": "/Event/41",
-    "destination": "/id/event/iwc-i3cworld-cup-innovation-international-invention-and-innovation-competition-2026",
+    "destination": "/id/events/iwc-i3cworld-cup-innovation-international-invention-and-innovation-competition-2026",
     "permanent": true
   },
   {
     "source": "/Event/42",
-    "destination": "/id/event/wico-world-innovation-and-creativity-olympiad-2026",
+    "destination": "/id/events/wico-world-innovation-and-creativity-olympiad-2026",
     "permanent": true
   },
   {
     "source": "/Event/43",
-    "destination": "/id/event/nicyms-national-invention-competition-for-young-moslem-scientist",
+    "destination": "/id/events/nicyms-national-invention-competition-for-young-moslem-scientist",
     "permanent": true
   },
   {
     "source": "/Event/44",
-    "destination": "/id/event/iicyms-international-invention-competition-for-young-moslem-scientists",
+    "destination": "/id/events/iicyms-international-invention-competition-for-young-moslem-scientists",
     "permanent": true
   },
   {
     "source": "/Event/45",
-    "destination": "/id/event/wrcso-world-robotic-and-computer-science-olympiad",
+    "destination": "/id/events/wrcso-world-robotic-and-computer-science-olympiad",
     "permanent": true
   },
   {
     "source": "/Event/46",
-    "destination": "/id/event/tisiif-thailand-international-science-invention-and-innovation-fair",
+    "destination": "/id/events/tisiif-thailand-international-science-invention-and-innovation-fair",
     "permanent": true
   },
   {
     "source": "/Event/47",
-    "destination": "/id/event/wseec-world-science-environment-engineering-competition",
+    "destination": "/id/events/wseec-world-science-environment-engineering-competition",
     "permanent": true
   },
   {
     "source": "/Event/48",
-    "destination": "/id/event/iiiex-indonesia-international-invention-expo",
+    "destination": "/id/events/iiiex-indonesia-international-invention-expo",
     "permanent": true
   },
   {
     "source": "/Event/49",
-    "destination": "/id/event/wice-world-invention-competition-and-exhibition",
+    "destination": "/id/events/wice-world-invention-competition-and-exhibition",
     "permanent": true
   },
   {
     "source": "/Event/50",
-    "destination": "/id/event/isif-international-science-and-invention-fair",
+    "destination": "/id/events/isif-international-science-and-invention-fair",
     "permanent": true
   },
   {
     "source": "/Event/51",
-    "destination": "/id/event/nsif-national-science-and-invention-fair",
+    "destination": "/id/events/nsif-national-science-and-invention-fair",
     "permanent": true
   },
   {
     "source": "/Event/52",
-    "destination": "/id/event/irtc-international-research-teacher-competition",
+    "destination": "/id/events/irtc-international-research-teacher-competition",
     "permanent": true
   },
   {
     "source": "/Event/53",
-    "destination": "/id/event/nrtc-national-research-teacher-competition",
+    "destination": "/id/events/nrtc-national-research-teacher-competition",
     "permanent": true
   },
   {
     "source": "/Event/54",
-    "destination": "/id/event/nasisc-national-agriculture-strategic-studies-and-innovation-science-competition",
+    "destination": "/id/events/nasisc-national-agriculture-strategic-studies-and-innovation-science-competition",
     "permanent": true
   },
   {
     "source": "/Event/55",
-    "destination": "/id/event/wasisc-world-agriculture-strategic-studies-and-innovation-science-competition",
+    "destination": "/id/events/wasisc-world-agriculture-strategic-studies-and-innovation-science-competition",
     "permanent": true
   },
   {
     "source": "/Event/56",
-    "destination": "/id/event/wsdg-world-sustainable-development-goals-challenge-2026",
+    "destination": "/id/events/wsdg-world-sustainable-development-goals-challenge-2026",
     "permanent": true
   },
   {
     "source": "/Event/57",
-    "destination": "/id/event/nyiia-national-youth-invention-and-innovation-award",
+    "destination": "/id/events/nyiia-national-youth-invention-and-innovation-award",
     "permanent": true
   },
   {
     "source": "/Event/58",
-    "destination": "/id/event/wyiia-world-youth-invention-and-innovation-award",
+    "destination": "/id/events/wyiia-world-youth-invention-and-innovation-award",
     "permanent": true
   },
   {
     "source": "/Event/59",
-    "destination": "/id/event/naspo-national-applied-science-project-olympiad",
+    "destination": "/id/events/naspo-national-applied-science-project-olympiad",
     "permanent": true
   },
   {
     "source": "/Event/60",
-    "destination": "/id/event/i2aspo-indonesian-international-applied-science-project-olympiad",
+    "destination": "/id/events/i2aspo-indonesian-international-applied-science-project-olympiad",
     "permanent": true
   },
   {
     "source": "/Event/61",
-    "destination": "/id/event/lomba-invensi-ptk",
+    "destination": "/id/events/lomba-invensi-ptk",
     "permanent": true
   },
   {
     "source": "/Event/:id",
-    "destination": "/id/event",
+    "destination": "/id/events",
     "permanent": true
   },
   {
     "source": "/EventAffiliationPage1",
-    "destination": "/id/mitra/beijing-youth-science-creation-competition",
+    "destination": "/id/partners/beijing-youth-science-creation-competition",
     "permanent": true
   },
   {
     "source": "/EventAffiliationPage10",
-    "destination": "/id/mitra/world-invention-creativity-olympic-wico",
+    "destination": "/id/partners/world-invention-creativity-olympic-wico",
     "permanent": true
   },
   {
     "source": "/EventAffiliationPage11",
-    "destination": "/id/mitra/innoverse-invention-and-innovation-expo",
+    "destination": "/id/partners/innoverse-invention-and-innovation-expo",
     "permanent": true
   },
   {
     "source": "/EventAffiliationPage12",
-    "destination": "/id/mitra/international-creative-papers-conference-olympics-icpc",
+    "destination": "/id/partners/international-creative-papers-conference-olympics-icpc",
     "permanent": true
   },
   {
     "source": "/EventAffiliationPage13",
-    "destination": "/id/mitra/malaysia-international-young-inventors-olympiad-miyio-2025",
+    "destination": "/id/partners/malaysia-international-young-inventors-olympiad-miyio-2025",
     "permanent": true
   },
   {
     "source": "/EventAffiliationPage2",
-    "destination": "/id/mitra/taiwan-international-science-fair",
+    "destination": "/id/partners/taiwan-international-science-fair",
     "permanent": true
   },
   {
     "source": "/EventAffiliationPage3",
-    "destination": "/id/mitra/phatthalung-international-science-fair",
+    "destination": "/id/partners/phatthalung-international-science-fair",
     "permanent": true
   },
   {
     "source": "/EventAffiliationPage4",
-    "destination": "/id/mitra/5th-international-exhibition-inventcor",
+    "destination": "/id/partners/5th-international-exhibition-inventcor",
     "permanent": true
   },
   {
     "source": "/EventAffiliationPage5",
-    "destination": "/id/mitra/malaysia-invention-innovation-expo",
+    "destination": "/id/partners/malaysia-invention-innovation-expo",
     "permanent": true
   },
   {
     "source": "/EventAffiliationPage6",
-    "destination": "/id/mitra/international-innovation-and-invention-show-e-nnovate",
+    "destination": "/id/partners/international-innovation-and-invention-show-e-nnovate",
     "permanent": true
   },
   {
     "source": "/EventAffiliationPage7",
-    "destination": "/id/mitra/worldinvent-singapore-wosg",
+    "destination": "/id/partners/worldinvent-singapore-wosg",
     "permanent": true
   },
   {
     "source": "/EventAffiliationPage8",
-    "destination": "/id/mitra/africa-science-buskers-festival",
+    "destination": "/id/partners/africa-science-buskers-festival",
     "permanent": true
   },
   {
     "source": "/EventAffiliationPage9",
-    "destination": "/id/mitra/china-adolescents-science-and-technology-innovation-contest-castic",
+    "destination": "/id/partners/china-adolescents-science-and-technology-innovation-contest-castic",
     "permanent": true
   },
   {
@@ -706,62 +706,62 @@
   },
   {
     "source": "/about",
-    "destination": "/id/profil",
+    "destination": "/id/about",
     "permanent": true
   },
   {
     "source": "/alleventpage",
-    "destination": "/id/event",
+    "destination": "/id/events",
     "permanent": true
   },
   {
     "source": "/alleventwebpage",
-    "destination": "/id/event/situs",
+    "destination": "/id/events/sites",
     "permanent": true
   },
   {
     "source": "/alleventaffiliation",
-    "destination": "/id/event/afiliasi",
+    "destination": "/id/events/affiliates",
     "permanent": true
   },
   {
     "source": "/alleventaffiliationwebpage",
-    "destination": "/id/mitra",
+    "destination": "/id/partners",
     "permanent": true
   },
   {
     "source": "/calenderevent",
-    "destination": "/id/kalender",
+    "destination": "/id/calendar",
     "permanent": true
   },
   {
     "source": "/contactpage",
-    "destination": "/id/kontak",
+    "destination": "/id/contact",
     "permanent": true
   },
   {
     "source": "/curasi",
-    "destination": "/id/kurasi",
+    "destination": "/id/curation",
     "permanent": true
   },
   {
     "source": "/curationlktin",
-    "destination": "/id/kurasi",
+    "destination": "/id/curation",
     "permanent": true
   },
   {
     "source": "/curationospc",
-    "destination": "/id/kurasi",
+    "destination": "/id/curation",
     "permanent": true
   },
   {
     "source": "/expertteam",
-    "destination": "/id/tim/ahli",
+    "destination": "/id/team/experts",
     "permanent": true
   },
   {
     "source": "/expertstaff",
-    "destination": "/id/tim/staf-ahli",
+    "destination": "/id/team/expert-staff",
     "permanent": true
   },
   {
@@ -771,12 +771,12 @@
   },
   {
     "source": "/galleryphoto",
-    "destination": "/id/galeri/foto",
+    "destination": "/id/gallery/photos",
     "permanent": true
   },
   {
     "source": "/galleryvideo",
-    "destination": "/id/galeri/video",
+    "destination": "/id/gallery/videos",
     "permanent": true
   },
   {
@@ -786,377 +786,377 @@
   },
   {
     "source": "/ourteam",
-    "destination": "/id/tim",
+    "destination": "/id/team",
     "permanent": true
   },
   {
     "source": "/event/1",
-    "destination": "/id/event/olimpiade-sains-siswa-madrasah-nasional-os2mn-2024",
+    "destination": "/id/events/olimpiade-sains-siswa-madrasah-nasional-os2mn-2024",
     "permanent": true
   },
   {
     "source": "/event/2",
-    "destination": "/id/event/youth-national-science-fair-ynsf-2025",
+    "destination": "/id/events/youth-national-science-fair-ynsf-2025",
     "permanent": true
   },
   {
     "source": "/event/3",
-    "destination": "/id/event/youth-international-science-fair-yisf-2025",
+    "destination": "/id/events/youth-international-science-fair-yisf-2025",
     "permanent": true
   },
   {
     "source": "/event/4",
-    "destination": "/id/event/national-youth-invention-and-innovation-award-nyiia-2024",
+    "destination": "/id/events/national-youth-invention-and-innovation-award-nyiia-2024",
     "permanent": true
   },
   {
     "source": "/event/5",
-    "destination": "/id/event/international-science-project-competition-ispc-2024",
+    "destination": "/id/events/international-science-project-competition-ispc-2024",
     "permanent": true
   },
   {
     "source": "/event/6",
-    "destination": "/id/event/world-invention-competition-and-exhibition-wice-2024",
+    "destination": "/id/events/world-invention-competition-and-exhibition-wice-2024",
     "permanent": true
   },
   {
     "source": "/event/7",
-    "destination": "/id/event/indonesia-international-applied-science-project-olympiad-i2aspo-2025",
+    "destination": "/id/events/indonesia-international-applied-science-project-olympiad-i2aspo-2025",
     "permanent": true
   },
   {
     "source": "/event/8",
-    "destination": "/id/event/national-applied-science-project-olympiad-naspo-2025",
+    "destination": "/id/events/national-applied-science-project-olympiad-naspo-2025",
     "permanent": true
   },
   {
     "source": "/event/9",
-    "destination": "/id/event/international-science-and-invention-fair-isif",
+    "destination": "/id/events/international-science-and-invention-fair-isif",
     "permanent": true
   },
   {
     "source": "/event/10",
-    "destination": "/id/event/nasional-research-teacher-competition-nrtc-2025",
+    "destination": "/id/events/nasional-research-teacher-competition-nrtc-2025",
     "permanent": true
   },
   {
     "source": "/event/11",
-    "destination": "/id/event/international-research-teacher-competition-irtc-2025",
+    "destination": "/id/events/international-research-teacher-competition-irtc-2025",
     "permanent": true
   },
   {
     "source": "/event/12",
-    "destination": "/id/event/international-science-festival-isf-2025",
+    "destination": "/id/events/international-science-festival-isf-2025",
     "permanent": true
   },
   {
     "source": "/event/13",
-    "destination": "/id/event/global-competition-for-life-sciences-glocolis-2024",
+    "destination": "/id/events/global-competition-for-life-sciences-glocolis-2024",
     "permanent": true
   },
   {
     "source": "/event/14",
-    "destination": "/id/event/international-science-project-competition-ispc-2025",
+    "destination": "/id/events/international-science-project-competition-ispc-2025",
     "permanent": true
   },
   {
     "source": "/event/15",
-    "destination": "/id/event/nyiia-ke-2-national-youth-invention-and-innovation-award-2025",
+    "destination": "/id/events/nyiia-ke-2-national-youth-invention-and-innovation-award-2025",
     "permanent": true
   },
   {
     "source": "/event/16",
-    "destination": "/id/event/5th-wyiia-world-youth-invention-and-innovation-award",
+    "destination": "/id/events/5th-wyiia-world-youth-invention-and-innovation-award",
     "permanent": true
   },
   {
     "source": "/event/17",
-    "destination": "/id/event/national-invention-competition-for-young-moslem-scientists-iicyms-2024",
+    "destination": "/id/events/national-invention-competition-for-young-moslem-scientists-iicyms-2024",
     "permanent": true
   },
   {
     "source": "/event/18",
-    "destination": "/id/event/indonesia-international-iot-olympiad-i3o-2024",
+    "destination": "/id/events/indonesia-international-iot-olympiad-i3o-2024",
     "permanent": true
   },
   {
     "source": "/event/19",
-    "destination": "/id/event/international-youth-business-competition-iybc-2024",
+    "destination": "/id/events/international-youth-business-competition-iybc-2024",
     "permanent": true
   },
   {
     "source": "/event/20",
-    "destination": "/id/event/world-youth-stem-invention-innovation-wysii-2024",
+    "destination": "/id/events/world-youth-stem-invention-innovation-wysii-2024",
     "permanent": true
   },
   {
     "source": "/event/21",
-    "destination": "/id/event/international-youth-physics-olympiad-iypo-2024",
+    "destination": "/id/events/international-youth-physics-olympiad-iypo-2024",
     "permanent": true
   },
   {
     "source": "/event/22",
-    "destination": "/id/event/world-invention-competition-and-exhibition-2025-wice",
+    "destination": "/id/events/world-invention-competition-and-exhibition-2025-wice",
     "permanent": true
   },
   {
     "source": "/event/23",
-    "destination": "/id/event/world-robotics-computer-science-olympiad-wrcso-2025",
+    "destination": "/id/events/world-robotics-computer-science-olympiad-wrcso-2025",
     "permanent": true
   },
   {
     "source": "/event/24",
-    "destination": "/id/event/international-invention-competition-for-young-moslem-scientists-iicyms-2025",
+    "destination": "/id/events/international-invention-competition-for-young-moslem-scientists-iicyms-2025",
     "permanent": true
   },
   {
     "source": "/event/25",
-    "destination": "/id/event/national-innovative-science-environmental-and-entrepreneur-fair-niseef-2026",
+    "destination": "/id/events/national-innovative-science-environmental-and-entrepreneur-fair-niseef-2026",
     "permanent": true
   },
   {
     "source": "/event/26",
-    "destination": "/id/event/asean-innovative-science-environmental-and-entrepreneur-fair-aiseef-2026",
+    "destination": "/id/events/asean-innovative-science-environmental-and-entrepreneur-fair-aiseef-2026",
     "permanent": true
   },
   {
     "source": "/event/27",
-    "destination": "/id/event/international-young-moslem-inventor-award-iymia-2026",
+    "destination": "/id/events/international-young-moslem-inventor-award-iymia-2026",
     "permanent": true
   },
   {
     "source": "/event/28",
-    "destination": "/id/event/global-youth-invention-and-innovation-fair-gyiif-2026",
+    "destination": "/id/events/global-youth-invention-and-innovation-fair-gyiif-2026",
     "permanent": true
   },
   {
     "source": "/event/29",
-    "destination": "/id/event/youth-national-science-fair-ynsf-2026",
+    "destination": "/id/events/youth-national-science-fair-ynsf-2026",
     "permanent": true
   },
   {
     "source": "/event/30",
-    "destination": "/id/event/youth-international-science-fair-yisf-2026",
+    "destination": "/id/events/youth-international-science-fair-yisf-2026",
     "permanent": true
   },
   {
     "source": "/event/31",
-    "destination": "/id/event/online-science-project-competition-ospc-2026",
+    "destination": "/id/events/online-science-project-competition-ospc-2026",
     "permanent": true
   },
   {
     "source": "/event/32",
-    "destination": "/id/event/lomba-karya-tulis-ilmiah-nasional-lktin-2026",
+    "destination": "/id/events/lomba-karya-tulis-ilmiah-nasional-lktin-2026",
     "permanent": true
   },
   {
     "source": "/event/33",
-    "destination": "/id/event/invention-and-innovation-fair-iif-2026",
+    "destination": "/id/events/invention-and-innovation-fair-iif-2026",
     "permanent": true
   },
   {
     "source": "/event/34",
-    "destination": "/id/event/jakarta-international-science-fair-jisf-2026",
+    "destination": "/id/events/jakarta-international-science-fair-jisf-2026",
     "permanent": true
   },
   {
     "source": "/event/35",
-    "destination": "/id/event/jakarta-national-science-fair-jnsf-2026",
+    "destination": "/id/events/jakarta-national-science-fair-jnsf-2026",
     "permanent": true
   },
   {
     "source": "/event/36",
-    "destination": "/id/event/imsef-international-mathematics-and-science-education-fair-2026",
+    "destination": "/id/events/imsef-international-mathematics-and-science-education-fair-2026",
     "permanent": true
   },
   {
     "source": "/event/37",
-    "destination": "/id/event/os2mn-olimpiade-sains-siswa-madrasah-nasional-2026",
+    "destination": "/id/events/os2mn-olimpiade-sains-siswa-madrasah-nasional-2026",
     "permanent": true
   },
   {
     "source": "/event/38",
-    "destination": "/id/event/bisf-bali-international-science-fair-2026",
+    "destination": "/id/events/bisf-bali-international-science-fair-2026",
     "permanent": true
   },
   {
     "source": "/event/39",
-    "destination": "/id/event/i3oindonesia-international-iot-olympiad-2026",
+    "destination": "/id/events/i3oindonesia-international-iot-olympiad-2026",
     "permanent": true
   },
   {
     "source": "/event/40",
-    "destination": "/id/event/iybcinternational-youth-business-competition-2026",
+    "destination": "/id/events/iybcinternational-youth-business-competition-2026",
     "permanent": true
   },
   {
     "source": "/event/41",
-    "destination": "/id/event/iwc-i3cworld-cup-innovation-international-invention-and-innovation-competition-2026",
+    "destination": "/id/events/iwc-i3cworld-cup-innovation-international-invention-and-innovation-competition-2026",
     "permanent": true
   },
   {
     "source": "/event/42",
-    "destination": "/id/event/wico-world-innovation-and-creativity-olympiad-2026",
+    "destination": "/id/events/wico-world-innovation-and-creativity-olympiad-2026",
     "permanent": true
   },
   {
     "source": "/event/43",
-    "destination": "/id/event/nicyms-national-invention-competition-for-young-moslem-scientist",
+    "destination": "/id/events/nicyms-national-invention-competition-for-young-moslem-scientist",
     "permanent": true
   },
   {
     "source": "/event/44",
-    "destination": "/id/event/iicyms-international-invention-competition-for-young-moslem-scientists",
+    "destination": "/id/events/iicyms-international-invention-competition-for-young-moslem-scientists",
     "permanent": true
   },
   {
     "source": "/event/45",
-    "destination": "/id/event/wrcso-world-robotic-and-computer-science-olympiad",
+    "destination": "/id/events/wrcso-world-robotic-and-computer-science-olympiad",
     "permanent": true
   },
   {
     "source": "/event/46",
-    "destination": "/id/event/tisiif-thailand-international-science-invention-and-innovation-fair",
+    "destination": "/id/events/tisiif-thailand-international-science-invention-and-innovation-fair",
     "permanent": true
   },
   {
     "source": "/event/47",
-    "destination": "/id/event/wseec-world-science-environment-engineering-competition",
+    "destination": "/id/events/wseec-world-science-environment-engineering-competition",
     "permanent": true
   },
   {
     "source": "/event/48",
-    "destination": "/id/event/iiiex-indonesia-international-invention-expo",
+    "destination": "/id/events/iiiex-indonesia-international-invention-expo",
     "permanent": true
   },
   {
     "source": "/event/49",
-    "destination": "/id/event/wice-world-invention-competition-and-exhibition",
+    "destination": "/id/events/wice-world-invention-competition-and-exhibition",
     "permanent": true
   },
   {
     "source": "/event/50",
-    "destination": "/id/event/isif-international-science-and-invention-fair",
+    "destination": "/id/events/isif-international-science-and-invention-fair",
     "permanent": true
   },
   {
     "source": "/event/51",
-    "destination": "/id/event/nsif-national-science-and-invention-fair",
+    "destination": "/id/events/nsif-national-science-and-invention-fair",
     "permanent": true
   },
   {
     "source": "/event/52",
-    "destination": "/id/event/irtc-international-research-teacher-competition",
+    "destination": "/id/events/irtc-international-research-teacher-competition",
     "permanent": true
   },
   {
     "source": "/event/53",
-    "destination": "/id/event/nrtc-national-research-teacher-competition",
+    "destination": "/id/events/nrtc-national-research-teacher-competition",
     "permanent": true
   },
   {
     "source": "/event/54",
-    "destination": "/id/event/nasisc-national-agriculture-strategic-studies-and-innovation-science-competition",
+    "destination": "/id/events/nasisc-national-agriculture-strategic-studies-and-innovation-science-competition",
     "permanent": true
   },
   {
     "source": "/event/55",
-    "destination": "/id/event/wasisc-world-agriculture-strategic-studies-and-innovation-science-competition",
+    "destination": "/id/events/wasisc-world-agriculture-strategic-studies-and-innovation-science-competition",
     "permanent": true
   },
   {
     "source": "/event/56",
-    "destination": "/id/event/wsdg-world-sustainable-development-goals-challenge-2026",
+    "destination": "/id/events/wsdg-world-sustainable-development-goals-challenge-2026",
     "permanent": true
   },
   {
     "source": "/event/57",
-    "destination": "/id/event/nyiia-national-youth-invention-and-innovation-award",
+    "destination": "/id/events/nyiia-national-youth-invention-and-innovation-award",
     "permanent": true
   },
   {
     "source": "/event/58",
-    "destination": "/id/event/wyiia-world-youth-invention-and-innovation-award",
+    "destination": "/id/events/wyiia-world-youth-invention-and-innovation-award",
     "permanent": true
   },
   {
     "source": "/event/59",
-    "destination": "/id/event/naspo-national-applied-science-project-olympiad",
+    "destination": "/id/events/naspo-national-applied-science-project-olympiad",
     "permanent": true
   },
   {
     "source": "/event/60",
-    "destination": "/id/event/i2aspo-indonesian-international-applied-science-project-olympiad",
+    "destination": "/id/events/i2aspo-indonesian-international-applied-science-project-olympiad",
     "permanent": true
   },
   {
     "source": "/event/61",
-    "destination": "/id/event/lomba-invensi-ptk",
+    "destination": "/id/events/lomba-invensi-ptk",
     "permanent": true
   },
   {
     "source": "/eventaffiliationpage1",
-    "destination": "/id/mitra/beijing-youth-science-creation-competition",
+    "destination": "/id/partners/beijing-youth-science-creation-competition",
     "permanent": true
   },
   {
     "source": "/eventaffiliationpage10",
-    "destination": "/id/mitra/world-invention-creativity-olympic-wico",
+    "destination": "/id/partners/world-invention-creativity-olympic-wico",
     "permanent": true
   },
   {
     "source": "/eventaffiliationpage11",
-    "destination": "/id/mitra/innoverse-invention-and-innovation-expo",
+    "destination": "/id/partners/innoverse-invention-and-innovation-expo",
     "permanent": true
   },
   {
     "source": "/eventaffiliationpage12",
-    "destination": "/id/mitra/international-creative-papers-conference-olympics-icpc",
+    "destination": "/id/partners/international-creative-papers-conference-olympics-icpc",
     "permanent": true
   },
   {
     "source": "/eventaffiliationpage13",
-    "destination": "/id/mitra/malaysia-international-young-inventors-olympiad-miyio-2025",
+    "destination": "/id/partners/malaysia-international-young-inventors-olympiad-miyio-2025",
     "permanent": true
   },
   {
     "source": "/eventaffiliationpage2",
-    "destination": "/id/mitra/taiwan-international-science-fair",
+    "destination": "/id/partners/taiwan-international-science-fair",
     "permanent": true
   },
   {
     "source": "/eventaffiliationpage3",
-    "destination": "/id/mitra/phatthalung-international-science-fair",
+    "destination": "/id/partners/phatthalung-international-science-fair",
     "permanent": true
   },
   {
     "source": "/eventaffiliationpage4",
-    "destination": "/id/mitra/5th-international-exhibition-inventcor",
+    "destination": "/id/partners/5th-international-exhibition-inventcor",
     "permanent": true
   },
   {
     "source": "/eventaffiliationpage5",
-    "destination": "/id/mitra/malaysia-invention-innovation-expo",
+    "destination": "/id/partners/malaysia-invention-innovation-expo",
     "permanent": true
   },
   {
     "source": "/eventaffiliationpage6",
-    "destination": "/id/mitra/international-innovation-and-invention-show-e-nnovate",
+    "destination": "/id/partners/international-innovation-and-invention-show-e-nnovate",
     "permanent": true
   },
   {
     "source": "/eventaffiliationpage7",
-    "destination": "/id/mitra/worldinvent-singapore-wosg",
+    "destination": "/id/partners/worldinvent-singapore-wosg",
     "permanent": true
   },
   {
     "source": "/eventaffiliationpage8",
-    "destination": "/id/mitra/africa-science-buskers-festival",
+    "destination": "/id/partners/africa-science-buskers-festival",
     "permanent": true
   },
   {
     "source": "/eventaffiliationpage9",
-    "destination": "/id/mitra/china-adolescents-science-and-technology-innovation-contest-castic",
+    "destination": "/id/partners/china-adolescents-science-and-technology-innovation-contest-castic",
     "permanent": true
   },
   {

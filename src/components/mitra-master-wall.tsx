@@ -1,4 +1,35 @@
 import { type MitraMaster } from "@/lib/mitra-dashboard";
+import { indeksCari, nilaiSaring } from "@/lib/indeks-cari";
+
+/** Unsur mitra di master dasbor, dua bahasa — label filter & kata cari. */
+export const UNSUR_MITRA: Record<string, { id: string; en: string }> = {
+  akademisi: { id: "Akademisi", en: "Academia" },
+  praktisi: { id: "Praktisi", en: "Practitioners" },
+  dudi_iduka: { id: "Dunia usaha & industri", en: "Business & industry" },
+};
+const CAKUPAN: Record<string, string[]> = {
+  nasional: ["nasional", "national", "indonesia"],
+  internasional: ["internasional", "international", "luar negeri", "abroad"],
+};
+
+/**
+ * Atribut standar daftar data (components/penyaring-daftar) untuk satu mitra
+ * master. Kunci filter: `jenis=institusi`, `cakupan`, `unsur`.
+ */
+export function atributMitraMaster(m: MitraMaster) {
+  return {
+    "data-item": "",
+    "data-cari": indeksCari(
+      m.nama, m.singkatan, m.lokasi, m.situs?.replace(/^https?:\/\//, ""),
+      UNSUR_MITRA[m.unsur] ? [UNSUR_MITRA[m.unsur].id, UNSUR_MITRA[m.unsur].en] : m.unsur,
+      CAKUPAN[m.cakupan] ?? m.cakupan,
+      "institusi", "institution", "mitra", "partner",
+    ),
+    "data-f-type": "institusi",
+    "data-f-scope": nilaiSaring(m.cakupan),
+    "data-f-sector": nilaiSaring(m.unsur),
+  };
+}
 
 /**
  * Dinding logo institusi mitra dari master data dasbor. Pola visualnya sama
@@ -8,13 +39,16 @@ import { type MitraMaster } from "@/lib/mitra-dashboard";
  *
  * Logo dilayani `/logo/master-mitra/:id?v=` dasbor (disinggahkan setahun),
  * bukan lewat next/image — alamatnya di luar pola gambar remote situs.
+ *
+ * `saring` memasang atribut penyaring (halaman /partners); beranda tidak butuh
+ * dan tidak perlu menanggung indeks cari di HTML-nya.
  */
-export function MitraMasterWall({ mitra }: { mitra: MitraMaster[] }) {
+export function MitraMasterWall({ mitra, saring = false }: { mitra: MitraMaster[]; saring?: boolean }) {
   const items = mitra.filter((m): m is MitraMaster & { logo: string } => Boolean(m.logo));
   return (
-    <ul className="rise-stagger grid grid-cols-2 border-t border-l border-[var(--line)] sm:grid-cols-3 lg:grid-cols-6">
+    <ul className="muncul-anak grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
       {items.map((m) => (
-        <li key={m.id} className="border-r border-b border-[var(--line)] bg-[var(--bg)]">
+        <li key={m.id} className="kartu" {...(saring ? atributMitraMaster(m) : {})}>
           <div className="sel-logo flex h-28 items-center justify-center p-4">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img

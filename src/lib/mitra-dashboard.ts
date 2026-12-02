@@ -2,7 +2,7 @@
  * Master institusi mitra dari dasbor (Divisi Kemitraan › Master Data ›
  * Institusi mitra), lewat `GET /api/public/v1/_mitra`.
  *
- * Seksi partner beranda dan `/mitra#institusi` membaca daftar ini sejak
+ * Seksi partner beranda dan `/partners#institutions` membaca daftar ini sejak
  * 2026-11-20 (permintaan Pras), menggantikan 59 logo statis peninggalan situs
  * lama. Bila dasbor tidak terjangkau, pemanggil kembali ke data warisan.
  *

@@ -1,9 +1,12 @@
 import { getTranslations } from "next-intl/server";
+import { OrbitHias } from "./orbit-hias";
+import { PenggeserMendatar } from "./penggeser-mendatar";
 import kurasi from "@/content/generated/kurasi-simt.json";
 import { Link } from "@/i18n/navigation";
 import { ambilRingkasanKurasi } from "@/lib/kurasi-sorotan";
 import { ambilSemuaSeriDashboard, gambarDashboard } from "@/lib/dashboard-event";
 import { slugSeri } from "@/lib/kurasi";
+import { judul } from "@/lib/judul";
 
 /**
  * Seksi kurasi Puspresnas — nilai jual utama ajang IYSA.
@@ -55,14 +58,6 @@ function Bintang({ penuh }: { penuh: boolean }) {
   );
 }
 
-/** Skala predikat resmi: 5 bintang = 85–100, turun sampai 1 bintang = < 40. */
-const SKALA = [
-  { bintang: 5, nilai: "85 – 100" },
-  { bintang: 4, nilai: "70 – 85" },
-  { bintang: 3, nilai: "55 – 70" },
-  { bintang: 2, nilai: "40 – 55" },
-  { bintang: 1, nilai: "< 40" },
-] as const;
 
 export async function KurasiPanel({ locale }: { locale: string }) {
   const t = await getTranslations("home");
@@ -86,148 +81,152 @@ export async function KurasiPanel({ locale }: { locale: string }) {
     ["curationB4Title", "curationB4Body"],
   ] as const;
 
+  const en = locale === "en";
+  const ikonManfaat = [
+    // SIMT: basis data
+    <path key="a" d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zm0 0v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6" />,
+    // jalur prestasi: topi wisuda
+    <path key="b" d="M2 9l10-5 10 5-10 5L2 9zm4 2.2V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.8M22 9v5" />,
+    // beasiswa & karier: medali
+    <path key="c" d="M8 3h8l-2 6h-4L8 3zm4 6a6 6 0 1 1 0 12 6 6 0 0 1 0-12zm0 3.5l1 2 2.2.3-1.6 1.5.4 2.2-2-1.1-2 1.1.4-2.2-1.6-1.5 2.2-.3 1-2z" />,
+    // hibah sekolah: gedung
+    <path key="d" d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-5h6v5M12 8.5v.01" />,
+  ];
+
   return (
-    // `relative z-30`: sama seperti kaki halaman, panel ini berada DI ATAS
-    // lapisan lambang 3D yang melayang (z-20). Tanpa itu lambangnya melintas
-    // tepat di atas angka SIMT dan tautan pemeriksaannya — dua hal yang paling
-    // tidak boleh terhalang di halaman ini. Sekarang ia lewat di belakang
-    // panel, lalu muncul lagi di bawahnya.
-    <section className="panel-kurasi relative z-30 border-y border-[var(--line)] bg-[var(--navy)] text-[var(--on-navy)]">
-      <div className="shell py-14 md:py-20">
-        <div className="grid gap-10 md:grid-cols-12 md:gap-14">
-          {/* Klaim dan buktinya */}
-          <div className="md:col-span-7">
-            <p className="font-sans text-[11px] font-bold tracking-[0.14em] text-[var(--on-navy)]/70 uppercase">
+    // `relative z-30`: panel berada DI ATAS lapisan lambang 3D yang melayang
+    // (z-20), supaya lambangnya tidak melintas di atas angka & tautan SIMT.
+    //
+    // Tata letak 2026-12-01 (permintaan: "lebih eye-catching, ringkas,
+    // informatif"): klaim + 3 angka + tombol bukti di kiri; empat manfaat
+    // berikon di kanan; sorotan sebagai kartu bercincin skor yang bisa
+    // digeser; skala predikat dipadatkan jadi satu pita.
+    <section className="relative z-30 py-4 md:py-8">
+     <div className="wadah-panel">
+      <div className="panel-kurasi panel-orbit border border-[var(--line)] bg-[var(--navy)] text-[var(--on-navy)]">
+      <OrbitHias ukuran={620} durasi={110} className="-top-72 -left-64 opacity-30" />
+      <div className="shell py-12 md:py-16">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* ── Klaim + bukti ── */}
+          <div className="lg:col-span-7">
+            <p className="inline-flex items-center gap-2 rounded-full border border-[var(--on-navy)]/20 bg-[var(--on-navy)]/[0.06] px-3 py-1 font-sans text-[11px] font-bold tracking-[0.14em] uppercase">
+              <span aria-hidden className="titik-elektron hidup text-[var(--logo-teal)]" />
               {t("curationEyebrow")}
             </p>
-            <h2 className="mt-2 font-serif text-title">{t("curationTitle")}</h2>
-            <p className="mt-4 max-w-[56ch] leading-relaxed text-[var(--on-navy)]/85">
-              {t("curationLead")}
+            <h2 className="mt-4 font-serif text-display leading-[1.05]">{judul(t("curationTitle"))}</h2>
+            <p className="mt-4 max-w-[52ch] text-[16px] leading-relaxed text-[var(--on-navy)]/80">
+              {en
+                ? "Official recognition by Indonesia's Ministry of Education through Puspresnas. Every IYSA competition branch is submitted for curation, and the results are published in SIMT, the national talent database."
+                : "Pengakuan resmi Kemendikdasmen lewat Puspresnas. Tiap cabang ajang IYSA diajukan untuk dikurasi, dan hasilnya terbit di SIMT — pangkalan data talenta nasional."}
             </p>
 
-            {/* Angka dari SIMT — bukti yang bisa dibuka sendiri, jadi ia
-                berdiri tepat di sebelah tautan pemeriksaannya. */}
-            <dl className="mt-9 grid grid-cols-3 gap-x-6 gap-y-4">
-              {angka.map((a) => (
-                <div key={a.label} className="border-t border-[var(--on-navy)]/25 pt-3">
-                  <dd className="tnum font-serif text-[30px] leading-none font-bold tracking-[-0.02em] md:text-[38px]">
-                    {a.nilai}
-                  </dd>
-                  <dt className="mt-1.5 text-[13px] leading-snug text-[var(--on-navy)]/70">
-                    {a.label}
-                  </dt>
+            <dl className="mt-8 grid grid-cols-3 gap-3">
+              {angka.map((a, i) => (
+                <div key={a.label} className="orbit relative overflow-hidden border border-[var(--on-navy)]/15 bg-[var(--on-navy)]/[0.06] px-4 py-4">
+                  <span aria-hidden className={`absolute top-0 left-4 h-1 w-8 rounded-b-full ${["bg-[var(--logo-teal)]", "bg-[var(--logo-coral)]", "bg-[var(--logo-navy)]"][i]}`} />
+                  <dd className="tnum font-serif text-[30px] leading-none font-bold tracking-[-0.02em] md:text-[40px]">{a.nilai}</dd>
+                  <dt className="mt-2 text-[12.5px] leading-snug text-[var(--on-navy)]/70">{a.label}</dt>
                 </div>
               ))}
             </dl>
 
-            <a
-              href="https://simt.kemendikdasmen.go.id/kurasi/advanced-search"
-              target="_blank"
-              rel="noreferrer"
-              className="mt-7 inline-flex items-center gap-1.5 border-b border-[var(--on-navy)]/40 pb-0.5 text-[14.5px] font-medium transition-colors duration-[var(--gerak-cepat)] hover:border-[var(--on-navy)]"
-            >
-              {t("curationVerify")}
-              <span aria-hidden className="text-[12px]">
-                ↗
-              </span>
-            </a>
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <a href="https://simt.kemendikdasmen.go.id/kurasi/advanced-search?organizer=Indonesian%20Young%20Scientist%20Association" target="_blank" rel="noreferrer" className="tombol tombol-kecil">
+                {t("curationVerify")}
+                <span aria-hidden className="elektron"><span className="ke-luar">↗</span></span>
+              </a>
+              <Link href="/curation" className="tombol tombol-kecil tombol-garis">
+                {t("curationHighlightAll")}
+                <span aria-hidden className="elektron"><span>→</span></span>
+              </Link>
+            </div>
           </div>
 
-          {/* Skala predikat */}
-          <div className="md:col-span-5">
-            <div className="border border-[var(--on-navy)]/25 p-6">
-              <h3 className="font-sans text-[11px] font-bold tracking-[0.14em] text-[var(--on-navy)]/70 uppercase">
-                {t("curationScaleTitle")}
-              </h3>
-              <ul className="mt-4 flex flex-col">
-                {SKALA.map((s) => (
-                  <li
-                    key={s.bintang}
-                    className="flex items-center gap-3 border-t border-[var(--on-navy)]/15 py-2.5 first:border-t-0 first:pt-0"
-                  >
-                    <span className="flex gap-0.5" aria-hidden>
-                      {[1, 2, 3, 4, 5].map((i) => (
-                        <Bintang key={i} penuh={i <= s.bintang} />
-                      ))}
-                    </span>
-                    <span className="flex-1 text-[14px]">
-                      {t(`curationScale${s.bintang}`)}
-                    </span>
-                    <span className="tnum font-sans text-[12.5px] font-bold text-[var(--on-navy)]/70">
-                      {s.nilai}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-4 text-[12.5px] leading-relaxed text-[var(--on-navy)]/65">
-                {t("curationScaleNote")}
-              </p>
-            </div>
+          {/* ── Manfaat ── */}
+          <div className="lg:col-span-5">
+            <p className="font-sans text-[11px] font-bold tracking-[0.14em] text-[var(--on-navy)]/65 uppercase">
+              {en ? "What it means for participants" : "Artinya bagi peserta"}
+            </p>
+            <ul className="mt-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-1">
+              {manfaat.map(([judul, isi], i) => (
+                <li key={judul} className="flex items-start gap-3.5 rounded-[var(--r-3)] border border-[var(--on-navy)]/12 bg-[var(--on-navy)]/[0.05] p-3.5">
+                  <span aria-hidden className={`grid h-10 w-10 shrink-0 place-items-center rounded-full text-white ${["bg-[#2e9c97]", "bg-[#2f5490]", "bg-[#ef5138]", "bg-[#1f5fae]"][i]}`}>
+                    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+                      {ikonManfaat[i]}
+                    </svg>
+                  </span>
+                  <span>
+                    <span className="block text-[14.5px] font-bold">{t(judul)}</span>
+                    <span className="mt-0.5 block text-[13px] leading-snug text-[var(--on-navy)]/72">{t(isi)}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
-        {/* Sorotan hasil kurasi per event (Proses Kurasi dasbor): edisi
-            berbintang terbaru tiap seri. */}
+        {/* ── Sorotan: kartu bercincin skor, bisa digeser ── */}
         {sorotan.length > 0 && (
-          <div className="mt-14">
+          <div className="mt-12">
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
-                <h3 className="font-sans text-[11px] font-bold tracking-[0.14em] text-[var(--on-navy)]/70 uppercase">
-                  {t("curationHighlightTitle")}
-                </h3>
-                <p className="mt-1.5 text-[14px] text-[var(--on-navy)]/75">{t("curationHighlightLead")}</p>
+                <h3 className="font-serif text-[22px]">{t("curationHighlightTitle")}</h3>
+                <p className="mt-1 text-[14px] text-[var(--on-navy)]/70">{t("curationHighlightLead")}</p>
               </div>
-              <Link
-                href="/kurasi"
-                className="inline-flex items-center gap-1.5 border-b border-[var(--on-navy)]/40 pb-0.5 text-[14px] font-medium transition-colors duration-[var(--gerak-cepat)] hover:border-[var(--on-navy)]"
-              >
-                {t("curationHighlightAll")} <span aria-hidden>→</span>
-              </Link>
             </div>
-            <ul className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+            <div className="mt-5"><PenggeserMendatar className="gap-3 py-2">
               {sorotan.map((e) => {
                 const slug = slugSeri(e.akronim);
+                const bintang = Math.min(5, Math.max(1, e.bintang ?? 1));
+                const skor = e.skor ?? null;
+                const keliling = 2 * Math.PI * 30;
                 const isi = (
                   <>
-                    <div className="flex items-start justify-between gap-2">
-                      <span className="flex h-11 min-w-11 items-center justify-center rounded-[var(--radius)] bg-white px-2">
-                        {e.logo ? (
-                          /* eslint-disable-next-line @next/next/no-img-element */
-                          <img src={gambarDashboard(e.logo, 128)} alt="" loading="lazy" className="h-7 w-auto max-w-[84px] object-contain" />
-                        ) : (
-                          <span className="font-sans text-[11px] font-bold text-[#0b2948]">{e.akronim.slice(0, 4)}</span>
-                        )}
-                      </span>
-                      <span className="tnum rounded-full border border-[var(--on-navy)]/25 px-2 py-0.5 text-[11.5px] font-bold text-[var(--on-navy)]/80">
-                        {e.tahun}
-                      </span>
-                    </div>
-                    <p className="mt-4 font-sans text-[13px] font-bold tracking-[0.06em] uppercase">{e.akronim}</p>
-                    <p className="mt-0.5 line-clamp-2 min-h-[2.6em] text-[12.5px] leading-snug text-[var(--on-navy)]/70">{e.nama}</p>
-                    <div className="mt-3 flex items-center gap-0.5" aria-label={`${e.bintang}/5`}>
-                      {[1, 2, 3, 4, 5].map((i) => (
-                        <Bintang key={i} penuh={i <= (e.bintang ?? 0)} />
-                      ))}
-                    </div>
-                    <p className="mt-1.5 flex items-baseline justify-between gap-2 text-[13px]">
-                      <span className="font-medium">{t(`curationScale${Math.min(5, Math.max(1, e.bintang ?? 1))}`)}</span>
-                      {e.skor != null && (
-                        <span className="tnum text-[12px] text-[var(--on-navy)]/65">
-                          {t("curationScore", { skor: fmtSkor.format(e.skor) })}
+                    <div className="flex items-center gap-4">
+                      {/* Cincin skor: orbit yang terisi sesuai nilai kurasi. */}
+                      <span className="relative grid h-[72px] w-[72px] shrink-0 place-items-center">
+                        <svg viewBox="0 0 72 72" className="absolute inset-0 -rotate-90" aria-hidden>
+                          <circle cx="36" cy="36" r="30" fill="none" stroke="currentColor" strokeOpacity="0.15" strokeWidth="5" />
+                          <circle cx="36" cy="36" r="30" fill="none" stroke={bintang >= 4 ? "#2ec4b6" : bintang === 3 ? "#f5a524" : "#ff6b4a"} strokeWidth="5" strokeLinecap="round"
+                            strokeDasharray={`${((skor ?? bintang * 18) / 100) * keliling} ${keliling}`} />
+                        </svg>
+                        <span className="grid h-12 w-12 place-items-center overflow-hidden rounded-full bg-white p-1.5">
+                          {e.logo ? (
+                            /* eslint-disable-next-line @next/next/no-img-element */
+                            <img src={gambarDashboard(e.logo, 128)} alt="" loading="lazy" className="h-full w-full object-contain" />
+                          ) : (
+                            <span className="font-sans text-[10px] font-bold text-[#0b2948]">{e.akronim.slice(0, 4)}</span>
+                          )}
                         </span>
+                      </span>
+                      <div className="min-w-0">
+                        <p className="font-sans text-[15px] font-bold tracking-[0.04em]">
+                          {e.akronim} <span className="tnum font-normal text-[var(--on-navy)]/60">{e.tahun}</span>
+                        </p>
+                        <p className="mt-0.5 line-clamp-2 text-[12.5px] leading-snug text-[var(--on-navy)]/70">{e.nama}</p>
+                      </div>
+                    </div>
+                    <div className="mt-4 flex items-end justify-between gap-2 border-t border-[var(--on-navy)]/12 pt-3">
+                      <div>
+                        <div className="flex gap-0.5 text-[#f5a524]" aria-label={`${bintang}/5`}>
+                          {[1, 2, 3, 4, 5].map((i) => <Bintang key={i} penuh={i <= bintang} />)}
+                        </div>
+                        <p className="mt-1 text-[13px] font-semibold">{t(`curationScale${bintang}`)}</p>
+                      </div>
+                      {skor != null && (
+                        <p className="tnum text-right font-serif text-[26px] leading-none font-bold">
+                          {fmtSkor.format(skor)}
+                          <span className="block font-sans text-[10.5px] font-normal tracking-wide text-[var(--on-navy)]/60 uppercase">{en ? "score" : "skor"}</span>
+                        </p>
                       )}
-                    </p>
+                    </div>
                   </>
                 );
-                const kelas =
-                  "flex h-full flex-col rounded-[var(--radius)] border border-[var(--on-navy)]/15 bg-[var(--on-navy)]/[0.06] p-4 transition-[transform,background-color,border-color] duration-300 ease-out";
+                const kelas = "orbit-hidup flex h-full flex-col border border-[var(--on-navy)]/15 bg-[var(--on-navy)]/[0.06] p-4";
                 return (
-                  <li key={`${e.akronim}-${e.tahun}`}>
+                  <li key={`${e.akronim}-${e.tahun}`} className="w-[78%] shrink-0 snap-start sm:w-[46%] lg:w-[calc(25%-9px)]">
                     {seriDipin.has(e.akronim.toUpperCase()) ? (
-                      <Link
-                        href={`/kurasi/${slug}/${e.tahun}`}
-                        className={`${kelas} hover:border-[var(--on-navy)]/35 hover:bg-[var(--on-navy)]/[0.1]`}
-                      >
+                      <Link href={`/curation/${slug}/${e.tahun}`} className={`${kelas} hover:border-[var(--on-navy)]/35 hover:bg-[var(--on-navy)]/[0.1]`}>
                         {isi}
                       </Link>
                     ) : (
@@ -236,21 +235,13 @@ export async function KurasiPanel({ locale }: { locale: string }) {
                   </li>
                 );
               })}
-            </ul>
+            </PenggeserMendatar></div>
           </div>
         )}
 
-        {/* Apa artinya buat peserta — jawaban atas "lalu sertifikat ini
-            gunanya apa", yang justru tidak dijawab versi sebelumnya. */}
-        <ul className="mt-12 grid gap-px border border-[var(--on-navy)]/25 bg-[var(--on-navy)]/25 sm:grid-cols-2 lg:grid-cols-4">
-          {manfaat.map(([judul, isi]) => (
-            <li key={judul} className="flex flex-col gap-2 bg-[var(--navy)] p-6">
-              <h3 className="font-serif text-[15.5px] leading-snug font-bold">{t(judul)}</h3>
-              <p className="text-[14px] leading-relaxed text-[var(--on-navy)]/80">{t(isi)}</p>
-            </li>
-          ))}
-        </ul>
       </div>
+      </div>
+     </div>
     </section>
   );
 }

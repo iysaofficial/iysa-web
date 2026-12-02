@@ -72,8 +72,8 @@ export async function EventCard({ event }: { event: IysaEvent }) {
 
   return (
     <Link
-      href={`/event/${event.slug}`}
-      className="group flex h-full flex-col transition-colors duration-[var(--gerak-cepat)] hover:bg-[var(--bg-sunk)]"
+      href={`/events/${event.slug}`}
+      className="kartu group flex h-full w-full flex-col"
     >
       <div className="relative aspect-[4/5] overflow-hidden bg-[var(--bg-sunk)]">
         {poster ? (
@@ -84,7 +84,7 @@ export async function EventCard({ event }: { event: IysaEvent }) {
             /* Tanpa `sizes`: untuk kartu berukuran tetap, `sizes` memaksa Next
                memancarkan srcset dari seluruh daftar deviceSizes untuk SETIAP
                gambar, dan di halaman 66 kartu itu membengkakkan HTML-nya. */
-            className="object-cover transition-transform duration-[var(--gerak-sedang)] group-hover:scale-[1.03]"
+            className="media-kartu object-cover"
           />
         ) : (
           /* Ubin pengganti harus terbaca sebagai pilihan, bukan sebagai

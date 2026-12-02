@@ -1,5 +1,6 @@
 import { getTranslations, getFormatter } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { Elektron } from "./ui";
 import { gambarDashboard, bannerSeragam, type EdisiDashboard } from "@/lib/dashboard-event";
 
 /**
@@ -81,7 +82,7 @@ export async function EdisiDashboardKartu({ edisi }: { edisi: EdisiDashboard }) 
 
   const seragam = bannerSeragam(edisi.banner);
   const adaBanner = Boolean(edisi.banner) && !seragam;
-  const hrefSeri = `/event/seri/${edisi.akronim.toLowerCase()}`;
+  const hrefSeri = `/events/series/${edisi.akronim.toLowerCase()}`;
   // Tombol daftar SELALU ke situs resmi ajangnya (formulir dasbor dipasang di
   // sana lewat daftar.js), tidak pernah ke dasbor. Tautan pendaftaran yang
   // menunjuk dasbor diabaikan; tanpa situs sama sekali → halaman seri di sini.
@@ -90,7 +91,7 @@ export async function EdisiDashboardKartu({ edisi }: { edisi: EdisiDashboard }) 
     [edisi.pendaftaranUrl, edisi.situs].find((u) => u && !keDasbor(u)) ?? null;
 
   return (
-    <article className="group/kartu relative flex h-full w-full flex-col overflow-hidden rounded-[var(--radius)] border border-[var(--line)] bg-[var(--bg)] transition-colors duration-[var(--gerak-cepat)] hover:border-[var(--teal)]">
+    <article className="kartu kartu-hidup group/kartu flex h-full w-full flex-col">
       {/* ── Media ── */}
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0b2948]">
         {adaBanner ? (
@@ -100,13 +101,13 @@ export async function EdisiDashboardKartu({ edisi }: { edisi: EdisiDashboard }) 
               src={gambarDashboard(edisi.banner ?? "", 640)}
               alt=""
               loading="lazy"
-              className="h-full w-full object-cover"
+              className="media-kartu h-full w-full object-cover"
             />
           </>
         ) : (
           <div className="absolute inset-0 grid place-items-center bg-[#0b2948]">
             {edisi.logo ? (
-              <span className="relative flex h-20 items-center rounded-[var(--radius)] bg-white px-5 py-3">
+              <span className="orbit relative flex h-20 items-center bg-white px-5 py-3">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={gambarDashboard(edisi.logo, 256)} alt="" loading="lazy" className="h-full w-auto max-w-[160px] object-contain" />
               </span>
@@ -116,8 +117,8 @@ export async function EdisiDashboardKartu({ edisi }: { edisi: EdisiDashboard }) 
           </div>
         )}
 
-        <span className={`absolute top-0 left-0 inline-flex items-center gap-1.5 px-3 py-1.5 text-[11.5px] font-bold tracking-[0.02em] ${status.kelas}`}>
-          {status.titik && <span aria-hidden className="inline-flex h-1.5 w-1.5 rounded-full bg-current" />}
+        <span className={`kapsul absolute top-3 left-3 inline-flex items-center gap-1.5 px-3 py-1.5 text-[11.5px] font-bold tracking-[0.02em] shadow-[var(--bayang-1)] ${status.kelas}`}>
+          {status.titik && <span aria-hidden className={`titik-elektron h-1.5 w-1.5 ${edisi.pendaftaranDibuka ? "hidup" : ""}`} />}
           {status.teks}
         </span>
       </div>
@@ -127,7 +128,7 @@ export async function EdisiDashboardKartu({ edisi }: { edisi: EdisiDashboard }) 
         {/* Logo menumpang di tepi banner — hanya bila banner berupa foto; bila
             bidang gradasi, logonya sudah di tengah media. */}
         {adaBanner && edisi.logo && (
-          <span className="absolute -top-8 left-5 flex h-14 items-center rounded-[var(--radius)] border border-[var(--line)] bg-white px-3">
+          <span className="orbit absolute -top-8 left-5 flex h-14 items-center border border-[var(--line)] bg-white px-3 shadow-[var(--bayang-kartu)]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={gambarDashboard(edisi.logo, 256)} alt="" loading="lazy" className="h-9 w-auto max-w-[120px] object-contain" />
           </span>
@@ -138,7 +139,7 @@ export async function EdisiDashboardKartu({ edisi }: { edisi: EdisiDashboard }) 
             {edisi.akronim} <span className="font-normal text-[var(--ink-faint)]">{edisi.tahun}</span>
           </p>
           <h3 className="mt-2 font-serif text-[18px] leading-snug text-[var(--ink)]">
-            <Link href={hrefSeri} className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none">
+            <Link href={`${hrefSeri}/${edisi.tahun}`} className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none">
               {edisi.nama}
             </Link>
           </h3>
@@ -183,16 +184,16 @@ export async function EdisiDashboardKartu({ edisi }: { edisi: EdisiDashboard }) 
                   `relative z-10` supaya tombol ini menang atas tautan kartu. */}
               <a
                 href={hrefDaftar ?? hrefSeri}
-                className="relative z-10 inline-flex items-center gap-1.5 bg-[var(--navy)] px-4 py-2 text-[13.5px] font-bold text-[var(--on-navy)] transition-opacity duration-[var(--gerak-cepat)] hover:opacity-90"
+                className="tombol tombol-kecil z-10"
               >
                 {t("register")}
-                <span aria-hidden>→</span>
+                <Elektron />
               </a>
             </>
           ) : (
-            <span className="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-[var(--ink-muted)] transition-colors duration-[var(--gerak-cepat)] group-hover/kartu:text-[var(--teal)]">
+            <span className="tautan-elektron pemicu-elektron text-[13.5px]">
               {t("allEditions")}
-              <span aria-hidden>→</span>
+              <Elektron />
             </span>
           )}
         </div>
@@ -204,5 +205,5 @@ export async function EdisiDashboardKartu({ edisi }: { edisi: EdisiDashboard }) 
 /** Kisi kartu edisi: kartu terpisah berjarak, 1/2/3 kolom. */
 export function KisiKartuEdisi({ jumlah, children }: { jumlah: number; children: React.ReactNode }) {
   const kolom = jumlah === 1 ? "max-w-md" : jumlah === 2 ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3";
-  return <ul className={`grid gap-5 lg:gap-6 ${kolom}`}>{children}</ul>;
+  return <ul className={`muncul-anak grid gap-5 lg:gap-6 ${kolom}`}>{children}</ul>;
 }
