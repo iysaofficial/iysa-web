@@ -53,6 +53,17 @@ async function ambil<T>(jalur: string): Promise<T | null> {
 /** Logo lembaga (IYSA) yang terpasang sebagai logo seri bukan logo ajang afiliasinya. */
 export const logoAjang = (u: string | null) => (u && !/\/(organizations|lembaga)\//.test(u) ? u : null);
 
+/**
+ * Poster yang diunggah sebelum 3 Des 2026 adalah poster lama (tanggal dan
+ * tautan daftarnya berbeda dari dasbor), jadi tidak dipajang. Unggahan baru
+ * dikenali dari penanda waktu di nama berkasnya dan tampil sendiri.
+ */
+const POSTER_SEJAK = Date.parse("2026-12-03T00:00:00+07:00");
+export const posterBaru = (u: string | null) => {
+  const waktu = Number(u?.match(/(\d{13})(?=[^/]*$)/)?.[1] ?? 0);
+  return waktu >= POSTER_SEJAK ? u : null;
+};
+
 export const kunciSeri = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
 const pecah = (s: unknown, p: RegExp) => String(s ?? "").split(p).map((x) => x.trim()).filter(Boolean);
 

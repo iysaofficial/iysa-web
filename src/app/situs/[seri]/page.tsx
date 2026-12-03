@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ambilSitus, kunciSeri, type Agenda, type Situs } from "@/lib/situs-afiliasi";
+import { ambilSitus, kunciSeri, posterBaru, type Agenda, type Situs } from "@/lib/situs-afiliasi";
 
 export const revalidate = 300;
 export const generateStaticParams = () => [];
@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
     metadataBase: new URL(url), title: s.nama.startsWith(s.akronim) ? s.nama : `${s.akronim} ${s.tahun} — ${s.nama}`, description,
     alternates: { canonical: "/" },
     icons: s.logo ? { icon: s.logo } : undefined,
-    openGraph: { type: "website", siteName: s.akronim, title: `${s.akronim} ${s.tahun}`, description, images: s.banner ? [s.banner] : undefined },
+    openGraph: { type: "website", siteName: s.akronim, title: `${s.akronim} ${s.tahun}`, description, images: posterBaru(s.banner) ? [s.banner!] : undefined },
   };
 }
 
@@ -109,6 +109,7 @@ export default async function SitusAfiliasi({ params }: P) {
   const surel = s.surel || SUREL;
   /* Tahun dicetak miring sesudah nama, kecuali nama edisinya sudah memuatnya. */
   const judul = s.nama;
+  const poster = posterBaru(s.banner);
   const tahunJudul = s.nama.includes(s.tahun) ? "" : s.tahun;
   const penyelenggara = s.lembaga?.nama ?? "Indonesian Young Scientist Association";
   const logoLembaga = [...(s.lembaga?.logo ? [{ nama: s.lembaga.nama, logo: s.lembaga.logo }] : []), ...s.mitra];
@@ -220,9 +221,9 @@ export default async function SitusAfiliasi({ params }: P) {
                   <ol className="objectives">{s.tujuan.map((o, i) => <li key={i}><p>{o}</p></li>)}</ol>
                 </>
               )}
-              {s.banner && (
+              {poster && (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={`${s.banner}${s.banner.includes("/media/") ? "?w=1280" : ""}`} alt={`${tahunSekali(s)} poster`} className="poster" loading="lazy" />
+                <img src={`${poster}${poster.includes("/media/") ? "?w=1280" : ""}`} alt={`${tahunSekali(s)} poster`} className="poster" loading="lazy" />
               )}
             </div>
           </div>
