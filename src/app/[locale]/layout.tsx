@@ -9,7 +9,6 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { MerchPanel } from "@/components/merch-panel";
 import { ObrolanDok } from "@/components/obrolan-dok";
-import { GulirHalus } from "@/components/gulir-halus";
 import { ThemeScript } from "@/components/theme-script";
 import { TemaTetap } from "@/components/tema-tetap";
 import { siteUrl, alternatesFor, organizationJsonLd } from "@/lib/seo";
@@ -94,7 +93,6 @@ export default async function LocaleLayout({
       <body className="antialiased">
         <NextIntlClientProvider>
           <TemaTetap />
-          <GulirHalus />
           <a
             href="#isi"
             className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded focus:bg-[var(--navy)] focus:px-4 focus:py-2 focus:text-[var(--on-navy)]"

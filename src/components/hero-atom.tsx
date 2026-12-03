@@ -188,6 +188,7 @@ export function HeroAtom({ className = "", warnaHero }: { className?: string; wa
         renderer = new THREE.WebGLRenderer({
           alpha: true,
           antialias: true,
+          powerPreference: "low-power",
           /* Isi kanvas dibuang tiap kali dikomposit kalau ini false, jadi satu
              bingkai yang terlewat meninggalkan kanvas kosong permanen. */
           preserveDrawingBuffer: true,
@@ -202,7 +203,9 @@ export function HeroAtom({ className = "", warnaHero }: { className?: string; wa
       kanvas.style.width = "100%";
       kanvas.style.height = "100%";
       kanvas.style.display = "block";
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      /* 1,5× cukup tajam untuk lambang selebar ±480 px, dan separuh lebih
+         ringan dari 2× (piksel yang dirender turun ±44%) — 2026-12-02. */
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
       /* Sekali saja, dan tidak pernah lagi. `false` = jangan tulis gaya —
          ukuran tampilnya diatur CSS di lapisan pembungkus. */
       renderer.setSize(RESOLUSI, RESOLUSI, false);
@@ -440,11 +443,18 @@ export function HeroAtom({ className = "", warnaHero }: { className?: string; wa
         );
       };
 
+      /* Hanya tulis gaya yang BERUBAH (2026-12-02): menulis width/height tiap
+         bingkai — walau nilainya sama — membuat peramban menghitung ulang gaya
+         & tata letak setiap bingkai selama digulir. */
+      let gayaLalu = { t: "", w: "", o: "" };
       const pasang = (x: number, y: number, sisi: number, kabur: number) => {
-        layer.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(y)}px, 0)`;
-        layer.style.width = `${Math.round(sisi)}px`;
-        layer.style.height = `${Math.round(sisi)}px`;
-        layer.style.opacity = kabur.toFixed(2);
+        const t = `translate3d(${Math.round(x)}px, ${Math.round(y)}px, 0)`;
+        const w = `${Math.round(sisi)}px`;
+        const o = kabur.toFixed(2);
+        if (t !== gayaLalu.t) layer.style.transform = t;
+        if (w !== gayaLalu.w) { layer.style.width = w; layer.style.height = w; }
+        if (o !== gayaLalu.o) layer.style.opacity = o;
+        gayaLalu = { t, w, o };
         // Penyangga gambar TIDAK disentuh di sini — lihat catatan di RESOLUSI.
       };
 
@@ -472,6 +482,18 @@ export function HeroAtom({ className = "", warnaHero }: { className?: string; wa
 
       let raf = 0;
       let putarGulir = 0;
+      /* Tinggi gulir dibaca saat ukuran berubah, BUKAN tiap bingkai:
+         `document.body.scrollHeight` di dalam rAF memaksa peramban menghitung
+         tata letak ulang setiap bingkai selama digulir (2026-12-02). */
+      let jangkauan = Math.max(1, document.body.scrollHeight - window.innerHeight);
+      const ukurUlang = () => { jangkauan = Math.max(1, document.body.scrollHeight - window.innerHeight); };
+      const roTinggi = new ResizeObserver(ukurUlang);
+      roTinggi.observe(document.body);
+      window.addEventListener("resize", ukurUlang, { passive: true });
+      /* Saat diam (tidak digulir, kursor tenang) cukup 30 bingkai/detik untuk
+         putaran pelannya; saat bergerak tetap tiap bingkai. */
+      let lalu = 0;
+      let kemajuanLalu = -1;
 
       const gambar = () => {
         raf = requestAnimationFrame(gambar);
@@ -479,8 +501,15 @@ export function HeroAtom({ className = "", warnaHero }: { className?: string; wa
         const kini = performance.now();
         if (!terlihat) return;
 
-        const jangkauan = Math.max(1, document.body.scrollHeight - window.innerHeight);
         const kemajuan = jepit(window.scrollY / jangkauan);
+        const bergerak =
+          Math.abs(kemajuan - kemajuanLalu) > 1e-5 ||
+          Math.abs(kemajuan * Math.PI * 4 - putarGulir) > 1e-3 ||
+          Math.abs(tujuanX - kiniX) > 1e-3 ||
+          Math.abs(tujuanY - kiniY) > 1e-3;
+        if (!bergerak && kini - lalu < 33) return;
+        lalu = kini;
+        kemajuanLalu = kemajuan;
 
         tempatkan(kemajuan);
 
@@ -545,6 +574,8 @@ export function HeroAtom({ className = "", warnaHero }: { className?: string; wa
         cancelAnimationFrame(raf);
         window.removeEventListener("pointermove", onPointer);
         document.removeEventListener("visibilitychange", onVisibilitas);
+        roTinggi.disconnect();
+        window.removeEventListener("resize", ukurUlang);
         for (const d of dibuang) d.dispose();
         petaLingkungan.dispose();
         renderer.dispose();

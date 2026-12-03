@@ -247,7 +247,6 @@ export function KalenderEvent({
             <span>{label.batas}</span>
             <span>{label.kompetisiDaring}</span>
             <span>{label.kompetisiLuring}</span>
-            <span />
           </div>
           {perBulan.map(([b, daftar]) => (
             <div key={b} className={`kal-tabel-bulan ${b === bulanKini ? "is-kini" : ""}`}>
@@ -280,7 +279,6 @@ export function KalenderEvent({
                           {m === "luring" && e.luring && e.lokasi && <em>{e.lokasi}</em>}
                         </span>
                       ))}
-                      <span className={`kal-status is-${st.jenis}`}>{st.teks}</span>
                     </li>
                   );
                 })}

@@ -34,12 +34,20 @@ function Ubin({ m, salinan }: { m: MitraMaster & { logo: string }; salinan?: boo
   );
 }
 
-function Pita({ mitra, balik, durasi }: { mitra: (MitraMaster & { logo: string })[]; balik?: boolean; durasi: number }) {
+/** Separuh pita minimal sebanyak ini ubin (± 3.600 px) supaya selalu lebih
+ *  lebar dari layar terlebar — kalau mitranya sedikit, pita dulu bolong
+ *  (2026-12-02). Kurang → set diulang. */
+const MIN_UBIN = 10;
+
+function Pita({ mitra, balik }: { mitra: (MitraMaster & { logo: string })[]; balik?: boolean }) {
+  const ulang = Math.max(1, Math.ceil(MIN_UBIN / mitra.length));
+  const separuh = Array.from({ length: ulang }, (_, u) => mitra.map((m) => ({ m, u }))).flat();
+  const durasi = Math.max(30, separuh.length * 5);
   return (
     <div className="pita-mitra" style={{ "--durasi-pita": `${durasi}s` } as CSSProperties}>
       <ul className={`pita-mitra-jalur ${balik ? "balik" : ""}`}>
-        {mitra.map((m) => <Ubin key={m.id} m={m} />)}
-        {mitra.map((m) => <Ubin key={`s-${m.id}`} m={m} salinan />)}
+        {separuh.map(({ m, u }) => <Ubin key={`${u}-${m.id}`} m={m} salinan={u > 0} />)}
+        {separuh.map(({ m, u }) => <Ubin key={`s-${u}-${m.id}`} m={m} salinan />)}
       </ul>
     </div>
   );
@@ -53,8 +61,8 @@ export function MitraMarquee({ mitra }: { mitra: MitraMaster[] }) {
   const bawah = berlogo.slice(tengah);
   return (
     <div className="flex flex-col gap-3">
-      <Pita mitra={atas} durasi={Math.max(30, atas.length * 5)} />
-      {bawah.length > 0 && <Pita mitra={bawah} balik durasi={Math.max(30, bawah.length * 5)} />}
+      <Pita mitra={atas} />
+      {bawah.length > 0 && <Pita mitra={bawah} balik />}
     </div>
   );
 }

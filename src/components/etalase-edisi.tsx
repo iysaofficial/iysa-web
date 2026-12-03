@@ -1,6 +1,6 @@
 "use client";
 
-import { Children, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { Children, useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { TombolSamping } from "./penggeser-mendatar";
 import { fokusFoto, type Fokus } from "@/lib/fokus-foto";
 
@@ -71,7 +71,7 @@ function useJalur(n: number) {
 
 function Jalur({ kartu, jalur, aktif, setAktif, sorot, diAkhir, atribut }: { kartu: ReactNode[]; jalur: React.RefObject<HTMLUListElement | null>; aktif: number; setAktif: (i: number) => void; sorot?: boolean; diAkhir: boolean; atribut?: Record<string, string>[] }) {
   return (
-    <ul ref={jalur} data-akhir={diAkhir ? "1" : undefined} className="jalur-geser tanpa-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto overscroll-x-contain scroll-smooth py-3">
+    <ul ref={jalur} data-akhir={diAkhir ? "1" : undefined} className={`jalur-geser tanpa-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto overscroll-x-contain scroll-smooth py-3`}>
       {kartu.map((k, i) => (
         <li
           key={i}
@@ -97,80 +97,119 @@ function Jalur({ kartu, jalur, aktif, setAktif, sorot, diAkhir, atribut }: { kar
   );
 }
 
+/** Ukuran asli foto latar, diisi saat dimuat lebih dulu (EtalaseEdisi) —
+ *  supaya posisi wajah bisa dihitung SEBELUM foto tampil, tanpa lompatan. */
+const ukuranFoto = new Map<string, { w: number; h: number }>();
+function muatDulu(src: string): Promise<void> {
+  if (ukuranFoto.has(src)) return Promise.resolve();
+  return new Promise((selesai) => {
+    const i = new Image();
+    i.decoding = "async";
+    i.onload = () => {
+      ukuranFoto.set(src, { w: i.naturalWidth, h: i.naturalHeight });
+      (i.decode?.() ?? Promise.resolve()).catch(() => {}).finally(() => selesai());
+    };
+    i.onerror = () => selesai();
+    i.src = src;
+  });
+}
+
 /**
  * Gambar latar yang DITEMPATKAN menurut titik wajahnya (2026-12-02, permintaan
  * Pras: wajah di latar jangan tertutup kartu). Kartu menutupi tengah-kanan
  * etalase, jadi titik fokus foto (`lib/fokus-foto.ts`, hasil deteksi wajah)
  * ditaruh di sisi kiri yang bersih: ±27% lebar bidang gambar di layar lebar,
  * tengah di ponsel. Ukuran = cukup untuk menutupi bidang, diperbesar seperlunya
- * (maks. 1,7×) bila wajahnya terlalu ke tepi untuk mencapai titik itu.
+ * bila wajahnya terlalu ke tepi untuk mencapai titik itu.
+ *
+ * Posisi dihitung sebelum gambar terlihat (ukuran dari `muatDulu`), lalu
+ * `onSiap` memberi tahu lapisan untuk mulai memudar masuk — tidak ada bingkai
+ * berpotongan tengah yang kemudian melompat.
  */
-function GambarFokus({ src, fokus, className }: { src: string; fokus: Fokus; className?: string }) {
+function hitungLetak(cw: number, ch: number, u: { w: number; h: number }, fokus: Fokus, lebar: boolean) {
+  const tx = lebar ? 0.27 : 0.5, ty = lebar ? 0.4 : 0.32;
+  const tutup = Math.max(cw / u.w, ch / u.h);
+  const perlu = Math.max(
+    fokus.x > 0 ? (tx * cw) / (fokus.x * u.w) : 0,
+    fokus.x < 1 ? ((1 - tx) * cw) / ((1 - fokus.x) * u.w) : 0,
+    fokus.y > 0 ? (ty * ch) / (fokus.y * u.h) : 0,
+    fokus.y < 1 ? ((1 - ty) * ch) / ((1 - fokus.y) * u.h) : 0,
+  );
+  // Ponsel: bidangnya sempit-tinggi, pembesaran besar membuat wajah memenuhi layar.
+  const sk = Math.min(Math.max(tutup * 1.04, perlu), tutup * (lebar ? 1.35 : 1.15));
+  const rw = u.w * sk, rh = u.h * sk;
+  return {
+    left: Math.min(0, Math.max(cw - rw, tx * cw - fokus.x * rw)),
+    top: Math.min(0, Math.max(ch - rh, ty * ch - fokus.y * rh)),
+    width: rw,
+    height: rh,
+  };
+}
+
+function GambarFokus({ src, fokus, className, onSiap }: { src: string; fokus: Fokus; className?: string; onSiap?: () => void }) {
   const bidang = useRef<HTMLDivElement>(null);
-  const [gaya, setGaya] = useState<React.CSSProperties>({ inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: `${fokus.x * 100}% ${fokus.y * 100}%` });
-  const ukuran = useRef<{ w: number; h: number } | null>(null);
+  const [letak, setLetak] = useState<ReturnType<typeof hitungLetak> | null>(null);
+  const siapRef = useRef(onSiap);
+  useEffect(() => { siapRef.current = onSiap; }, [onSiap]);
 
   const atur = useCallback(() => {
     const el = bidang.current;
-    const u = ukuran.current;
-    if (!el || !u) return;
+    const u = ukuranFoto.get(src);
+    if (!el || !u) return false;
     const cw = el.clientWidth, ch = el.clientHeight;
-    if (!cw || !ch) return;
-    const lebar = window.matchMedia("(min-width: 64rem)").matches;
-    const tx = lebar ? 0.27 : 0.5, ty = lebar ? 0.4 : 0.32;
-    const tutup = Math.max(cw / u.w, ch / u.h);
-    // Skala minimum agar titik fokus bisa tepat di (tx, ty) tanpa memperlihatkan tepi gambar.
-    const perlu = Math.max(
-      fokus.x > 0 ? (tx * cw) / (fokus.x * u.w) : 0,
-      fokus.x < 1 ? ((1 - tx) * cw) / ((1 - fokus.x) * u.w) : 0,
-      fokus.y > 0 ? (ty * ch) / (fokus.y * u.h) : 0,
-      fokus.y < 1 ? ((1 - ty) * ch) / ((1 - fokus.y) * u.h) : 0,
-    );
-    // Ponsel: bidangnya sempit-tinggi, pembesaran besar membuat wajah memenuhi layar.
-    const sk = Math.min(Math.max(tutup * 1.04, perlu), tutup * (lebar ? 1.7 : 1.15));
-    const rw = u.w * sk, rh = u.h * sk;
-    const kiri = Math.min(0, Math.max(cw - rw, tx * cw - fokus.x * rw));
-    const atas = Math.min(0, Math.max(ch - rh, ty * ch - fokus.y * rh));
-    setGaya({ left: kiri, top: atas, width: rw, height: rh, maxWidth: "none" });
-  }, [fokus.x, fokus.y]);
+    if (!cw || !ch) return false;
+    setLetak(hitungLetak(cw, ch, u, fokus, window.matchMedia("(min-width: 64rem)").matches));
+    return true;
+  }, [src, fokus]);
+
+  // Sebelum dilukis: kalau ukuran sudah dikenal, letak langsung benar.
+  useLayoutEffect(() => {
+    let hidup = true;
+    if (atur()) siapRef.current?.();
+    else muatDulu(src).then(() => { if (hidup && atur()) siapRef.current?.(); });
+    return () => { hidup = false; };
+  }, [atur, src]);
 
   useEffect(() => {
     const el = bidang.current;
     if (!el) return;
-    const ro = new ResizeObserver(atur);
+    const ro = new ResizeObserver(() => atur());
     ro.observe(el);
     return () => ro.disconnect();
   }, [atur]);
 
   return (
     <div ref={bidang} className={`absolute inset-0 overflow-hidden ${className ?? ""}`}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={src}
-        alt=""
-        className="absolute"
-        style={gaya}
-        onLoad={(e) => {
-          const i = e.currentTarget;
-          ukuran.current = { w: i.naturalWidth, h: i.naturalHeight };
-          atur();
-        }}
-      />
+      {letak && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={src} alt="" decoding="async" className="absolute max-w-none" style={letak} />
+      )}
     </div>
   );
 }
 
 function LapisLatar({ p, masuk }: { p: PratinjauEdisi; masuk?: boolean }) {
   const fokus = fokusFoto(p.gambar) ?? { x: 0.5, y: 0.4 };
+  const [siap, setSiap] = useState(!masuk || !p.gambar);
+  /* Dua bingkai: lapisan baru harus sempat DILUKIS dengan opacity 0 dulu,
+     baru transisi pudar 900 ms berjalan — tanpa ini foto yang sudah dimuat
+     langsung muncul utuh. */
+  const tandai = useCallback(() => {
+    requestAnimationFrame(() => requestAnimationFrame(() => setSiap(true)));
+  }, []);
   return (
-    <div aria-hidden className={`absolute inset-0 -z-20 ${masuk ? "etalase-pudar" : ""}`}>
+    <div
+      aria-hidden
+      className="absolute inset-0 -z-20 transition-opacity duration-[900ms] ease-out motion-reduce:transition-none"
+      style={{ opacity: siap ? 1 : 0 }}
+    >
       {p.gambar ? (
         /* Gambar 3/4 kiri, memudar bersih ke kanan; di layar lebar bidangnya
            dimiringkan sedikit menjauh ke kanan (perspektif dari kiri), jadi
            wajah di sisi kiri terasa dekat dan sisi yang tertutup kartu mundur. */
         <div className="etalase-perspektif absolute inset-y-0 left-0 etalase-gambar-kiri">
-          <div className="etalase-bidang absolute inset-0">
-            <GambarFokus src={p.gambar} fokus={fokus} />
+          <div className="etalase-bidang absolute">
+            <GambarFokus src={p.gambar} fokus={fokus} onSiap={tandai} />
             <GambarFokus src={p.gambar} fokus={fokus} className="etalase-buram" />
             {/* Penggelap ikut memudar bersama gambar, jadi sisi kanan = warna tema. */}
             <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(9,32,60,0.42)_0%,rgba(9,32,60,0.22)_30%,rgba(9,32,60,0.38)_60%,rgba(9,32,60,0.5)_100%)]" />
@@ -215,6 +254,15 @@ export function EtalaseEdisi({
     const id = window.setInterval(() => pilih((aktif + 1) % pratinjau.length), 6000);
     return () => window.clearInterval(id);
   }, [ragam, manual, jeda, aktif, pratinjau.length, pilih]);
+
+  /* Muat semua foto latar lebih dulu (saat peramban senggang), supaya
+     pergantian kartu langsung memudar tanpa menunggu unduhan. */
+  useEffect(() => {
+    if (ragam !== "latar") return;
+    const jalan = () => pratinjau.forEach((x) => { if (x.gambar) void muatDulu(x.gambar); });
+    const ric = (window as unknown as { requestIdleCallback?: (f: () => void) => number }).requestIdleCallback;
+    if (ric) ric(jalan); else window.setTimeout(jalan, 800);
+  }, [ragam, pratinjau]);
 
   /* Latar sebelumnya tetap dirender di bawah supaya pergantian jadi fade. */
   const [lalu, setLalu] = useState<number | null>(null);
@@ -279,9 +327,9 @@ export function EtalaseEdisi({
           </div>
         </div>
 
-        {/* Kanan: jalur kartu, tepi kanan memudar. */}
+        {/* Kanan: jalur kartu berakhir sejajar tepi kanan navbar (2026-12-03). */}
         <div className="min-w-0">
-          <div className="relative">
+          <div className="etalase-jalur-penuh relative">
             <Jalur kartu={kartu} jalur={jalur} aktif={aktif} setAktif={setAktif} sorot diAkhir={tepi.akhir} atribut={atributKartu} />
             <TombolSamping
               awal={aktif === 0}

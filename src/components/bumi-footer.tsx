@@ -47,8 +47,8 @@ import { DASBOR, bukaMasuk, namaDepan, useSesi } from "@/lib/sesi";
  * dikurangi → cincin diam di tempatnya.
  *
  * Aset: tekstur planet contoh three.js (berbasis citra NASA Blue/Black
- * Marble, domain publik) di /media/bumi. three dimuat hanya bila footer
- * mendekati layar.
+ * Marble, domain publik) di /media/bumi. three & tekstur dimuat hanya saat
+ * bumi pertama kali tampil; digambar 30 fps (60 saat diseret), DPR ≤ 1,5.
  */
 export type TautanCincin = { label: string; path: string; ikon?: NamaIkon };
 export type DokFooter = {
@@ -174,9 +174,14 @@ export function BumiFooter({ cincin, dok }: { cincin: Cincin; dok: DokFooter }) 
        sama dengan lengkung bola saat footer utuh di layar. */
     let cy = 1;
     let raf = 0;
+    let rLalu = "";
     const bentukLengkung = () => {
       raf = 0;
       const r = footer.getBoundingClientRect();
+      /* Kaki halaman masih jauh di bawah: lengkungnya datar, tidak ada yang
+         perlu ditulis (2026-12-02 — dulu ditulis tiap kejadian gulir di semua
+         halaman, memicu hitung ulang gaya + masker footer setiap bingkai). */
+      if (r.top > window.innerHeight * 1.5 && rLalu) return;
       const masuk = Math.min(r.height, window.innerHeight);
       const p = Math.max(0, Math.min(1, (window.innerHeight - r.top - masuk * 0.35) / (masuk * 0.65)));
       const e = p * p * (3 - 2 * p);
@@ -184,7 +189,11 @@ export function BumiFooter({ cincin, dok }: { cincin: Cincin; dok: DokFooter }) 
       /* Lengkung = MASKER radial sepusat (gaya-footer.css), bukan clip-path:
          tepinya bisa beralih halus dari garis tajam (mode biasa) ke memudar
          (mode bumi) lewat --lengkung-pudar yang dianimasikan. */
-      footer.style.setProperty("--lengkung-r", `${jari.toFixed(1)}px`);
+      const nilai = `${jari.toFixed(1)}px`;
+      if (nilai !== rLalu) {
+        footer.style.setProperty("--lengkung-r", nilai);
+        rLalu = nilai;
+      }
     };
     const minta = () => {
       if (!raf) raf = requestAnimationFrame(bentukLengkung);
@@ -436,6 +445,9 @@ export function BumiFooter({ cincin, dok }: { cincin: Cincin; dok: DokFooter }) 
     ioTerlihat.observe(el);
     const t0 = performance.now();
 
+    /* Hemat (2026-12-02): bola cukup 30 fps saat hanyut pelan; 60 fps hanya
+       selama diseret, berinersia, atau animasi masuk. */
+    let gambarLalu = 0;
     const bingkai = () => {
       raf = requestAnimationFrame(bingkai);
       const sekarang = performance.now();
@@ -476,6 +488,9 @@ export function BumiFooter({ cincin, dok }: { cincin: Cincin; dok: DokFooter }) 
       }
       const turunPx = (1 - naik) * R_BUMI * 0.45 * geo.pxPerSatuan;
       tataCincin(lebarPx, geo.puncakPx + turunPx, geo.rPx, simpang);
+      const sibuk = tekan?.aktif || Math.abs(laju) > 0.0005 || naik < 1 || pegasJalan;
+      if (!sibuk && sekarang - gambarLalu < 32) return;
+      gambarLalu = sekarang;
       gambar3d?.((sekarang - t0) / 1000, naik);
     };
 
@@ -486,11 +501,12 @@ export function BumiFooter({ cincin, dok }: { cincin: Cincin; dok: DokFooter }) 
       if (batal) return;
       let renderer: import("three").WebGLRenderer;
       try {
-        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "low-power" });
+        renderer = new THREE.WebGLRenderer({ antialias: window.devicePixelRatio < 1.5, alpha: true, powerPreference: "low-power" });
       } catch {
         return;
       }
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      /* 1,5× cukup tajam untuk tudung bola; 2× = 78% piksel lebih banyak. */
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       el.prepend(renderer.domElement);
 
@@ -526,12 +542,12 @@ export function BumiFooter({ cincin, dok }: { cincin: Cincin; dok: DokFooter }) 
       scene.add(grup);
 
       const bahan = new THREE.MeshPhongMaterial({ map: siang, normalMap: normal, shininess: 18 });
-      const bola = new THREE.Mesh(new THREE.SphereGeometry(R, 96, 96), bahan);
+      const bola = new THREE.Mesh(new THREE.SphereGeometry(R, 72, 72), bahan);
       bola.rotation.y = AWAL;
       grup.add(bola);
 
       const bahanAwan = new THREE.MeshLambertMaterial({ color: 0xffffff, alphaMap: awanTex, transparent: true, opacity: 0.55, depthWrite: false });
-      const awan = new THREE.Mesh(new THREE.SphereGeometry(R * 1.008, 96, 96), bahanAwan);
+      const awan = new THREE.Mesh(new THREE.SphereGeometry(R * 1.008, 56, 56), bahanAwan);
       awan.rotation.y = AWAL;
       grup.add(awan);
 
@@ -545,7 +561,7 @@ export function BumiFooter({ cincin, dok }: { cincin: Cincin; dok: DokFooter }) 
         vertexShader: "varying vec3 vN; void main(){ vN = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
         fragmentShader: "uniform vec3 warna; varying vec3 vN; void main(){ float i = pow(0.68 - dot(vN, vec3(0.0,0.0,1.0)), 4.0); gl_FragColor = vec4(warna, 1.0) * i * 0.75; }",
       });
-      const atmosfer = new THREE.Mesh(new THREE.SphereGeometry(R * 1.035, 96, 96), bahanAtmosfer);
+      const atmosfer = new THREE.Mesh(new THREE.SphereGeometry(R * 1.035, 48, 48), bahanAtmosfer);
       scene.add(atmosfer);
 
       /* Bintang berkelip di langit di atas cakrawala. */
@@ -676,9 +692,21 @@ export function BumiFooter({ cincin, dok }: { cincin: Cincin; dok: DokFooter }) 
         if (e.isIntersecting) {
           io.disconnect();
           bingkai();
-          mulai3d().catch(() => {
-            /* three gagal dimuat — menu & kartu tetap berfungsi. */
-          });
+          /* three (± 600 KB) + tekstur baru diunduh saat bumi benar-benar
+             tampil pertama kali, bukan sekadar footer mendekat (2026-12-02).
+             Pengunjung yang tak sampai ujung halaman tak membayarnya. */
+          let sudah = false;
+          const mulaiSekali = () => {
+            if (sudah || !footer?.hasAttribute("data-bumi")) return;
+            sudah = true;
+            moMuat.disconnect();
+            mulai3d().catch(() => {
+              /* three gagal dimuat — menu & kartu tetap berfungsi. */
+            });
+          };
+          const moMuat = new MutationObserver(mulaiSekali);
+          if (footer) moMuat.observe(footer, { attributes: true, attributeFilter: ["data-bumi"] });
+          mulaiSekali();
         }
       },
       { rootMargin: "600px 0px" },

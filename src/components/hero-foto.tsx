@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { FotoHero } from "@/content/hero-foto";
 
 /**
@@ -20,9 +20,20 @@ export function HeroFoto({ foto }: { foto: FotoHero[] }) {
   /* Indeks foto terjauh yang sudah boleh diunduh: foto berikutnya baru
      diminta tepat sebelum gilirannya, bukan semuanya sekaligus. */
   const [dimuat, setDimuat] = useState(0);
+  /* Hero di luar layar: zoom dijeda dan foto tidak berganti — tidak ada
+     kerja GPU untuk sesuatu yang tidak terlihat selama halaman digulir. */
+  const wadah = useRef<HTMLDivElement>(null);
+  const [diam, setDiam] = useState(false);
+  useEffect(() => {
+    const el = wadah.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setDiam(!e.isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || foto.length < 2) return;
+    if (diam || window.matchMedia("(prefers-reduced-motion: reduce)").matches || foto.length < 2) return;
     const tunda = window.setTimeout(() => setDimuat((d) => Math.max(d, 1)), 2500);
     const putar = window.setInterval(() => {
       setAktif((i) => {
@@ -35,10 +46,10 @@ export function HeroFoto({ foto }: { foto: FotoHero[] }) {
       window.clearTimeout(tunda);
       window.clearInterval(putar);
     };
-  }, [foto.length]);
+  }, [foto.length, diam]);
 
   return (
-    <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-[78vw] overflow-hidden bg-[#0b2948] md:inset-0 md:h-auto">
+    <div ref={wadah} data-hero-diam={diam ? "" : undefined} aria-hidden className="absolute inset-x-0 top-0 -z-10 h-[78vw] overflow-hidden bg-[#0b2948] md:inset-0 md:h-auto">
       {foto.map((f, i) =>
         i <= dimuat ? (
           // eslint-disable-next-line @next/next/no-img-element

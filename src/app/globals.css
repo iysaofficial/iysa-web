@@ -656,10 +656,17 @@ summary {
   opacity: 0;
   transition: opacity 2.4s ease-in-out;
   animation: hero-foto-gerak 40s ease-in-out infinite alternate;
-  will-change: transform, opacity;
+  /* Hanya foto yang tampil yang bergerak (2026-12-02): lima foto 1600 px
+     yang semuanya beranimasi = lima lapisan GPU besar tiap bingkai. Dijeda,
+     bukan dihentikan, jadi skalanya tidak melompat saat aktif lagi. */
+  animation-play-state: paused;
 }
 .hero-foto-aktif {
   opacity: 1;
+  animation-play-state: running;
+}
+[data-hero-diam] .hero-foto-aktif {
+  animation-play-state: paused;
 }
 @keyframes hero-foto-gerak {
   from { transform: scale(1.02); }
