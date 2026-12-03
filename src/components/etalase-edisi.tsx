@@ -146,7 +146,7 @@ function hitungLetak(cw: number, ch: number, u: { w: number; h: number }, fokus:
   };
 }
 
-function GambarFokus({ src, fokus, className, onSiap }: { src: string; fokus: Fokus; className?: string; onSiap?: () => void }) {
+function GambarFokus({ src, tampil, fokus, className, onSiap }: { src: string; /** Berkas yang dipajang bila beda dari `src` (salinan kecil = buram). */ tampil?: string; fokus: Fokus; className?: string; onSiap?: () => void }) {
   const bidang = useRef<HTMLDivElement>(null);
   const [letak, setLetak] = useState<ReturnType<typeof hitungLetak> | null>(null);
   const siapRef = useRef(onSiap);
@@ -182,13 +182,13 @@ function GambarFokus({ src, fokus, className, onSiap }: { src: string; fokus: Fo
     <div ref={bidang} className={`absolute inset-0 overflow-hidden ${className ?? ""}`}>
       {letak && (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={src} alt="" decoding="async" className="absolute max-w-none" style={letak} />
+        <img src={tampil ?? src} alt="" decoding="async" className="absolute max-w-none" style={letak} />
       )}
     </div>
   );
 }
 
-function LapisLatar({ p, masuk }: { p: PratinjauEdisi; masuk?: boolean }) {
+function LapisLatar({ p, masuk, onPenuh }: { p: PratinjauEdisi; masuk?: boolean; onPenuh?: () => void }) {
   const fokus = fokusFoto(p.gambar) ?? { x: 0.5, y: 0.4 };
   const [siap, setSiap] = useState(!masuk || !p.gambar);
   /* Dua bingkai: lapisan baru harus sempat DILUKIS dengan opacity 0 dulu,
@@ -202,6 +202,7 @@ function LapisLatar({ p, masuk }: { p: PratinjauEdisi; masuk?: boolean }) {
       aria-hidden
       className="absolute inset-0 -z-20 transition-opacity duration-[900ms] ease-out motion-reduce:transition-none"
       style={{ opacity: siap ? 1 : 0 }}
+      onTransitionEnd={(e) => { if (e.target === e.currentTarget) onPenuh?.(); }}
     >
       {p.gambar ? (
         /* Gambar 3/4 kiri, memudar bersih ke kanan; di layar lebar bidangnya
@@ -210,7 +211,7 @@ function LapisLatar({ p, masuk }: { p: PratinjauEdisi; masuk?: boolean }) {
         <div className="etalase-perspektif absolute inset-y-0 left-0 etalase-gambar-kiri">
           <div className="etalase-bidang absolute">
             <GambarFokus src={p.gambar} fokus={fokus} onSiap={tandai} />
-            <GambarFokus src={p.gambar} fokus={fokus} className="etalase-buram" />
+            <GambarFokus src={p.gambar} tampil={p.gambar.replace(/([?&]w=)\d+/, "$196")} fokus={fokus} className="etalase-buram" />
             {/* Penggelap ikut memudar bersama gambar, jadi sisi kanan = warna tema. */}
             <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(9,32,60,0.42)_0%,rgba(9,32,60,0.22)_30%,rgba(9,32,60,0.38)_60%,rgba(9,32,60,0.5)_100%)]" />
             <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[rgba(9,32,60,0.8)] to-transparent" />
@@ -248,12 +249,21 @@ export function EtalaseEdisi({
      tidak jalan bila pengguna memilih "kurangi gerak". */
   const [manual, setManual] = useState(false);
   const [jeda, setJeda] = useState(false);
+  /* Di luar layar: tidak berganti sendiri (tiap pergantian melukis latar besar). */
+  const [diLayar, setDiLayar] = useState(false);
   useEffect(() => {
-    if (ragam !== "latar" || manual || jeda || pratinjau.length < 2) return;
+    const el = jalur.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setDiLayar(e.isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
+  }, [jalur]);
+  useEffect(() => {
+    if (ragam !== "latar" || manual || jeda || !diLayar || pratinjau.length < 2) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const id = window.setInterval(() => pilih((aktif + 1) % pratinjau.length), 6000);
     return () => window.clearInterval(id);
-  }, [ragam, manual, jeda, aktif, pratinjau.length, pilih]);
+  }, [ragam, manual, jeda, diLayar, aktif, pratinjau.length, pilih]);
 
   /* Muat semua foto latar lebih dulu (saat peramban senggang), supaya
      pergantian kartu langsung memudar tanpa menunggu unduhan. */
@@ -301,7 +311,7 @@ export function EtalaseEdisi({
       {/* Latar: gambar jernih + salinan buram yang menebal ke kanan.
           Lapisan lama tetap di bawah, lapisan baru memudar masuk di atasnya. */}
       {lalu !== null && pratinjau[lalu] && <LapisLatar p={pratinjau[lalu]} />}
-      <LapisLatar key={aktif} p={p} masuk />
+      <LapisLatar key={aktif} p={p} masuk onPenuh={() => setLalu(null)} />
 
       <div className="shell relative grid w-full gap-6 py-12 md:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] lg:gap-8">
         {/* Kiri: info edisi aktif di atas bagian latar yang jernih. */}

@@ -447,48 +447,9 @@ summary {
 }
 
 /* ── Lapisan lambang 3D ─────────────────────────────────────────────
- *
- * Lambangnya melayang melintasi seluruh halaman, jadi ia pasti melewati
- * poster event yang penuh warna terang. Dengan pencampuran normal ia terbaca
- * sebagai noda di sana: cukup pekat untuk mengotori posternya, terlalu pucat
- * untuk dikenali sebagai lambang.
- *
- * `screen` membuatnya berperilaku seperti cahaya, bukan cat. Di atas latar
- * gelap ia menyala; begitu latarnya terang ia lenyap sendiri, karena screen
- * atas putih tetap putih. Jadi ia hanya muncul di tempat yang memang punya
- * ruang untuknya. Di tema terang logikanya dibalik dengan `multiply`, yang
- * memberi efek cap air setara.
- */
-.lapisan-atom {
-  mix-blend-mode: multiply;
-}
-
-:root[data-theme="dark"] .lapisan-atom {
-  mix-blend-mode: screen;
-}
-
-:root:not([data-theme="light"]) {
-  @media (prefers-color-scheme: dark) {
-    .lapisan-atom {
-      mix-blend-mode: screen;
-    }
-  }
-}
-
-/* Selagi lambang duduk di hero navy (HeroAtom `warnaHero`), multiply membuatnya
-   tenggelam dan screen membuatnya pucat — pakai campuran normal. */
-.lapisan-atom[data-di-hero="1"],
-:root[data-theme="dark"] .lapisan-atom[data-di-hero="1"] {
-  mix-blend-mode: normal;
-}
-
-:root:not([data-theme="light"]) {
-  @media (prefers-color-scheme: dark) {
-    .lapisan-atom[data-di-hero="1"] {
-      mix-blend-mode: normal;
-    }
-  }
-}
+ * Campuran NORMAL dengan kepekatan rendah (--atom-kabur), bukan multiply/screen
+ * (2026-12-03): mix-blend-mode pada lapisan `fixed` memaksa SELURUH halaman
+ * digabung ulang di GPU pada setiap bingkai gulir — beban terbesar di desktop. */
 
 /* ── Wordmark "IYSA" ────────────────────────────────────────────────
  *

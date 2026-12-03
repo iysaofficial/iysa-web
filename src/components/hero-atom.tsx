@@ -80,7 +80,7 @@ const URUTAN_LAPISAN = ["bola-badan", "teal", "coral", "navy", "bola-benua"];
  * dan tepat jenis jalur yang dulu melahirkan gelang umpan balik di berkas ini.
  * Angkanya di atas ukuran tampil terbesar, jadi tidak pernah terlihat lunak.
  */
-const RESOLUSI = 480;
+const RESOLUSI = 400;
 
 /** Ukuran dasar lambang saat mengambang, sebagai pecahan lebar layar. */
 const PECAHAN_SISI = 0.17;
@@ -189,9 +189,9 @@ export function HeroAtom({ className = "", warnaHero }: { className?: string; wa
           alpha: true,
           antialias: true,
           powerPreference: "low-power",
-          /* Isi kanvas dibuang tiap kali dikomposit kalau ini false, jadi satu
-             bingkai yang terlewat meninggalkan kanvas kosong permanen. */
-          preserveDrawingBuffer: true,
+          /* false: peramban tetap memajang gambar terakhir sampai digambar lagi;
+             true berarti menyalin penyangga tiap bingkai (2026-12-03). */
+          preserveDrawingBuffer: false,
         });
       } catch {
         return;
@@ -205,7 +205,7 @@ export function HeroAtom({ className = "", warnaHero }: { className?: string; wa
       kanvas.style.display = "block";
       /* 1,5× cukup tajam untuk lambang selebar ±480 px, dan separuh lebih
          ringan dari 2× (piksel yang dirender turun ±44%) — 2026-12-02. */
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.25));
       /* Sekali saja, dan tidak pernah lagi. `false` = jangan tulis gaya —
          ukuran tampilnya diatur CSS di lapisan pembungkus. */
       renderer.setSize(RESOLUSI, RESOLUSI, false);
@@ -446,15 +446,15 @@ export function HeroAtom({ className = "", warnaHero }: { className?: string; wa
       /* Hanya tulis gaya yang BERUBAH (2026-12-02): menulis width/height tiap
          bingkai — walau nilainya sama — membuat peramban menghitung ulang gaya
          & tata letak setiap bingkai selama digulir. */
-      let gayaLalu = { t: "", w: "", o: "" };
+      let gayaLalu = { t: "", o: "" };
       const pasang = (x: number, y: number, sisi: number, kabur: number) => {
-        const t = `translate3d(${Math.round(x)}px, ${Math.round(y)}px, 0)`;
-        const w = `${Math.round(sisi)}px`;
+        /* Ukuran lewat scale, bukan width/height: tanpa tata letak & tanpa
+           mengubah ukuran lapisan GPU selama digulir. */
+        const t = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${(sisi / RESOLUSI).toFixed(4)})`;
         const o = kabur.toFixed(2);
         if (t !== gayaLalu.t) layer.style.transform = t;
-        if (w !== gayaLalu.w) { layer.style.width = w; layer.style.height = w; }
         if (o !== gayaLalu.o) layer.style.opacity = o;
-        gayaLalu = { t, w, o };
+        gayaLalu = { t, o };
         // Penyangga gambar TIDAK disentuh di sini — lihat catatan di RESOLUSI.
       };
 
@@ -508,14 +508,18 @@ export function HeroAtom({ className = "", warnaHero }: { className?: string; wa
           Math.abs(tujuanX - kiniX) > 1e-3 ||
           Math.abs(tujuanY - kiniY) > 1e-3;
         if (!bergerak && kini - lalu < 33) return;
-        lalu = kini;
         kemajuanLalu = kemajuan;
 
+        /* Letaknya tiap bingkai (murah: satu transform); objek 3D-nya digambar
+           paling banyak 30×/detik, juga saat digulir — WebGL adalah beban
+           terbesar halaman ini di desktop (2026-12-03). */
         tempatkan(kemajuan);
+        if (kini - lalu < 30) return;
+        lalu = kini;
 
         // Redam menuju sudut gulir supaya putarannya mulus, bukan menyentak
         // mengikuti tiap kejadian gulir.
-        putarGulir += (kemajuan * Math.PI * 4 - putarGulir) * 0.08;
+        putarGulir += (kemajuan * Math.PI * 4 - putarGulir) * 0.15;
         akar.rotation.y = putarGulir + kini * 0.00008;
 
         /* ── Warna mengikuti gulir ─────────────────────────────────────
@@ -539,8 +543,8 @@ export function HeroAtom({ className = "", warnaHero }: { className?: string; wa
 
            Miring mengikuti kursor tetap ditumpuk di atasnya, jadi ia masih
            membalas gerakan tetikus. */
-        kiniX += (tujuanX - kiniX) * 0.05;
-        kiniY += (tujuanY - kiniY) * 0.05;
+        kiniX += (tujuanX - kiniX) * 0.1;
+        kiniY += (tujuanY - kiniY) * 0.1;
         akar.rotation.x = kiniX + Math.sin(putarGulir * 0.5) * 0.34;
         akar.rotation.z = kiniY + Math.cos(putarGulir * 0.33) * 0.2;
 
@@ -616,8 +620,8 @@ export function HeroAtom({ className = "", warnaHero }: { className?: string; wa
       <div
         ref={lapisan}
         aria-hidden
-        className="lapisan-atom pointer-events-none fixed top-0 left-0 z-20 will-change-transform"
-        style={{ width: 0, height: 0 }}
+        className="lapisan-atom pointer-events-none fixed top-0 left-0 z-20 origin-top-left will-change-transform"
+        style={{ width: RESOLUSI, height: RESOLUSI }}
       />
     </>
   );
