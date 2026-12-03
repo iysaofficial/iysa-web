@@ -80,13 +80,18 @@ export default async function SitusAfiliasi({ params }: P) {
 
   const kini = hariIni();
   const selesai = Boolean(s.selesai && s.selesai < kini);
-  const status = s.dibuka ? "Registration is open" : selesai || (s.tutup && s.tutup < kini) ? "Registration is closed" : "Registration opens soon";
+  /* Pendaftaran & guidebook: keputusan tampil dibaca peramban langsung dari
+     dasbor (status.js), jadi togel berlaku seketika tanpa menunggu ISR. Seri
+     yang belum di-pin tidak punya formulir, jadi selalu tampil tertutup. */
+  const tutup = selesai || (s.tutup && s.tutup < kini) ? "Registration is closed" : "Registration opens soon";
   const sisa = s.dibuka && s.tutup >= kini ? Math.round((Date.parse(s.tutup) - Date.parse(kini)) / 86_400_000) : null;
   const nav = [
     s.latar.length > 0 && ["about", "About"],
     s.kategori.length > 0 && ["categories", "Categories"],
     s.agenda.length > 0 && ["timeline", "Timeline"],
     s.paket.length > 0 && ["fees", "Fees"],
+    s.adaFoto && ["gallery", "Gallery"],
+    s.edisi.length > 0 && ["editions", "Editions"],
     ["contact", "Contact"],
   ].filter(Boolean) as [string, string][];
   const wa = (s.whatsapp || WA).replace(/\D/g, "");
@@ -111,7 +116,8 @@ export default async function SitusAfiliasi({ params }: P) {
           </nav>
           <div className="header-cta">
             {s.dipin && <button type="button" className="btn btn-line btn-sm hide-sm" data-iysa-panduan={s.akronim} data-iysa-tampil="guidebook">Guidebook</button>}
-            <a href={s.dibuka ? "#registration" : "#contact"} className="btn btn-primary btn-sm">{s.dibuka ? "Register" : "Ask us"}</a>
+            {s.dipin && <a href="#registration" className="btn btn-primary btn-sm" data-iysa-tampil="dibuka">Register</a>}
+            <a href="#contact" className="btn btn-primary btn-sm" data-iysa-tampil={s.dipin ? "ditutup" : undefined}>Ask us</a>
           </div>
         </div>
       </header>
@@ -127,9 +133,12 @@ export default async function SitusAfiliasi({ params }: P) {
               <div>
                 <h1 className={`hero-title ${judul.length > 34 ? "panjang" : ""}`}>{judul}</h1>
                 <div className="hero-cta">
-                  {s.dibuka && <a href="#registration" className="btn btn-primary">Register your team</a>}
+                  {s.dipin && <a href="#registration" className="btn btn-primary" data-iysa-tampil="dibuka">Register your team</a>}
                   {s.dipin && (
                     <button type="button" className="btn btn-line" data-iysa-panduan={s.akronim} data-iysa-tampil="guidebook">Read the guidebook</button>
+                  )}
+                  {s.tnc && (
+                    <button type="button" className="btn btn-line" data-iysa-panduan={s.akronim} data-iysa-panduan-jenis="tnc">Terms &amp; Conditions</button>
                   )}
                   {s.agenda.length > 0 && <a href="#timeline" className="btn btn-line">See the schedule</a>}
                 </div>
@@ -146,8 +155,9 @@ export default async function SitusAfiliasi({ params }: P) {
                   {s.lokasi && <div className="spec-row"><dt>Venue</dt><dd>{s.lokasi}</dd></div>}
                   {s.jenjang.length > 0 && <div className="spec-row"><dt>Open to</dt><dd>{s.jenjang.map((j) => JENJANG[j] ?? j).join(", ")}</dd></div>}
                   <div className="spec-status">
-                    <p className={`status ${s.dibuka ? "open" : "soon"}`}>{status}</p>
-                    {sisa !== null && <p className="countdown"><b>{sisa}</b><span>day{sisa === 1 ? "" : "s"} until the registration deadline</span></p>}
+                    {s.dipin && <p className="status open" data-iysa-tampil="dibuka">Registration is open</p>}
+                    <p className="status soon" data-iysa-tampil={s.dipin ? "ditutup" : undefined}>{tutup}</p>
+                    {sisa !== null && <p className="countdown" data-iysa-tampil="dibuka"><b>{sisa}</b><span>day{sisa === 1 ? "" : "s"} until the registration deadline</span></p>}
                   </div>
                 </dl>
               </div>
@@ -238,8 +248,30 @@ export default async function SitusAfiliasi({ params }: P) {
           </section>
         )}
 
-        {s.dibuka && (
-          <section id="registration" className="section">
+        {s.adaFoto && (
+          <section id="gallery" className="section section-alt">
+            <div className="shell">
+              <Kepala label="Gallery" judul="Moments" />
+              <div data-iysa-dokumentasi={s.akronim.toLowerCase()} data-iysa-bahasa="en" style={{ marginTop: 32 }} />
+            </div>
+          </section>
+        )}
+
+        {s.edisi.length > 0 && (
+          <section id="editions" className="section">
+            <div className="shell sec">
+              <Kepala label="Editions" judul="Previous editions" />
+              <ul className="awards">
+                {s.edisi.map((e) => (
+                  <li key={e.tahun}><strong>{e.tahun}</strong><span>{[e.nama, e.mulai && rentang(e.mulai, e.selesai), e.lokasi].filter(Boolean).join(" · ")}</span></li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
+
+        {s.dipin && (
+          <section id="registration" className="section" data-iysa-tampil="dibuka">
             <div className="shell narrow">
               <Kepala label="Registration" judul="Register your team" />
               <div data-iysa-daftar={s.akronim.toLowerCase()} data-iysa-bahasa="en" className="form-wrap" style={{ marginTop: 32 }} />
@@ -275,7 +307,8 @@ export default async function SitusAfiliasi({ params }: P) {
           <script src={`${EMBED}/kurasi.js`} data-iysa-kurasi={s.akronim.toLowerCase()} defer />
           <script src={`${EMBED}/panduan.js`} defer />
           <script src={`${EMBED}/status.js`} data-iysa-seri={s.akronim} defer />
-          {s.dibuka && <script src={`${EMBED}/daftar.js`} defer />}
+          <script src={`${EMBED}/daftar.js`} defer />
+          {s.adaFoto && <script src={`${EMBED}/dokumentasi.js`} defer />}
         </>
       )}
     </>

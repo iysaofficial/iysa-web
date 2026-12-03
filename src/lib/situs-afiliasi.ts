@@ -16,6 +16,7 @@ export type Agenda = { judul: string; tanggal: string; jalur: string; lokasi: st
 export type Paket = { id: string; nama: string; harga: number; asal: string; manfaat: string[]; mode_harga: string };
 export type Kategori = { id: string; nama: string; keterangan: string };
 export type Award = { nama: string; keterangan: string };
+export type Edisi = { tahun: string; nama: string; banner: string | null; mulai: string; selesai: string; lokasi: string };
 export type Situs = {
   akronim: string; nama: string; tahun: string;
   logo: string | null; banner: string | null;
@@ -27,6 +28,12 @@ export type Situs = {
   jenjang: string[];
   surel: string; whatsapp: string;
   lembaga: { nama: string; logo: string | null } | null;
+  /** Syarat & Ketentuan tersedia di dasbor (dibuka lewat panduan.js). */
+  tnc: boolean;
+  /** Edisi lain seri ini, terbaru dulu. */
+  edisi: Edisi[];
+  /** Ada foto dokumentasi di dasbor → galeri `dokumentasi.js`. */
+  adaFoto: boolean;
 };
 
 async function ambil<T>(jalur: string): Promise<T | null> {
@@ -53,13 +60,16 @@ type EdisiKalender = {
 
 type SeriAfiliasi = {
   akronim: string; kunci: string; nama: string; keterangan: string; logo: string | null;
-  edisi: { tahun: string; nama: string; logo: string | null; banner: string | null; mulai: string; selesai: string; moda: string; lokasi: string }[];
+  edisi: (Edisi & { logo: string | null; moda: string })[];
 };
 
 /** Data situs; ruas yang kosong di edisi dilengkapi data serinya (logo, keterangan, banner). */
 export async function ambilSitus(label: string): Promise<Situs | null> {
   const kunci = kunciSeri(label);
-  const [s, daftar] = await Promise.all([situsEdisi(label), ambil<{ seri: SeriAfiliasi[] }>("/_afiliasi")]);
+  const [dasar, daftar] = await Promise.all([situsEdisi(label), ambil<{ seri: SeriAfiliasi[] }>("/_afiliasi")]);
+  const akronim = dasar?.akronim;
+  const album = akronim ? await ambil<{ album: { foto: unknown[] }[] }>(`/_dokumentasi?akronim=${encodeURIComponent(akronim)}`) : null;
+  const s = dasar && { ...dasar, adaFoto: Boolean(album?.album.some((a) => a.foto.length > 0)) };
   const seri = daftar?.seri.find((x) => x.kunci === kunci);
   if (!seri) return s;
   const e = seri.edisi.find((x) => !s || x.tahun === s.tahun) ?? null;
@@ -68,6 +78,7 @@ export async function ambilSitus(label: string): Promise<Situs | null> {
     return {
       ...s, logo: logoAjang(s.logo) ?? logoAjang(seri.logo), banner: s.banner ?? e?.banner ?? null, lokasi: s.lokasi || (e?.lokasi ?? ""),
       latar: s.latar.length ? s.latar : latar,
+      edisi: seri.edisi.filter((x) => x.tahun !== s.tahun),
     };
   }
   /* Ditandai afiliasi tapi belum di-pin dan belum punya agenda. */
@@ -75,7 +86,7 @@ export async function ambilSitus(label: string): Promise<Situs | null> {
     akronim: seri.akronim, nama: e?.nama || seri.nama, tahun: e?.tahun ?? "", logo: logoAjang(e?.logo ?? null) ?? logoAjang(seri.logo), banner: e?.banner ?? null,
     mulai: e?.mulai ?? "", selesai: e?.selesai ?? "", tutup: "", moda: e?.moda ?? "", lokasi: e?.lokasi ?? "",
     dibuka: false, dipin: false, latar, tujuan: [], agenda: [], kategori: [], paket: [], awards: [], jenjang: [],
-    surel: "", whatsapp: "", lembaga: null,
+    surel: "", whatsapp: "", lembaga: null, tnc: false, adaFoto: false, edisi: seri.edisi.slice(1),
   };
 }
 
@@ -89,7 +100,7 @@ async function situsEdisi(label: string): Promise<Situs | null> {
 
   if (pin) {
     const d = await ambil<{ sections?: { key: string; isi: unknown }[] }>(
-      `/${encodeURIComponent(pin.akronim)}?lang=en&sections=identitas,jadwal_kegiatan,timeline,pendaftaran,awards`,
+      `/${encodeURIComponent(pin.akronim)}?lang=en&sections=identitas,jadwal_kegiatan,timeline,pendaftaran,awards,guidebook`,
     );
     const s = Object.fromEntries((d?.sections ?? []).map((x) => [x.key, x.isi])) as Record<string, never>;
     /* eslint-disable-next-line @typescript-eslint/no-explicit-any */
@@ -107,6 +118,8 @@ async function situsEdisi(label: string): Promise<Situs | null> {
         kategori: reg.kategori ?? [], paket: reg.paket ?? [], awards: (s.awards as unknown as Award[]) ?? [],
         jenjang: reg.jenjang ?? [],
         surel: id.kontak?.surel ?? "", whatsapp: id.kontak?.whatsapp ?? "", lembaga: id.lembaga,
+        /* eslint-disable-next-line @typescript-eslint/no-explicit-any */
+        tnc: Boolean((s.guidebook as any)?.berkas?.some((b: { jenis: string }) => b.jenis === "tnc")), edisi: [], adaFoto: false,
       };
     }
   }
@@ -120,5 +133,6 @@ async function situsEdisi(label: string): Promise<Situs | null> {
     dibuka: false, dipin: false, latar: [], tujuan: [],
     agenda: e.agenda.filter((a) => a.jenis === "penting").map((a) => ({ judul: a.judul, tanggal: a.tanggal, jalur: a.jalur, lokasi: a.lokasi })),
     kategori: [], paket: [], awards: [], jenjang: [], surel: "", whatsapp: "", lembaga: null,
+    tnc: false, edisi: [], adaFoto: false,
   };
 }
