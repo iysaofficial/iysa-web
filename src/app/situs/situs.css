@@ -1,9 +1,8 @@
 /* ════════════════════════════════════════════════════════════════════
-   Situs afiliasi (subdomain iysa.or.id) — mengikuti situs NSPC
-   (nspc.or.id, 2026-12-03, permintaan Pras): kepala dan hero hitam, baris
-   penyelenggara putih, seksi putih/hitam berselang, pita biru, kaki hitam.
-   Huruf Source Serif 4 / Plus Jakarta Sans / JetBrains Mono. Tanpa gradasi,
-   bayangan, atau mode gelap sistem — bidang gelap memakai kelas `.gelap`.
+   Situs afiliasi (subdomain iysa.or.id) — susunan dan huruf situs NSPC
+   (nspc.or.id), tapi TERANG seluruhnya (2026-12-03, permintaan Pras): putih
+   dan biru es berselang, pita biru, aksen biru NSPC. Tanpa bidang hitam dan
+   tanpa mode gelap sistem. Salinannya dipakai situs AIGC (aigc-official).
    ════════════════════════════════════════════════════════════════════ */
 :root {
   /* palet situs NSPC: biru, hitam, putih es, sian — warna rata */
@@ -318,25 +317,18 @@ button { font: inherit; color: inherit; }
 .fee { box-shadow: 0 0 0 1px var(--rule); }
 
 /* ── gaya NSPC ────────────────────────────────────────────────────── */
-html { scroll-padding-top: 88px; }
-.gelap {
-  --paper: #02070a; --paper-2: #0b1418; --ink: #fcffff; --ink-2: rgb(252 255 255 / .8);
-  --ink-muted: rgb(252 255 255 / .62); --rule: #1d2b33; --rule-strong: #fcffff;
-  --accent: #8ee5ff; --accent-ink: #02070a; --ok: #8ee5ff;
-  background: var(--paper); color: var(--ink);
-}
+html { scroll-padding-top: 88px; color-scheme: light; }
 .es { background: var(--paper-2); }
 .btn { font-weight: 600; }
 .btn-sm { white-space: nowrap; }
 .btn-primary, .btn-primary:hover { background: var(--biru); border-color: var(--biru); color: #fcffff; }
 .btn-primary:hover { background: var(--biru-tua); border-color: var(--biru-tua); }
-.btn-mati, .btn-mati:hover { background: #0b3a54; border-color: #0b3a54; color: rgb(252 255 255 / .72); cursor: not-allowed; }
-.gelap .btn-line { border-color: rgb(252 255 255 / .55); }
+.btn-mati, .btn-mati:hover { background: #e1edf4; border-color: #e1edf4; color: #4a5b66; cursor: not-allowed; }
 
 .header-row { height: 72px; gap: 16px; }
 .nav { gap: 2px; margin-left: 8px; margin-right: auto; align-items: center; }
 .nav a, .nav summary { padding: 10px 11px; font-size: 14.5px; font-weight: 600; color: var(--ink); border: 0; cursor: pointer; white-space: nowrap; }
-.nav > a:hover, .nav summary:hover, .nav details[open] > summary { color: var(--cyan); }
+.nav > a:hover, .nav summary:hover, .nav details[open] > summary { color: var(--accent); }
 .turun { position: relative; }
 .turun summary { list-style: none; }
 .turun summary::-webkit-details-marker { display: none; }
@@ -346,16 +338,18 @@ html { scroll-padding-top: 88px; }
   display: flex; justify-content: space-between; gap: 16px; width: 100%; padding: 11px 16px; text-align: left;
   background: none; border: 0; font-size: 14.5px; font-weight: 600; color: var(--ink); text-decoration: none; cursor: pointer;
 }
-.turun-isi a:hover, .turun-isi button:hover { background: var(--paper-2); color: var(--cyan); }
+.turun-isi a:hover, .turun-isi button:hover { background: var(--paper-2); color: var(--accent); }
 .turun-isi span.butir { color: var(--ink-muted); cursor: default; }
-.turun-isi small { font-family: var(--font-mono), monospace; font-size: 11px; font-weight: 400; color: var(--cyan); }
+.turun-isi small { font-family: var(--font-mono), monospace; font-size: 11px; font-weight: 400; color: var(--accent); }
 .mnav summary { border-color: var(--rule); }
 .mnav .turun-isi { position: fixed; top: 72px; left: 0; right: 0; max-height: calc(100dvh - 72px); overflow-y: auto; border-width: 0 0 1px; padding: 8px 4px 20px; }
 .mnav .turun-isi > * { min-height: 46px; align-items: center; }
-.brand-event-logo { margin-left: 0; background: #fcffff; padding: 4px 8px; }
+.brand-event-logo { margin-left: 0; }
 .brand-text strong { font-size: 22px; letter-spacing: 0; }
 
-.hero-title em { color: var(--cyan); }
+.hero { background: var(--paper-2); }
+.hero-title em { color: var(--biru); }
+.footer { background: var(--paper-2); }
 .status.soon::before { background: var(--biru); }
 .spec dt { font-size: 11.5px; }
 
@@ -382,12 +376,12 @@ html { scroll-padding-top: 88px; }
 .pita .hero-cta { margin-top: 28px; }
 .pita .btn-line { color: #fcffff; border-color: rgb(252 255 255 / .8); }
 .pita .btn-line:hover { background: #fcffff; color: var(--biru-tua); }
-.pita .btn-primary { background: #02070a; border-color: #02070a; }
-.pita .btn-primary:hover { background: #fcffff; border-color: #fcffff; color: #02070a; }
+.pita .btn-primary { background: #fcffff; border-color: #fcffff; color: var(--biru-tua); }
+.pita .btn-primary:hover { background: var(--biru-tua); border-color: var(--biru-tua); color: #fcffff; }
 
 .footer-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 2fr) minmax(0, 3fr) minmax(0, 1.5fr); gap: 40px; padding-bottom: 48px; }
 .footer-col a { overflow-wrap: anywhere; }
-.footer-col a:hover { color: var(--cyan); }
+.footer-col a:hover { color: var(--accent); }
 .footer-bottom { margin-top: 0; font-family: var(--font-mono), monospace; font-size: 12px; }
 @media (max-width: 1100px) { .nav { display: none; } .mnav { display: block; } .header-cta { margin-left: auto; } }
 @media (max-width: 1000px) { .footer-grid { grid-template-columns: 1fr 1fr; } }

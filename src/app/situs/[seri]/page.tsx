@@ -97,13 +97,13 @@ export default async function SitusAfiliasi({ params }: P) {
   ].filter(Boolean) as [string, string][];
   /* Baris menu desktop muat ±6 pilihan; sisanya tetap ada di menu ponsel. */
   const navDesktop = nav.length > 6 ? nav.filter(([h]) => h !== "fees" && h !== "awards") : nav;
-  /* Seksi putih dan hitam berselang seperti NSPC, apa pun yang kosong di
+  /* Seksi putih dan biru es berselang, apa pun yang kosong di
      dasbor. Galeri dan formulir (embed dasbor) selalu di bidang putih. */
   const bidang: Record<string, string> = {};
-  let gelap = true;
+  let es = true;
   for (const [id] of nav) {
-    gelap = !gelap && id !== "gallery";
-    bidang[id] = gelap ? "section gelap" : "section";
+    es = !es && id !== "gallery";
+    bidang[id] = es ? "section es" : "section";
   }
   const wa = (s.whatsapp || WA).replace(/\D/g, "");
   const surel = s.surel || SUREL;
@@ -123,7 +123,7 @@ export default async function SitusAfiliasi({ params }: P) {
 
   return (
     <>
-      <header className="header gelap">
+      <header className="header">
         <div className="shell header-row">
           <a href="#top" className="brand" aria-label={`${s.akronim} home`}>
             {s.logo ? (
@@ -156,7 +156,7 @@ export default async function SitusAfiliasi({ params }: P) {
       </header>
 
       <main id="top">
-        <section className="hero gelap">
+        <section className="hero">
           <div className="shell">
             <div className="hero-top">
               <p className="label">{penyelenggara}</p>
@@ -354,7 +354,7 @@ export default async function SitusAfiliasi({ params }: P) {
         </section>
       </main>
 
-      <footer id="contact" className="footer gelap">
+      <footer id="contact" className="footer">
         <div className="shell">
           <div className="footer-grid">
             <div>
