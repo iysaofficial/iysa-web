@@ -44,7 +44,8 @@ function IkonGlobe() {
   );
 }
 
-export async function EdisiDashboardKartu({ edisi }: { edisi: EdisiDashboard }) {
+/** `situsKartu`: seluruh kartu membuka situs ini (event afiliasi), bukan halaman seri. */
+export async function EdisiDashboardKartu({ edisi, situsKartu }: { edisi: EdisiDashboard; situsKartu?: string }) {
   const t = await getTranslations("events");
   const f = await getFormatter();
 
@@ -139,9 +140,16 @@ export async function EdisiDashboardKartu({ edisi }: { edisi: EdisiDashboard }) 
             {edisi.akronim} <span className="font-normal text-[var(--ink-faint)]">{edisi.tahun}</span>
           </p>
           <h3 className="mt-2 font-serif text-[18px] leading-snug text-[var(--ink)]">
-            <Link href={`${hrefSeri}/${edisi.tahun}`} className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none">
-              {edisi.nama}
-            </Link>
+            {situsKartu ? (
+              /* <a> biasa: situs afiliasi berlayout akar sendiri, di luar [locale]. */
+              <a href={situsKartu} className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none">
+                {edisi.nama}
+              </a>
+            ) : (
+              <Link href={`${hrefSeri}/${edisi.tahun}`} className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none">
+                {edisi.nama}
+              </Link>
+            )}
           </h3>
         </div>
 
@@ -183,7 +191,7 @@ export async function EdisiDashboardKartu({ edisi }: { edisi: EdisiDashboard }) 
                   hanya untuk ajang yang formulirnya memang dilayani di sana.
                   `relative z-10` supaya tombol ini menang atas tautan kartu. */}
               <a
-                href={hrefDaftar ?? hrefSeri}
+                href={situsKartu ?? hrefDaftar ?? hrefSeri}
                 className="tombol tombol-kecil z-10"
               >
                 {t("register")}
@@ -192,7 +200,7 @@ export async function EdisiDashboardKartu({ edisi }: { edisi: EdisiDashboard }) 
             </>
           ) : (
             <span className="tautan-elektron pemicu-elektron text-[13.5px]">
-              {t("allEditions")}
+              {situsKartu ? t("visitSite") : t("allEditions")}
               <Elektron />
             </span>
           )}

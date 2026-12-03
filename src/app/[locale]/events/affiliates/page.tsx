@@ -3,19 +3,24 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import { PageHeader, Section, MoreLink } from "@/components/ui";
 import { EventCard } from "@/components/event-card";
+import { EdisiDashboardKartu, KisiKartuEdisi } from "@/components/edisi-dashboard-kartu";
 import { PenyaringDaftar, KosongSaring } from "@/components/penyaring-daftar";
-import { atributEvent, opsiTahun } from "@/lib/atribut-saring";
+import { atributEvent, atributEdisi, opsiTahun } from "@/lib/atribut-saring";
 import { pageMetadata } from "@/lib/seo";
 import { eventsByOrigin } from "@/lib/data";
 import { statusEvent } from "@/lib/event-seri";
 import { tahunEvent } from "@/lib/teks-event";
+import { daftarAfiliasi } from "@/lib/event-afiliasi";
+
+/* Daftar dari dasbor (seri bertanda "Event afiliasi"), disegarkan tiap 5 menit. */
+export const revalidate = 300;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "events" });
-  const p = await getTranslations({ locale, namespace: "partners" });
-  return pageMetadata({ locale, path: "/events/affiliates", title: p("title"), description: t("affiliateNote"),
-    og: { eyebrow: "IYSA", heading: p("title") } });
+  const n = await getTranslations({ locale, namespace: "nav" });
+  return pageMetadata({ locale, path: "/events/affiliates", title: n("affiliateEvents"), description: t("affiliateLead"),
+    og: { eyebrow: "IYSA", heading: n("affiliateEvents") } });
 }
 
 export default async function AffiliateEventsPage({ params }: { params: Promise<{ locale: Locale }> }) {
@@ -23,16 +28,23 @@ export default async function AffiliateEventsPage({ params }: { params: Promise<
   setRequestLocale(locale);
   const t = await getTranslations("events");
   const p = await getTranslations("partners");
-  // Saring duplikat E-NNOVATE 2025 (legacyId 1 dan 5 memiliki judul, tanggal, dan poster identik)
+  const n = await getTranslations("nav");
+  const dasbor = await daftarAfiliasi();
+
+  /* Arsip lama hanya cadangan bila dasbor tak terjangkau.
+     Saring duplikat E-NNOVATE 2025 (legacyId 4 dan 5 memiliki judul dan tanggal identik). */
   const items = eventsByOrigin("affiliate").filter(
     (e) => e.slug !== "international-innovation-summit-2025-e-nnovate-2",
   );
   const kini = new Date();
 
   /* Faset hanya memuat nilai yang benar-benar ada di daftar ini. */
-  const level = new Set<string | null>(items.map((e) => e.level));
-  const mode = new Set<string | null>(items.map((e) => e.mode));
-  const status = new Set<string>(items.map((e) => statusEvent(e, kini)));
+  const level = new Set<string | null>(dasbor ? dasbor.map((x) => x.edisi.lingkup) : items.map((e) => e.level));
+  const mode = new Set<string | null>(dasbor ? dasbor.map((x) => (x.edisi.moda === "offline" ? "onsite" : x.edisi.moda)) : items.map((e) => e.mode));
+  const status = new Set<string>(dasbor
+    ? dasbor.map((x) => (x.edisi.pendaftaranDibuka ? "terbuka" : x.edisi.status === "selesai" ? "selesai" : "akan"))
+    : items.map((e) => statusEvent(e, kini)));
+  const jumlah = dasbor ? dasbor.length : items.length;
   const saring = [
     { kunci: "status", label: "Status", opsi: [
       { nilai: "terbuka", label: t("statusRegOpen") },
@@ -48,7 +60,7 @@ export default async function AffiliateEventsPage({ params }: { params: Promise<
       { nilai: "onsite", label: t("modeOnsite") },
       { nilai: "hybrid", label: t("modeHybrid") },
     ].filter((o) => mode.has(o.nilai)) },
-    { kunci: "year", label: locale === "en" ? "Year" : "Tahun", opsi: opsiTahun(...items.map((e) => tahunEvent(e.title))) },
+    { kunci: "year", label: locale === "en" ? "Year" : "Tahun", opsi: opsiTahun(...(dasbor ? dasbor.map((x) => x.edisi.tahun) : items.map((e) => tahunEvent(e.title)))) },
   ].filter((g) => g.opsi.length > 1);
 
   return (
@@ -56,20 +68,26 @@ export default async function AffiliateEventsPage({ params }: { params: Promise<
       <PageHeader ikon="handshake"
         jejak={[{ label: t("title"), href: "/events" }]}
         eyebrow={t("eyebrow")}
-        title={p("title")}
-        lead={t("affiliateNote")}
-        count={items.length}
-        countLabel={t("count", { count: items.length })}
+        title={n("affiliateEvents")}
+        lead={t("affiliateLead")}
+        count={jumlah}
+        countLabel={t("count", { count: jumlah })}
         bawah={<PenyaringDaftar wadah="daftar-event-afiliasi" placeholder={t("searchPlaceholder")} grup={saring} />}
       />
       <Section action={<MoreLink href="/partners">{p("backToPartners")}</MoreLink>}>
         <div id="daftar-event-afiliasi">
           <KosongSaring teks={t("empty")} />
-          <ul className="grid muncul-anak gap-4 lg:gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {items.map((e) => (
-              <li key={e.slug} className="flex" {...atributEvent(e, kini)}><EventCard event={e} /></li>
-            ))}
-          </ul>
+          <KisiKartuEdisi jumlah={jumlah}>
+            {dasbor
+              ? dasbor.map((x) => (
+                  <li key={x.edisi.id} className="flex" {...atributEdisi(x.edisi)}>
+                    <EdisiDashboardKartu edisi={x.edisi} situsKartu={x.situs} />
+                  </li>
+                ))
+              : items.map((e) => (
+                  <li key={e.slug} className="flex" {...atributEvent(e, kini)}><EventCard event={e} /></li>
+                ))}
+          </KisiKartuEdisi>
         </div>
       </Section>
     </>

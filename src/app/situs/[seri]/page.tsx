@@ -121,7 +121,7 @@ export default async function SitusAfiliasi({ params }: P) {
           <div className="shell">
             <div className="hero-top">
               <p className="label">IYSA affiliated event</p>
-              <p className="label">{s.tahun} edition{MODA[s.moda] ? ` · ${MODA[s.moda]}` : ""}</p>
+              <p className="label">{s.tahun && `${s.tahun} edition`}{MODA[s.moda] ? ` · ${MODA[s.moda]}` : ""}</p>
             </div>
             <div className="hero-main">
               <div>

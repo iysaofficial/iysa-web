@@ -39,6 +39,9 @@ async function ambil<T>(jalur: string): Promise<T | null> {
   }
 }
 
+/** Logo lembaga (IYSA) yang terpasang sebagai logo seri bukan logo ajang afiliasinya. */
+export const logoAjang = (u: string | null) => (u && !/\/(organizations|lembaga)\//.test(u) ? u : null);
+
 export const kunciSeri = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
 const pecah = (s: unknown, p: RegExp) => String(s ?? "").split(p).map((x) => x.trim()).filter(Boolean);
 
@@ -48,7 +51,35 @@ type EdisiKalender = {
   agenda: { tanggal: string; judul: string; jenis: string; jalur: string; lokasi: string }[];
 };
 
+type SeriAfiliasi = {
+  akronim: string; kunci: string; nama: string; keterangan: string; logo: string | null;
+  edisi: { tahun: string; nama: string; logo: string | null; banner: string | null; mulai: string; selesai: string; moda: string; lokasi: string }[];
+};
+
+/** Data situs; ruas yang kosong di edisi dilengkapi data serinya (logo, keterangan, banner). */
 export async function ambilSitus(label: string): Promise<Situs | null> {
+  const kunci = kunciSeri(label);
+  const [s, daftar] = await Promise.all([situsEdisi(label), ambil<{ seri: SeriAfiliasi[] }>("/_afiliasi")]);
+  const seri = daftar?.seri.find((x) => x.kunci === kunci);
+  if (!seri) return s;
+  const e = seri.edisi.find((x) => !s || x.tahun === s.tahun) ?? null;
+  const latar = pecah(seri.keterangan, /\n+/);
+  if (s) {
+    return {
+      ...s, logo: logoAjang(s.logo) ?? logoAjang(seri.logo), banner: s.banner ?? e?.banner ?? null, lokasi: s.lokasi || (e?.lokasi ?? ""),
+      latar: s.latar.length ? s.latar : latar,
+    };
+  }
+  /* Ditandai afiliasi tapi belum di-pin dan belum punya agenda. */
+  return {
+    akronim: seri.akronim, nama: e?.nama || seri.nama, tahun: e?.tahun ?? "", logo: logoAjang(e?.logo ?? null) ?? logoAjang(seri.logo), banner: e?.banner ?? null,
+    mulai: e?.mulai ?? "", selesai: e?.selesai ?? "", tutup: "", moda: e?.moda ?? "", lokasi: e?.lokasi ?? "",
+    dibuka: false, dipin: false, latar, tujuan: [], agenda: [], kategori: [], paket: [], awards: [], jenjang: [],
+    surel: "", whatsapp: "", lembaga: null,
+  };
+}
+
+async function situsEdisi(label: string): Promise<Situs | null> {
   const kunci = kunciSeri(label);
   if (!kunci) return null;
   const th = new Date().getFullYear();
