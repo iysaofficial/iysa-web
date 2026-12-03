@@ -55,7 +55,10 @@ const config: NextConfig = {
     // 280 redirect dibangun scripts/build-redirects.mjs dari App.js lama.
     // Skrip itu gagal kalau ada satu rute lama tanpa tujuan, jadi daftar ini
     // tidak pernah separuh jadi.
-    return [...legacyRedirects, ...ruteLamaKeInggris()];
+    // Tidak berlaku di subdomain situs afiliasi (<seri>.iysa.or.id, lihat
+    // src/middleware.ts): di sana "/" adalah halaman event, bukan /id.
+    const bukanSitusAfiliasi = [{ type: "host" as const, value: "(?!www\\.)[a-z0-9-]+\\.iysa\\.or\\.id" }];
+    return [...legacyRedirects, ...ruteLamaKeInggris()].map((r) => ({ ...r, missing: bukanSitusAfiliasi }));
   },
 
   async headers() {

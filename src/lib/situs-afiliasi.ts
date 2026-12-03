@@ -1,0 +1,93 @@
+/**
+ * Situs afiliasi per seri (2026-12-03, permintaan Pras): SATU template untuk
+ * semua event afiliasi, dibuka lewat subdomain — aigc.iysa.or.id,
+ * tisf.iysa.or.id, … Label subdomain dicocokkan dengan akronim seri di dasbor
+ * (huruf & angka saja: "IWC & I3C" → iwci3c). Tidak ada isi yang ditulis di
+ * kode: edisi, tanggal, kategori, paket, penghargaan, dan formulir dari dasbor.
+ *
+ * Sumber: API publik edisi yang di-pin (IT → APIs). Seri yang belum di-pin
+ * tetap tampil dengan nama, tanggal, dan agenda dari `_kalender`; formulir,
+ * kategori, dan paketnya muncul begitu edisinya di-pin.
+ */
+const API = process.env.NEXT_PUBLIC_IYSA_API ?? "https://api-dashboard.iysa.or.id/api/public/v1";
+const SEGAR = 300;
+
+export type Agenda = { judul: string; tanggal: string; jalur: string; lokasi: string };
+export type Paket = { id: string; nama: string; harga: number; asal: string; manfaat: string[]; mode_harga: string };
+export type Kategori = { id: string; nama: string; keterangan: string };
+export type Award = { nama: string; keterangan: string };
+export type Situs = {
+  akronim: string; nama: string; tahun: string;
+  logo: string | null; banner: string | null;
+  mulai: string; selesai: string; tutup: string;
+  moda: string; lokasi: string;
+  dibuka: boolean; dipin: boolean;
+  latar: string[]; tujuan: string[];
+  agenda: Agenda[]; kategori: Kategori[]; paket: Paket[]; awards: Award[];
+  jenjang: string[];
+  surel: string; whatsapp: string;
+  lembaga: { nama: string; logo: string | null } | null;
+};
+
+async function ambil<T>(jalur: string): Promise<T | null> {
+  try {
+    const r = await fetch(`${API}${jalur}`, { next: { revalidate: SEGAR }, signal: AbortSignal.timeout(10_000) });
+    if (!r.ok) return null;
+    return ((await r.json()) as { data?: T }).data ?? null;
+  } catch {
+    return null;
+  }
+}
+
+export const kunciSeri = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+const pecah = (s: unknown, p: RegExp) => String(s ?? "").split(p).map((x) => x.trim()).filter(Boolean);
+
+type EdisiKalender = {
+  akronim: string; nama: string; tahun: string; logo: string | null; mulai: string; selesai: string;
+  moda: string; pendaftaran_dibuka: boolean;
+  agenda: { tanggal: string; judul: string; jenis: string; jalur: string; lokasi: string }[];
+};
+
+export async function ambilSitus(label: string): Promise<Situs | null> {
+  const kunci = kunciSeri(label);
+  if (!kunci) return null;
+  const th = new Date().getFullYear();
+  const seri = await ambil<{ seri?: { akronim: string }[] } | { akronim: string }[]>("/_seri");
+  const daftar = Array.isArray(seri) ? seri : (Object.values(seri ?? {}).find(Array.isArray) as { akronim: string }[] | undefined) ?? [];
+  const pin = daftar.find((s) => kunciSeri(s.akronim) === kunci);
+
+  if (pin) {
+    const d = await ambil<{ sections?: { key: string; isi: unknown }[] }>(
+      `/${encodeURIComponent(pin.akronim)}?lang=en&sections=identitas,jadwal_kegiatan,timeline,pendaftaran,awards`,
+    );
+    const s = Object.fromEntries((d?.sections ?? []).map((x) => [x.key, x.isi])) as Record<string, never>;
+    /* eslint-disable-next-line @typescript-eslint/no-explicit-any */
+    const id = s.identitas as any, reg = (s.pendaftaran ?? {}) as any;
+    if (id) {
+      const agenda = ((s.jadwal_kegiatan as unknown[])?.length ? s.jadwal_kegiatan : s.timeline ?? []) as unknown as
+        { milestone: string; tanggal: string; jalur: string; lokasi: string }[];
+      return {
+        akronim: id.akronim, nama: id.nama, tahun: id.tahun, logo: id.logo, banner: id.banner,
+        mulai: id.mulai, selesai: id.selesai, tutup: id.pendaftaran_tutup,
+        moda: reg.moda ?? "", lokasi: id.lokasi?.luring ?? "",
+        dibuka: Boolean(id.pendaftaran_dibuka), dipin: true,
+        latar: pecah(id.latar, /\n+/), tujuan: pecah(id.tujuan, /\|/),
+        agenda: agenda.map((a) => ({ judul: a.milestone, tanggal: a.tanggal, jalur: a.jalur, lokasi: a.lokasi })),
+        kategori: reg.kategori ?? [], paket: reg.paket ?? [], awards: (s.awards as unknown as Award[]) ?? [],
+        jenjang: reg.jenjang ?? [],
+        surel: id.kontak?.surel ?? "", whatsapp: id.kontak?.whatsapp ?? "", lembaga: id.lembaga,
+      };
+    }
+  }
+
+  const kal = await ambil<{ edisi: EdisiKalender[] }>(`/_kalender?lembaga=IYSA&bahasa=en&dari=${th}-01-01&sampai=${th + 1}-12-31`);
+  const e = (kal?.edisi ?? []).filter((x) => kunciSeri(x.akronim) === kunci).sort((a, b) => b.tahun.localeCompare(a.tahun))[0];
+  if (!e) return null;
+  return {
+    akronim: e.akronim, nama: e.nama, tahun: e.tahun, logo: e.logo, banner: null,
+    mulai: e.mulai, selesai: e.selesai, tutup: "", moda: e.moda, lokasi: "",
+    dibuka: false, dipin: false, latar: [], tujuan: [],
+    agenda: e.agenda.filter((a) => a.jenis === "penting").map((a) => ({ judul: a.judul, tanggal: a.tanggal, jalur: a.jalur, lokasi: a.lokasi })),
+    kategori: [], paket: [], awards: [], jenjang: [], surel: "", whatsapp: "", lembaga: null,
+  };
+}
