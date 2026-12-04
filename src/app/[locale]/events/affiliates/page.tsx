@@ -49,9 +49,8 @@ export default async function AffiliateEventsPage({ params }: { params: Promise<
     ? dasbor.map((x) => (x.edisi.pendaftaranDibuka ? "terbuka" : x.edisi.status === "selesai" ? "selesai" : "akan"))
     : items.map((e) => statusEvent(e, kini)));
   const jumlah = dasbor ? dasbor.length : items.length;
-  /* Edisi terdekat yang belum lewat: latar kepala halaman. */
-  const sorotan = dasbor?.find((x) => x.edisi.status !== "selesai") ?? null;
-  const latarKepala = (sorotan ?? dasbor?.find((x) => x.latar))?.latar ?? null;
+  /* Kepala halaman sengaja TANPA foto (2026-12-04, Pras): panel animasi
+     yang sama dengan /events. Gambar ajang hanya di etalase dan kartu. */
   const fTgl = (v: string | null) =>
     v ? new Date(`${v}T00:00:00Z`).toLocaleDateString(locale === "en" ? "en-GB" : "id-ID", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }) : null;
   const jumlahEdisi = dasbor ? dasbor.reduce((n, x) => n + x.edisi.tahunEdisi.length, 0) : 0;
@@ -77,7 +76,6 @@ export default async function AffiliateEventsPage({ params }: { params: Promise<
   return (
     <>
       <PageHeader ikon="handshake"
-        latar={latarKepala ? gambarDashboard(latarKepala, 1280) : undefined}
         jejak={[{ label: t("title"), href: "/events" }]}
         eyebrow={t("eyebrow")}
         title={n("affiliateEvents")}
