@@ -24,6 +24,8 @@ export type EventAfiliasi = {
   keterangan: string;
   /** Poster yang diunggah sesudah 3 Des 2026; poster lama disembunyikan. */
   poster: string | null;
+  /** Banner/poster edisi apa adanya — hanya untuk latar buram/etalase, bukan dipajang utuh. */
+  latar: string | null;
 };
 
 /** Subdomain yang sudah terpasang di Vercel menjawab 200; yang belum, 404. */
@@ -69,6 +71,7 @@ export async function daftarAfiliasi(): Promise<EventAfiliasi[] | null> {
         lokasi: e.lokasi ?? "",
         keterangan: s.keterangan ?? "",
         poster: posterBaru(e.banner),
+        latar: e.banner || null,
         edisi: {
           id: e.slug, akronim: s.akronim, nama: e.nama || s.nama, tahun: e.tahun,
           logo: logoAjang(e.logo) ?? logoAjang(s.logo), banner: e.banner, mulai: e.mulai || null, selesai: e.selesai || null,

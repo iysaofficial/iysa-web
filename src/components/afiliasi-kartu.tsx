@@ -1,5 +1,4 @@
 import { getTranslations, getFormatter } from "next-intl/server";
-import { Elektron } from "./ui";
 import { gambarDashboard } from "@/lib/dashboard-event";
 import type { EventAfiliasi } from "@/lib/event-afiliasi";
 
@@ -15,11 +14,11 @@ import type { EventAfiliasi } from "@/lib/event-afiliasi";
  * - Seluruh kartu membuka situs ajangnya (subdomain *.iysa.or.id atau situs
  *   mitra), dan alamat situsnya ditulis di kaki kartu supaya pengunjung tahu
  *   ia akan pindah ke situs lain.
- * - Satu edisi terdekat yang belum lewat diangkat jadi sorotan lebar.
+ * - Banner edisi hanya dipakai sebagai latar buram (pita kartu dan etalase
+ *   di halaman), tidak dipajang utuh.
  */
 
 const MODA = { online: "modeOnline", offline: "modeOnsite", hybrid: "modeHybrid" } as const;
-const HARI = 86_400_000;
 
 function IkonKalender() {
   return (
@@ -46,15 +45,6 @@ function IkonGlobe() {
   );
 }
 
-function IkonFormat() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden>
-      <rect x="4" y="5" width="16" height="11" rx="1.8" />
-      <path d="M2.5 19.5h19" strokeLinecap="round" />
-    </svg>
-  );
-}
-
 /** Nama host untuk ditampilkan; situs template di domain ini tidak perlu ditulis. */
 export function hostSitus(u: string): string | null {
   if (!/^https?:\/\//i.test(u)) return null;
@@ -77,7 +67,6 @@ async function siapkan(x: EventAfiliasi) {
   const hariIni = Date.parse(new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Jakarta" }));
   const berlangsung =
     !e.pendaftaranDibuka && e.mulai != null && Date.parse(e.mulai) <= hariIni && Date.parse(e.selesai ?? e.mulai) >= hariIni;
-  const sisa = e.mulai ? Math.round((Date.parse(e.mulai) - hariIni) / HARI) : null;
   const status = e.pendaftaranDibuka
     ? { teks: t("statusRegOpen"), kelas: "bg-emerald-500 text-white", hidup: true }
     : berlangsung
@@ -87,7 +76,7 @@ async function siapkan(x: EventAfiliasi) {
         : { teks: t("statusUpcoming"), kelas: "bg-[color-mix(in_srgb,var(--teal)_12%,transparent)] text-[var(--teal)]", hidup: false };
   const lingkup = e.lingkup ? t(e.lingkup === "international" ? "levelInternational" : "levelNational") : null;
   const moda = e.moda ? t(MODA[e.moda]) : null;
-  return { t, e, rentang, sisa, status, lingkup, moda, host: hostSitus(x.situs) };
+  return { t, e, rentang, status, lingkup, moda, host: hostSitus(x.situs) };
 }
 
 function Lencana({ teks, kelas, hidup }: { teks: string; kelas: string; hidup: boolean }) {
@@ -134,14 +123,25 @@ export async function AfiliasiKartu({ x }: { x: EventAfiliasi }) {
   const { t, e, rentang, status, lingkup, moda, host } = await siapkan(x);
   return (
     <article className="kartu kartu-hidup group/kartu flex h-full w-full flex-col">
-      <div className="flex flex-1 flex-col gap-4 p-5 pr-6">
-        <div className="flex items-start gap-4 pr-10">
-          <UbinAjang logo={e.logo} akronim={e.akronim} />
-          <div className="min-w-0 pt-1">
+      {/* Pita gambar: banner edisi dibuat buram + dilapis navy. Posternya
+          tidak terbaca (isinya bisa sudah lama), hanya warnanya yang dipinjam. */}
+      <div aria-hidden className="relative h-24 overflow-hidden bg-[#0b2948]">
+        {x.latar ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={gambarDashboard(x.latar, 320)} alt="" loading="lazy" className="absolute inset-0 h-full w-full scale-125 object-cover blur-[10px] transition-transform duration-700 group-hover/kartu:scale-[1.35]" />
+        ) : (
+          <span className="absolute inset-0 bg-[radial-gradient(80%_120%_at_20%_0%,#1f5fae,#0b2948)]" />
+        )}
+        <span className="absolute inset-0 bg-[linear-gradient(180deg,rgba(9,32,60,0.15),rgba(9,32,60,0.55))]" />
+      </div>
+      <div className="relative flex flex-1 flex-col gap-4 px-5 pb-5 pr-6">
+        <div className="-mt-9 flex items-start gap-4 pr-2">
+          <span className="rounded-2xl shadow-[var(--bayang-kartu)] ring-4 ring-[var(--bg)]"><UbinAjang logo={e.logo} akronim={e.akronim} /></span>
+          <div className="min-w-0 pt-11">
             <p className="tnum truncate font-sans text-[12px] leading-none font-bold tracking-[0.06em] text-[var(--teal)] uppercase">
               {e.akronim} <span className="font-normal text-[var(--ink-faint)]">{e.tahun}</span>
             </p>
-            <div className="mt-2.5"><Lencana {...status} /></div>
+            <div className="mt-2"><Lencana {...status} /></div>
           </div>
         </div>
 
@@ -170,82 +170,6 @@ export async function AfiliasiKartu({ x }: { x: EventAfiliasi }) {
             <span className="truncate">{host ?? t("affVisit")}</span>
             <span aria-hidden>↗</span>
           </span>
-        </div>
-      </div>
-    </article>
-  );
-}
-
-/** Sorotan lebar untuk edisi terdekat yang belum lewat. */
-export async function AfiliasiSorotan({ x }: { x: EventAfiliasi }) {
-  const { t, e, rentang, sisa, status, lingkup, moda, host } = await siapkan(x);
-  const fakta = [
-    { label: t("affDate"), isi: rentang, ikon: <IkonKalender /> },
-    { label: t("affLocation"), isi: x.lokasi || null, ikon: <IkonLokasi /> },
-    { label: t("affFormat"), isi: moda, ikon: <IkonFormat /> },
-    { label: t("affScope"), isi: lingkup, ikon: <IkonGlobe /> },
-  ].filter((f) => f.isi);
-  return (
-    <article className="kartu grid overflow-hidden md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-      {/* Panel kiri: poster baru bila ada; selain itu logo di atas bidang berpola titik. */}
-      <div className="relative grid min-h-[240px] place-items-center overflow-hidden border-b border-[var(--line)] bg-[var(--bg-sunk)] md:border-r md:border-b-0">
-        {x.poster ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={gambarDashboard(x.poster, 960)} alt="" className="absolute inset-0 h-full w-full object-cover" />
-        ) : (
-          <>
-            <span
-              aria-hidden
-              className="absolute inset-0 opacity-70 [background-image:radial-gradient(color-mix(in_srgb,var(--teal)_22%,transparent)_1px,transparent_1.4px)] [background-size:18px_18px] [mask-image:radial-gradient(circle_at_center,black,transparent_75%)]"
-            />
-            <span aria-hidden className="absolute h-[290px] w-[290px] rounded-full border border-[color-mix(in_srgb,var(--teal)_25%,transparent)]" />
-            <span aria-hidden className="absolute h-[380px] w-[380px] rounded-full border border-dashed border-[color-mix(in_srgb,var(--teal)_18%,transparent)]" />
-            <span className="relative rounded-2xl shadow-[var(--bayang-kartu)]"><UbinAjang logo={e.logo} akronim={e.akronim} besar /></span>
-          </>
-        )}
-      </div>
-
-      <div className="flex flex-col gap-5 p-6 md:p-9">
-        <div className="flex flex-wrap items-center gap-2">
-          <Lencana {...status} />
-          {sisa != null && sisa >= 0 && sisa <= 120 && (
-            <span className="kapsul tnum inline-flex items-center px-2.5 py-1 text-[11.5px] font-bold text-[var(--ink)] border border-[var(--line)]">
-              {sisa === 0 ? t("affStartsToday") : t("affStartsIn", { count: sisa })}
-            </span>
-          )}
-        </div>
-        <div>
-          <p className="tnum font-sans text-[13px] leading-none font-bold tracking-[0.08em] text-[var(--teal)] uppercase">
-            {e.akronim} <span className="font-normal text-[var(--ink-faint)]">{e.tahun}</span>
-          </p>
-          <h3 className="mt-3 font-serif text-[clamp(26px,3vw,36px)] leading-[1.12] text-[var(--ink)] [text-wrap:balance]">
-            {judulRapi(e.nama)}
-          </h3>
-          {x.keterangan && (
-            <p className="mt-3 line-clamp-3 max-w-[60ch] text-[15px] text-[var(--ink-muted)]">{x.keterangan}</p>
-          )}
-        </div>
-
-        {fakta.length > 0 && (
-          <dl className="grid gap-x-6 gap-y-4 border-t border-[var(--line)] pt-5 sm:grid-cols-2">
-            {fakta.map((f) => (
-              <div key={f.label} className="flex gap-3">
-                <span className="mt-0.5 text-[var(--teal)]">{f.ikon}</span>
-                <div className="min-w-0">
-                  <dt className="text-[11.5px] font-bold tracking-[0.08em] text-[var(--ink-faint)] uppercase">{f.label}</dt>
-                  <dd className="tnum mt-1 text-[14.5px] text-[var(--ink)]">{f.isi}</dd>
-                </div>
-              </div>
-            ))}
-          </dl>
-        )}
-
-        <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 pt-1">
-          <a href={x.situs} className="tombol tombol-navy">
-            {e.pendaftaranDibuka ? t("register") : t("visitSite")}
-            <Elektron keLuar />
-          </a>
-          {host && <span className="text-[13px] text-[var(--ink-faint)]">{host}</span>}
         </div>
       </div>
     </article>
