@@ -3,7 +3,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import { PageHeader, Section, MoreLink } from "@/components/ui";
 import { EventCard } from "@/components/event-card";
-import { EdisiDashboardKartu, KisiKartuEdisi } from "@/components/edisi-dashboard-kartu";
+import { KisiKartuEdisi } from "@/components/edisi-dashboard-kartu";
+import { AfiliasiKartu, AfiliasiSorotan } from "@/components/afiliasi-kartu";
 import { PenyaringDaftar, KosongSaring } from "@/components/penyaring-daftar";
 import { atributEvent, atributEdisi, opsiTahun } from "@/lib/atribut-saring";
 import { pageMetadata } from "@/lib/seo";
@@ -45,6 +46,11 @@ export default async function AffiliateEventsPage({ params }: { params: Promise<
     ? dasbor.map((x) => (x.edisi.pendaftaranDibuka ? "terbuka" : x.edisi.status === "selesai" ? "selesai" : "akan"))
     : items.map((e) => statusEvent(e, kini)));
   const jumlah = dasbor ? dasbor.length : items.length;
+  /* Sorotan: edisi terdekat yang belum lewat. Sisanya di kisi. */
+  const sorotan = dasbor?.find((x) => x.edisi.status !== "selesai") ?? null;
+  const kisi = dasbor ? dasbor.filter((x) => x !== sorotan) : null;
+  const jumlahEdisi = dasbor ? dasbor.reduce((n, x) => n + x.edisi.tahunEdisi.length, 0) : 0;
+  const tahunAwal = dasbor ? Math.min(...dasbor.flatMap((x) => x.edisi.tahunEdisi.map(Number)).filter(Boolean)) : null;
   const saring = [
     { kunci: "status", label: "Status", opsi: [
       { nilai: "terbuka", label: t("statusRegOpen") },
@@ -74,22 +80,43 @@ export default async function AffiliateEventsPage({ params }: { params: Promise<
         countLabel={t("count", { count: jumlah })}
         bawah={<PenyaringDaftar wadah="daftar-event-afiliasi" placeholder={t("searchPlaceholder")} grup={saring} />}
       />
-      <Section action={<MoreLink href="/partners">{p("backToPartners")}</MoreLink>}>
-        <div id="daftar-event-afiliasi">
+      <div id="daftar-event-afiliasi">
+        <div className="shell pt-8 empty:hidden [&:has([data-kosong-saring]:not([hidden]))]:pb-4">
           <KosongSaring teks={t("empty")} />
-          <KisiKartuEdisi jumlah={jumlah}>
-            {dasbor
-              ? dasbor.map((x) => (
-                  <li key={x.edisi.id} className="flex" {...atributEdisi(x.edisi)}>
-                    <EdisiDashboardKartu edisi={x.edisi} situsKartu={x.situs} />
-                  </li>
-                ))
-              : items.map((e) => (
-                  <li key={e.slug} className="flex" {...atributEvent(e, kini)}><EventCard event={e} /></li>
-                ))}
-          </KisiKartuEdisi>
         </div>
-      </Section>
+
+        {sorotan && (
+          <div data-item-grup>
+            <Section title={t("affNextTitle")} padat>
+              <div {...atributEdisi(sorotan.edisi)}>
+                <AfiliasiSorotan x={sorotan} />
+              </div>
+            </Section>
+          </div>
+        )}
+
+        <div data-item-grup>
+          <Section
+            sunk={Boolean(sorotan)}
+            padat={!sorotan}
+            title={kisi ? t("affAllTitle") : undefined}
+            lead={kisi && tahunAwal ? t("affAllLead", { series: dasbor!.length, editions: jumlahEdisi, year: tahunAwal }) : undefined}
+            action={<MoreLink href="/partners">{p("backToPartners")}</MoreLink>}
+          >
+            <KisiKartuEdisi jumlah={kisi ? kisi.length : items.length}>
+              {kisi
+                ? kisi.map((x) => (
+                    <li key={x.edisi.id} className="flex" {...atributEdisi(x.edisi)}>
+                      <AfiliasiKartu x={x} />
+                    </li>
+                  ))
+                : items.map((e) => (
+                    <li key={e.slug} className="flex" {...atributEvent(e, kini)}><EventCard event={e} /></li>
+                  ))}
+            </KisiKartuEdisi>
+          </Section>
+        </div>
+      </div>
     </>
   );
 }

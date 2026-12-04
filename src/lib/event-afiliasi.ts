@@ -1,5 +1,5 @@
 import type { EdisiDashboard } from "@/lib/dashboard-event";
-import { logoAjang } from "@/lib/situs-afiliasi";
+import { logoAjang, posterBaru } from "@/lib/situs-afiliasi";
 
 /**
  * Event afiliasi (2026-12-03, permintaan Pras): seri yang ditandai "Event
@@ -16,7 +16,15 @@ type EdisiApi = {
 };
 type SeriApi = { akronim: string; kunci: string; nama: string; keterangan: string; logo: string | null; edisi: EdisiApi[] };
 
-export type EventAfiliasi = { edisi: EdisiDashboard; situs: string };
+export type EventAfiliasi = {
+  edisi: EdisiDashboard;
+  situs: string;
+  /** Lokasi edisi terbaru (bisa kosong), keterangan seri dari dasbor. */
+  lokasi: string;
+  keterangan: string;
+  /** Poster yang diunggah sesudah 3 Des 2026; poster lama disembunyikan. */
+  poster: string | null;
+};
 
 /** Subdomain yang sudah terpasang di Vercel menjawab 200; yang belum, 404. */
 async function subdomainHidup(kunci: string): Promise<boolean> {
@@ -58,6 +66,9 @@ export async function daftarAfiliasi(): Promise<EventAfiliasi[] | null> {
       const akhir = e.selesai || e.mulai;
       return {
         situs: await alamatSitus(s.kunci, e.situs),
+        lokasi: e.lokasi ?? "",
+        keterangan: s.keterangan ?? "",
+        poster: posterBaru(e.banner),
         edisi: {
           id: e.slug, akronim: s.akronim, nama: e.nama || s.nama, tahun: e.tahun,
           logo: logoAjang(e.logo) ?? logoAjang(s.logo), banner: e.banner, mulai: e.mulai || null, selesai: e.selesai || null,
