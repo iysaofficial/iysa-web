@@ -14,8 +14,8 @@ import type { EventAfiliasi } from "@/lib/event-afiliasi";
  * - Seluruh kartu membuka situs ajangnya (subdomain *.iysa.or.id atau situs
  *   mitra), dan alamat situsnya ditulis di kaki kartu supaya pengunjung tahu
  *   ia akan pindah ke situs lain.
- * - Banner edisi hanya dipakai sebagai latar buram (pita kartu dan etalase
- *   di halaman), tidak dipajang utuh.
+ * - Kartu memajang poster edisi utuh (sementara, keputusan Pras 4 Des) di
+ *   atas logo/monogram.
  */
 
 const MODA = { online: "modeOnline", offline: "modeOnsite", hybrid: "modeHybrid" } as const;
@@ -123,16 +123,16 @@ export async function AfiliasiKartu({ x }: { x: EventAfiliasi }) {
   const { t, e, rentang, status, lingkup, moda, host } = await siapkan(x);
   return (
     <article className="kartu kartu-hidup group/kartu flex h-full w-full flex-col">
-      {/* Pita gambar: banner edisi dibuat buram + dilapis navy. Posternya
-          tidak terbaca (isinya bisa sudah lama), hanya warnanya yang dipinjam. */}
-      <div aria-hidden className="relative h-24 overflow-hidden bg-[#0b2948]">
+      {/* Poster edisi apa adanya (sementara, permintaan Pras 4 Des) — tidak
+          diburamkan; bagian atas poster yang tampil. Tanpa poster: gradasi navy. */}
+      <div className="relative aspect-[4/5] overflow-hidden bg-[#0b2948]">
         {x.latar ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={gambarDashboard(x.latar, 320)} alt="" loading="lazy" className="absolute inset-0 h-full w-full scale-125 object-cover blur-[10px] transition-transform duration-700 group-hover/kartu:scale-[1.35]" />
+          <img src={gambarDashboard(x.latar, 640)} alt={`Poster ${e.akronim} ${e.tahun}`} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover/kartu:scale-[1.04]" />
         ) : (
           <span className="absolute inset-0 bg-[radial-gradient(80%_120%_at_20%_0%,#1f5fae,#0b2948)]" />
         )}
-        <span className="absolute inset-0 bg-[linear-gradient(180deg,rgba(9,32,60,0.15),rgba(9,32,60,0.55))]" />
+        <span aria-hidden className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[rgba(9,32,60,0.45)] to-transparent" />
       </div>
       <div className="relative flex flex-1 flex-col gap-4 px-5 pb-5 pr-6">
         <div className="-mt-9 flex items-start gap-4 pr-2">
@@ -190,4 +190,65 @@ export function judulRapi(s: string): string {
     .map((w, i) => (i > 0 && kecil.has(w) ? w : w.charAt(0).toUpperCase() + w.slice(1)))
     .join(" ")
     .replace(/'S\b/g, "'s");
+}
+
+/**
+ * Kartu Riwayat Edisi: satu per ajang, semua tahun penyelenggaraannya.
+ * Saat disentuh kursor kartu terangkat (kartu-hidup), gambar mendekat,
+ * chip tahun naik bergantian, dan panah bergeser.
+ */
+export async function RiwayatKartu({ x }: { x: EventAfiliasi }) {
+  const t = await getTranslations("events");
+  const e = x.edisi;
+  const tahun = [...new Set(e.tahunEdisi)].sort();
+  const host = hostSitus(x.situs);
+  return (
+    <article className="kartu kartu-hidup group/riwayat flex h-full w-full flex-col">
+      <div className="relative h-28 overflow-hidden bg-[#0b2948]">
+        {x.latar ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={gambarDashboard(x.latar, 640)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover/riwayat:scale-110" />
+        ) : (
+          <span className="absolute inset-0 bg-[radial-gradient(80%_120%_at_20%_0%,#1f5fae,#0b2948)]" />
+        )}
+        <span aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(9,32,60,0.05),rgba(9,32,60,0.6))] transition-opacity duration-500 group-hover/riwayat:opacity-70" />
+        <span className="absolute bottom-3 left-4 transition-transform duration-500 ease-out group-hover/riwayat:-translate-y-1">
+          <span className="block rounded-xl shadow-[var(--bayang-kartu)]"><UbinAjang logo={e.logo} akronim={e.akronim} /></span>
+        </span>
+        <span className="kapsul tnum absolute right-14 bottom-3 bg-white/90 px-2.5 py-1 text-[11.5px] font-bold text-[#0b2948]">
+          {t("affEditions", { count: tahun.length })}
+        </span>
+      </div>
+
+      <div className="flex flex-1 flex-col gap-4 p-5">
+        <div>
+          <p className="text-[12px] font-bold tracking-[0.06em] text-[var(--teal)] uppercase">{e.akronim}</p>
+          <h3 className="mt-1 font-serif text-[17px] leading-snug text-[var(--ink)] [text-wrap:balance]">
+            <a href={x.situs} className="after:absolute after:inset-0 after:z-[4] after:content-[''] focus-visible:outline-none">
+              {judulRapi(e.nama)}
+            </a>
+          </h3>
+        </div>
+
+        <ol className="flex flex-wrap gap-1.5">
+          {tahun.map((th, i) => (
+            <li
+              key={th}
+              style={{ transitionDelay: `${i * 60}ms` }}
+              className={`kapsul tnum px-2.5 py-1 text-[12px] font-bold transition-transform duration-300 ease-out group-hover/riwayat:-translate-y-0.5 ${
+                th === e.tahun ? "bg-[var(--navy)] text-[var(--on-navy)]" : "border border-[var(--line)] text-[var(--ink-muted)]"
+              }`}
+            >
+              {th}
+            </li>
+          ))}
+        </ol>
+
+        <div className="mt-auto flex items-center justify-between gap-3 border-t border-[var(--line)] pt-4 text-[12.5px]">
+          <span className="truncate text-[var(--ink-faint)]">{host ?? t("affVisit")}</span>
+          <span aria-hidden className="text-[16px] text-[var(--teal)] transition-transform duration-300 group-hover/riwayat:translate-x-1 group-hover/riwayat:-translate-y-0.5">↗</span>
+        </div>
+      </div>
+    </article>
+  );
 }

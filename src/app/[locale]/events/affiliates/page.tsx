@@ -4,7 +4,7 @@ import type { Locale } from "@/i18n/routing";
 import { PageHeader, Section, MoreLink } from "@/components/ui";
 import { EventCard } from "@/components/event-card";
 import { KisiKartuEdisi } from "@/components/edisi-dashboard-kartu";
-import { AfiliasiKartu, judulRapi } from "@/components/afiliasi-kartu";
+import { AfiliasiKartu, RiwayatKartu, judulRapi } from "@/components/afiliasi-kartu";
 import { EtalaseEdisi } from "@/components/etalase-edisi";
 import { gambarDashboard } from "@/lib/dashboard-event";
 import { judul } from "@/lib/judul";
@@ -127,36 +127,11 @@ export default async function AffiliateEventsPage({ params }: { params: Promise<
               </EtalaseEdisi>
             </div>
 
-            {/* Riwayat: satu baris per ajang, semua tahun edisinya. */}
+            {/* Riwayat: kartu per ajang, semua tahun edisinya (animasi saat disentuh kursor). */}
             <Section title={t("affHistoryTitle")} lead={t("affHistoryLead")} sunk action={<MoreLink href="/partners">{p("backToPartners")}</MoreLink>}>
-              <ul className="kartu divide-y divide-[var(--line)] overflow-hidden">
+              <ul className="muncul-anak grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
                 {[...dasbor].sort((a, b) => a.edisi.akronim.localeCompare(b.edisi.akronim)).map((x) => (
-                  <li key={x.edisi.id} className="group/baris relative flex flex-wrap items-center gap-x-5 gap-y-3 px-5 py-4 transition-colors hover:bg-[var(--bg-sunk)] md:flex-nowrap">
-                    <span className="relative grid h-12 w-20 shrink-0 place-items-center overflow-hidden rounded-xl bg-[#0b2948]">
-                      {x.latar && (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img src={gambarDashboard(x.latar, 128)} alt="" loading="lazy" className="absolute inset-0 h-full w-full scale-150 object-cover blur-[6px] opacity-80" />
-                      )}
-                      {x.edisi.logo ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img src={gambarDashboard(x.edisi.logo, 128)} alt="" loading="lazy" className="relative h-9 w-9 rounded-lg bg-white object-contain p-0.5" />
-                      ) : (
-                        <span className="relative px-1 text-center font-sans text-[10.5px] leading-tight font-extrabold text-white [text-shadow:0_1px_4px_rgb(0_0_0/0.5)]">{x.edisi.akronim}</span>
-                      )}
-                    </span>
-                    <div className="min-w-0 flex-1 basis-56">
-                      <p className="text-[12px] font-bold tracking-[0.06em] text-[var(--teal)] uppercase">{x.edisi.akronim}</p>
-                      <a href={x.situs} className="mt-0.5 block font-serif text-[16.5px] leading-snug text-[var(--ink)] after:absolute after:inset-0 after:content-[''] focus-visible:outline-none">
-                        {judulRapi(x.edisi.nama)}
-                      </a>
-                    </div>
-                    <ul className="flex flex-wrap gap-1.5" aria-label={t("affEditions", { count: x.edisi.tahunEdisi.length })}>
-                      {[...new Set(x.edisi.tahunEdisi)].sort().map((th) => (
-                        <li key={th} className={`kapsul tnum px-2.5 py-1 text-[12px] font-bold ${th === x.edisi.tahun ? "bg-[var(--navy)] text-[var(--on-navy)]" : "border border-[var(--line)] text-[var(--ink-muted)]"}`}>{th}</li>
-                      ))}
-                    </ul>
-                    <span aria-hidden className="hidden text-[18px] text-[var(--teal)] transition-transform group-hover/baris:translate-x-1 md:block">↗</span>
-                  </li>
+                  <li key={x.edisi.id} className="flex"><RiwayatKartu x={x} /></li>
                 ))}
               </ul>
             </Section>
