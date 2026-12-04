@@ -72,8 +72,8 @@ async function siapkan(x: EventAfiliasi) {
     : berlangsung
       ? { teks: t("statusOngoing"), kelas: "bg-amber-400 text-[#1b1300]", hidup: true }
       : e.status === "selesai"
-        ? { teks: t("statusDone"), kelas: "bg-[var(--bg-sunk)] text-[var(--ink-muted)] border border-[var(--line)]", hidup: false }
-        : { teks: t("statusUpcoming"), kelas: "bg-[color-mix(in_srgb,var(--teal)_12%,transparent)] text-[var(--teal)]", hidup: false };
+        ? { teks: t("statusDone"), kelas: "bg-white/85 text-[#0b2948]", hidup: false }
+        : { teks: t("statusUpcoming"), kelas: "bg-white/90 text-[#0b2948]", hidup: false };
   const lingkup = e.lingkup ? t(e.lingkup === "international" ? "levelInternational" : "levelNational") : null;
   const moda = e.moda ? t(MODA[e.moda]) : null;
   return { t, e, rentang, status, lingkup, moda, host: hostSitus(x.situs) };
@@ -95,11 +95,11 @@ function UbinAjang({ logo, akronim, besar = false }: { logo: string | null; akro
     const panjang = akronim.length;
     const ukuran = besar
       ? panjang <= 5 ? "text-[40px]" : panjang <= 8 ? "text-[30px]" : "text-[24px]"
-      : panjang <= 5 ? "text-[17px]" : panjang <= 8 ? "text-[14px]" : "text-[12px]";
+      : panjang <= 5 ? "text-[15px]" : panjang <= 8 ? "text-[12px]" : "text-[10.5px]";
     return (
       <span
         className={`flex shrink-0 items-center justify-center rounded-2xl bg-[linear-gradient(135deg,#0b2948,#1f5fae)] font-sans font-extrabold tracking-[-0.01em] whitespace-nowrap text-white shadow-[inset_0_0_0_1px_rgb(255_255_255/0.12)] ${ukuran} ${
-          besar ? "h-36 min-w-36 px-7 md:h-44 md:min-w-44" : "h-[72px] min-w-[72px] px-3"
+          besar ? "h-36 min-w-36 px-7 md:h-44 md:min-w-44" : "h-14 min-w-14 px-2.5"
         }`}
       >
         {akronim}
@@ -109,7 +109,7 @@ function UbinAjang({ logo, akronim, besar = false }: { logo: string | null; akro
   return (
     <span
       className={`flex shrink-0 items-center justify-center rounded-2xl border border-[var(--line)] bg-white ${
-        besar ? "h-36 w-36 p-5 md:h-44 md:w-44" : "h-[72px] w-[72px] p-2.5"
+        besar ? "h-36 w-36 p-5 md:h-44 md:w-44" : "h-14 w-14 p-2"
       }`}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -124,8 +124,8 @@ export async function AfiliasiKartu({ x }: { x: EventAfiliasi }) {
   return (
     <article className="kartu kartu-hidup group/kartu flex h-full w-full flex-col">
       {/* Poster edisi apa adanya (sementara, permintaan Pras 4 Des) — tidak
-          diburamkan; bagian atas poster yang tampil. Tanpa poster: gradasi navy. */}
-      <div className="relative aspect-[4/5] overflow-hidden bg-[#0b2948]">
+          diburamkan; bagian atas poster yang tampil. Ukuran kartu = kartu edisi IYSA (16:10). Tanpa poster: gradasi navy. */}
+      <div className="relative aspect-[16/10] overflow-hidden bg-[#0b2948]">
         {x.latar ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={gambarDashboard(x.latar, 640)} alt={`Poster ${e.akronim} ${e.tahun}`} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover/kartu:scale-[1.04]" />
@@ -133,15 +133,15 @@ export async function AfiliasiKartu({ x }: { x: EventAfiliasi }) {
           <span className="absolute inset-0 bg-[radial-gradient(80%_120%_at_20%_0%,#1f5fae,#0b2948)]" />
         )}
         <span aria-hidden className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[rgba(9,32,60,0.45)] to-transparent" />
+        <span className="absolute top-3 left-3 shadow-[var(--bayang-1)]"><Lencana {...status} /></span>
       </div>
-      <div className="relative flex flex-1 flex-col gap-4 px-5 pb-5 pr-6">
-        <div className="-mt-9 flex items-start gap-4 pr-2">
+      <div className="relative flex flex-1 flex-col gap-3 px-5 pb-5 pr-6">
+        <div className="-mt-7 flex items-start gap-3 pr-2">
           <span className="rounded-2xl shadow-[var(--bayang-kartu)] ring-4 ring-[var(--bg)]"><UbinAjang logo={e.logo} akronim={e.akronim} /></span>
-          <div className="min-w-0 pt-11">
+          <div className="min-w-0 pt-9">
             <p className="tnum truncate font-sans text-[12px] leading-none font-bold tracking-[0.06em] text-[var(--teal)] uppercase">
               {e.akronim} <span className="font-normal text-[var(--ink-faint)]">{e.tahun}</span>
             </p>
-            <div className="mt-2"><Lencana {...status} /></div>
           </div>
         </div>
 
